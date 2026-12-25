@@ -14,13 +14,15 @@ import {
 } from '../game/data/city';
 import type { BuildingDef, PropDef } from '../game/types';
 import type { CityLayout } from '../game/world/cityLayout';
-import { createAsphaltTexture, createSignTexture, getFacadeTextures } from './textures';
+import { displace3D, fbm2D, getGroundHeight, sampleWaterWave } from '../game/world/noise';
+import { createAsphaltTexture, createNoiseBumpTexture, createSignTexture, getFacadeTextures } from './textures';
 
 export interface CityMeshBundle {
   group: THREE.Group;
   facadeMaterials: THREE.MeshStandardMaterial[];
   lampBulbMaterial: THREE.MeshStandardMaterial;
   seaMesh: THREE.Mesh;
+  updateWater: (time: number) => void;
 }
 
 export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshBundle {
@@ -28,13 +30,20 @@ export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshB
   const facadeMaterials: THREE.MeshStandardMaterial[] = [];
   const C = BRAND.colors;
 
-  // Base asphalt city slab
+  // Base asphalt city slab with noise bump relief
   const asphaltTex = createAsphaltTexture();
+  const asphaltBump = createNoiseBumpTexture('asphalt', 0.14, 3, 44);
   const cityGeo = new THREE.PlaneGeometry(CITY_HALF * 2, CITY_HALF * 2);
   cityGeo.rotateX(-Math.PI / 2);
   const cityMesh = new THREE.Mesh(
     cityGeo,
-    new THREE.MeshStandardMaterial({ map: asphaltTex, roughness: 0.92, metalness: 0.04 }),
+    new THREE.MeshStandardMaterial({
+      map: asphaltTex,
+      bumpMap: asphaltBump,
+      bumpScale: 0.06,
+      roughness: 0.9,
+      metalness: 0.04,
+    }),
   );
   cityMesh.receiveShadow = shadows;
   group.add(cityMesh);
@@ -94,7 +103,13 @@ export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshB
 
   // Raised sidewalks & lot ground pads per block
   const sidewalkMat = new THREE.MeshStandardMaterial({ color: C.sidewalk, roughness: 0.9 });
-  const grassMat = new THREE.MeshStandardMaterial({ color: C.grass, roughness: 0.95 });
+  const grassBump = createNoiseBumpTexture('grass', 0.12, 3, 8);
+  const grassMat = new THREE.MeshStandardMaterial({
+    color: C.grass,
+    bumpMap: grassBump,
+    bumpScale: 0.09,
+    roughness: 0.95,
+  });
   const parkPathMat = new THREE.MeshStandardMaterial({ color: C.parkPath, roughness: 0.9 });
   const concreteLotMat = new THREE.MeshStandardMaterial({ color: '#b7b3aa', roughness: 0.9 });
 
@@ -109,23 +124,46 @@ export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshB
 
       const lot = getSpecialLotAt(bx, bz);
       const distId = getDistrictAtBlock(bx, bz);
-      if (lot?.id === 'park' || distId === 'vista_hills') {
+      if (lot?.id === 'park') {
+        // Subdivided noise-displaced Palmera Park lawn matching physics getGroundHeight
+        const parkGeo = new THREE.PlaneGeometry(BLOCK_SIZE - 8, BLOCK_SIZE - 8, 28, 28);
+        parkGeo.rotateX(-Math.PI / 2);
+        const pos = parkGeo.attributes.position as THREE.BufferAttribute;
+        for (let i = 0; i < pos.count; i++) {
+          const wx = cx + pos.getX(i);
+          const wz = cz + pos.getZ(i);
+          pos.setY(i, getGroundHeight(wx, wz) + 0.015);
+        }
+        parkGeo.computeVertexNormals();
+        const inner = new THREE.Mesh(
+          parkGeo,
+          new THREE.MeshStandardMaterial({
+            color: C.grass,
+            bumpMap: grassBump,
+            bumpScale: 0.1,
+            roughness: 0.94,
+            flatShading: true,
+          }),
+        );
+        inner.position.set(cx, 0, cz);
+        inner.receiveShadow = shadows;
+        group.add(inner);
+
+        // Cross paths inside Palmera Park
+        const p1 = new THREE.Mesh(new THREE.PlaneGeometry(BLOCK_SIZE - 8, 5.5), parkPathMat);
+        p1.rotation.x = -Math.PI / 2;
+        p1.position.set(cx, CURB_HEIGHT + 0.025, cz);
+        group.add(p1);
+        const p2 = new THREE.Mesh(new THREE.PlaneGeometry(5.5, BLOCK_SIZE - 8), parkPathMat);
+        p2.rotation.x = -Math.PI / 2;
+        p2.position.set(cx, CURB_HEIGHT + 0.025, cz);
+        group.add(p2);
+      } else if (distId === 'vista_hills') {
         const inner = new THREE.Mesh(new THREE.PlaneGeometry(BLOCK_SIZE - 8, BLOCK_SIZE - 8), grassMat);
         inner.rotation.x = -Math.PI / 2;
         inner.position.set(cx, CURB_HEIGHT + 0.015, cz);
         inner.receiveShadow = shadows;
         group.add(inner);
-        if (lot?.id === 'park') {
-          // Cross paths inside Palmera Park
-          const p1 = new THREE.Mesh(new THREE.PlaneGeometry(BLOCK_SIZE - 8, 5.5), parkPathMat);
-          p1.rotation.x = -Math.PI / 2;
-          p1.position.set(cx, CURB_HEIGHT + 0.025, cz);
-          group.add(p1);
-          const p2 = new THREE.Mesh(new THREE.PlaneGeometry(5.5, BLOCK_SIZE - 8), parkPathMat);
-          p2.rotation.x = -Math.PI / 2;
-          p2.position.set(cx, CURB_HEIGHT + 0.025, cz);
-          group.add(p2);
-        }
       } else if (lot?.id === 'respray' || lot?.id === 'rico_garage' || lot?.id === 'gas_station') {
         const pad = new THREE.Mesh(new THREE.PlaneGeometry(BLOCK_SIZE - 8, BLOCK_SIZE - 8), concreteLotMat);
         pad.rotation.x = -Math.PI / 2;
@@ -136,12 +174,71 @@ export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshB
     }
   }
 
-  // Surrounding terrain: Beach & Sea (south), Harbor Water (west), Low-poly Hills (north & east)
-  const sandGeo = new THREE.PlaneGeometry(1100, 74);
-  sandGeo.rotateX(-Math.PI / 2);
-  const sandMesh = new THREE.Mesh(sandGeo, new THREE.MeshStandardMaterial({ color: C.sand, roughness: 0.96 }));
-  sandMesh.position.set(0, -0.05, WATER_EDGES.beachStartZ + 33);
-  sandMesh.receiveShadow = shadows;
+  // Helper to build vertex-colored fBm-displaced heightfield meshes matching getGroundHeight()
+  const buildDisplacedField = (
+    minX: number,
+    maxX: number,
+    minZ: number,
+    maxZ: number,
+    segX: number,
+    segZ: number,
+    colorFn: (x: number, y: number, z: number) => THREE.Color,
+    bumpMap?: THREE.CanvasTexture,
+    bumpScale = 0.12,
+  ) => {
+    const w = maxX - minX;
+    const d = maxZ - minZ;
+    const cx = (minX + maxX) * 0.5;
+    const cz = (minZ + maxZ) * 0.5;
+    const geo = new THREE.PlaneGeometry(w, d, segX, segZ);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position as THREE.BufferAttribute;
+    const colors = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) {
+      const wx = cx + pos.getX(i);
+      const wz = cz + pos.getZ(i);
+      const wy = getGroundHeight(wx, wz);
+      pos.setY(i, wy);
+      const col = colorFn(wx, wy, wz);
+      colors[i * 3] = col.r;
+      colors[i * 3 + 1] = col.g;
+      colors[i * 3 + 2] = col.b;
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+    geo.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      bumpMap,
+      bumpScale,
+      roughness: 0.94,
+      flatShading: true,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(cx, 0, cz);
+    mesh.receiveShadow = shadows;
+    return mesh;
+  };
+
+  // Surrounding terrain: noise-displaced Beach Dunes (south)
+  const sandBump = createNoiseBumpTexture('sand', 0.11, 3, 18);
+  const drySand = new THREE.Color(C.sand);
+  const warmDune = new THREE.Color('#f2dfae');
+  const wetSand = new THREE.Color('#bfa578');
+  const sandMesh = buildDisplacedField(
+    -CITY_HALF - 14,
+    CITY_HALF + 420,
+    WATER_EDGES.beachStartZ,
+    WATER_EDGES.seaStartZ + 38,
+    110,
+    24,
+    (_wx, wy, wz) => {
+      const wet = THREE.MathUtils.clamp((wz - (WATER_EDGES.seaStartZ - 16)) / 24, 0, 1);
+      const crest = THREE.MathUtils.clamp(wy / 2.2, 0, 1);
+      return drySand.clone().lerp(warmDune, crest * 0.65).lerp(wetSand, wet * 0.85);
+    },
+    sandBump,
+    0.1,
+  );
   group.add(sandMesh);
 
   // Harbor concrete quay apron along west edge
@@ -150,52 +247,115 @@ export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshB
   quayMesh.position.set(-CITY_HALF - 8, -0.52, 0);
   group.add(quayMesh);
 
-  // Sea & Harbor water plane
+  // Animated noise-displaced Sea & Harbor water meshes
+  const waterBump = createNoiseBumpTexture('water', 0.09, 2, 16);
   const waterMat = new THREE.MeshStandardMaterial({
     color: C.sea,
-    roughness: 0.25,
-    metalness: 0.22,
+    bumpMap: waterBump,
+    bumpScale: 0.14,
+    roughness: 0.22,
+    metalness: 0.24,
+    flatShading: true,
   });
-  const seaGeo = new THREE.PlaneGeometry(2400, 800);
-  seaGeo.rotateX(-Math.PI / 2);
-  const seaMesh = new THREE.Mesh(seaGeo, waterMat);
-  seaMesh.position.set(-80, -0.9, WATER_EDGES.seaStartZ + 395);
-  group.add(seaMesh);
 
-  const harborGeo = new THREE.PlaneGeometry(800, 1400);
-  harborGeo.rotateX(-Math.PI / 2);
-  const harborMesh = new THREE.Mesh(harborGeo, waterMat);
-  harborMesh.position.set(WATER_EDGES.harborEdgeX - 400, -0.9, 60);
-  group.add(harborMesh);
+  const makeAnimatedWater = (cx: number, cz: number, w: number, d: number, segX: number, segZ: number) => {
+    const geo = new THREE.PlaneGeometry(w, d, segX, segZ);
+    geo.rotateX(-Math.PI / 2);
+    const pos = geo.attributes.position as THREE.BufferAttribute;
+    const worldXZ = new Float32Array(pos.count * 2);
+    for (let i = 0; i < pos.count; i++) {
+      worldXZ[i * 2] = cx + pos.getX(i);
+      worldXZ[i * 2 + 1] = cz + pos.getZ(i);
+    }
+    const mesh = new THREE.Mesh(geo, waterMat);
+    mesh.position.set(cx, -0.82, cz);
+    group.add(mesh);
+    return { mesh, geo, worldXZ };
+  };
 
-  // East & North land ground + low-poly hills
-  const landMat = new THREE.MeshStandardMaterial({ color: C.grassHill, roughness: 0.96, flatShading: true });
-  const eastGround = new THREE.Mesh(new THREE.PlaneGeometry(600, 900), landMat);
-  eastGround.rotation.x = -Math.PI / 2;
-  eastGround.position.set(CITY_HALF + 300, -0.06, -40);
-  group.add(eastGround);
+  const seaWater = makeAnimatedWater(-80, WATER_EDGES.seaStartZ + 320, 2200, 680, 72, 26);
+  const seaMesh = seaWater.mesh;
+  const harborWater = makeAnimatedWater(WATER_EDGES.harborEdgeX - 300, 50, 620, 1200, 24, 48);
 
-  const northGround = new THREE.Mesh(new THREE.PlaneGeometry(1400, 600), landMat);
-  northGround.rotation.x = -Math.PI / 2;
-  northGround.position.set(100, -0.06, -CITY_HALF - 300);
-  group.add(northGround);
+  let lastWaterNormalTime = -1;
+  const updateWater = (time: number) => {
+    waterBump.offset.set(time * 0.025, -time * 0.018);
+    // Update vertex displacement every frame (~3k verts total, very fast)
+    for (const w of [seaWater, harborWater]) {
+      const pos = w.geo.attributes.position as THREE.BufferAttribute;
+      const arr = w.worldXZ;
+      for (let i = 0; i < pos.count; i++) {
+        pos.setY(i, sampleWaterWave(arr[i * 2], arr[i * 2 + 1], time));
+      }
+      pos.needsUpdate = true;
+      if (time - lastWaterNormalTime > 0.04 || lastWaterNormalTime < 0) {
+        w.geo.computeVertexNormals();
+      }
+    }
+    if (time - lastWaterNormalTime > 0.04 || lastWaterNormalTime < 0) {
+      lastWaterNormalTime = time;
+    }
+  };
+  updateWater(0);
 
-  const hillMatA = new THREE.MeshStandardMaterial({ color: C.grassHill, roughness: 0.92, flatShading: true });
-  const hillMatB = new THREE.MeshStandardMaterial({ color: C.grassHillFar, roughness: 0.92, flatShading: true });
-  const hills: Array<[number, number, number, number, boolean]> = [
-    [-260, -450, 110, 58, true],
-    [-80, -470, 130, 74, false],
-    [130, -460, 140, 82, true],
-    [340, -450, 125, 68, false],
-    [480, -240, 110, 56, true],
-    [495, -20, 135, 72, false],
-    [485, 190, 115, 52, true],
-  ];
-  for (const [hx, hz, rad, h, alt] of hills) {
-    const hGeo = new THREE.ConeGeometry(rad, h, 7);
-    const hm = new THREE.Mesh(hGeo, alt ? hillMatA : hillMatB);
-    hm.position.set(hx, h * 0.45 - 2, hz);
-    group.add(hm);
+  // East & North noise-displaced terrain & mountain ridges (zero-overlap partition)
+  const grassLow = new THREE.Color(C.grassHill);
+  const grassMid = new THREE.Color(C.grassHillFar);
+  const scrub = new THREE.Color('#9c9668');
+  const rock = new THREE.Color('#7f7a73');
+  const hillColor = (_wx: number, wy: number, _wz: number) => {
+    if (wy < 10) return grassLow.clone().lerp(grassMid, THREE.MathUtils.clamp(wy / 10, 0, 1));
+    if (wy < 30) return grassMid.clone().lerp(scrub, THREE.MathUtils.clamp((wy - 10) / 20, 0, 1));
+    return scrub.clone().lerp(rock, THREE.MathUtils.clamp((wy - 30) / 36, 0, 1));
+  };
+
+  const eastTerrain = buildDisplacedField(
+    CITY_HALF,
+    CITY_HALF + 420,
+    -CITY_HALF,
+    WATER_EDGES.beachStartZ + 0.5,
+    48,
+    72,
+    hillColor,
+    grassBump,
+    0.16,
+  );
+  group.add(eastTerrain);
+
+  const northTerrain = buildDisplacedField(
+    -CITY_HALF - 16,
+    CITY_HALF + 420,
+    -CITY_HALF - 420,
+    -CITY_HALF,
+    88,
+    46,
+    hillColor,
+    grassBump,
+    0.16,
+  );
+  group.add(northTerrain);
+
+  // Noise-displaced coastal boulders along the shoreline
+  const rockMat = new THREE.MeshStandardMaterial({ color: '#7d7a72', roughness: 0.92, flatShading: true });
+  for (let i = 0; i < 16; i++) {
+    const bx = -290 + i * 42 + fbm2D(i * 1.7, 3.1, 2) * 14;
+    const bz = WATER_EDGES.seaStartZ - 14 + fbm2D(i * 2.3, -1.9, 2) * 10;
+    const r = 1.6 + Math.abs(fbm2D(i * 0.9, 4.7, 2)) * 2.6;
+    const bGeo = new THREE.IcosahedronGeometry(r, 1);
+    const bp = bGeo.attributes.position as THREE.BufferAttribute;
+    for (let v = 0; v < bp.count; v++) {
+      const vx = bp.getX(v);
+      const vy = bp.getY(v);
+      const vz = bp.getZ(v);
+      const disp = 1 + displace3D(vx * 0.6, vy * 0.6, vz * 0.6, i * 1.7) * 0.36;
+      bp.setXYZ(v, vx * disp * 1.15, vy * disp * 0.72, vz * disp);
+    }
+    bGeo.computeVertexNormals();
+    const rockMesh = new THREE.Mesh(bGeo, rockMat);
+    rockMesh.position.set(bx, getGroundHeight(bx, bz) + r * 0.25, bz);
+    rockMesh.castShadow = shadows;
+    rockMesh.receiveShadow = shadows;
+    group.add(rockMesh);
   }
 
   // Buildings
@@ -294,38 +454,74 @@ export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshB
 
   const addProp = (p: PropDef) => {
     const s = p.scale ?? 1;
+    // Ground props cleanly onto noise-displaced dunes/park mounds (or curb height on city blocks)
+    const isOffCity = p.z > WATER_EDGES.beachStartZ || p.z < -CITY_HALF || p.x > CITY_HALF;
+    const baseGroundY = isOffCity ? getGroundHeight(p.x, p.z) : Math.max(CURB_HEIGHT, getGroundHeight(p.x, p.z));
     if (p.kind === 'tree_round') {
       const g = new THREE.Group();
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28 * s, 0.4 * s, 2.8 * s, 6), trunkMat);
       trunk.position.y = 1.4 * s;
       trunk.castShadow = shadows;
       g.add(trunk);
-      const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(2.1 * s, 0), foliageMat);
+      // Noise-displaced organic low-poly canopy unique per tree position
+      const crownGeo = new THREE.IcosahedronGeometry(2.15 * s, 1);
+      const cp = crownGeo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < cp.count; i++) {
+        const vx = cp.getX(i);
+        const vy = cp.getY(i);
+        const vz = cp.getZ(i);
+        const disp = 1 + displace3D(vx * 0.55, vy * 0.55, vz * 0.55, p.id * 0.73) * 0.28;
+        cp.setXYZ(i, vx * disp, vy * disp * 0.92, vz * disp);
+      }
+      crownGeo.computeVertexNormals();
+      const crown = new THREE.Mesh(crownGeo, foliageMat);
       crown.position.y = 3.8 * s;
       crown.castShadow = shadows;
       g.add(crown);
-      g.position.set(p.x, CURB_HEIGHT, p.z);
+      g.position.set(p.x, baseGroundY, p.z);
       group.add(g);
     } else if (p.kind === 'tree_palm') {
       const g = new THREE.Group();
+      const lean = 0.06 + displace3D(p.x * 0.05, 0, p.z * 0.05, p.id) * 0.09;
       const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * s, 0.36 * s, 7.6 * s, 6), trunkMat);
       trunk.position.y = 3.8 * s;
-      trunk.rotation.z = 0.08;
+      trunk.rotation.z = lean;
       trunk.castShadow = shadows;
       g.add(trunk);
+      const topX = -Math.sin(lean) * 3.8 * s;
       for (let i = 0; i < 6; i++) {
-        const ang = (i / 6) * Math.PI * 2;
-        const frond = new THREE.Mesh(new THREE.BoxGeometry(3.4 * s, 0.16 * s, 0.85 * s), palmLeafMat);
-        frond.position.set(Math.cos(ang) * 1.4 * s - 0.2, 7.4 * s, Math.sin(ang) * 1.4 * s);
+        const ang = (i / 6) * Math.PI * 2 + p.id * 0.3;
+        const frondGeo = new THREE.BoxGeometry(3.4 * s, 0.16 * s, 0.88 * s, 4, 1, 1);
+        const fp = frondGeo.attributes.position as THREE.BufferAttribute;
+        for (let k = 0; k < fp.count; k++) {
+          const fx = fp.getX(k);
+          const normX = (fx / (1.7 * s) + 1) * 0.5;
+          fp.setY(k, fp.getY(k) - normX * normX * 0.55 * s + displace3D(fx, 0, fp.getZ(k), i + p.id) * 0.08 * s);
+        }
+        frondGeo.computeVertexNormals();
+        const frond = new THREE.Mesh(frondGeo, palmLeafMat);
+        frond.position.set(topX + Math.cos(ang) * 1.45 * s, 7.45 * s, Math.sin(ang) * 1.45 * s);
         frond.rotation.y = -ang;
-        frond.rotation.z = -0.35;
+        frond.rotation.z = -0.22;
         g.add(frond);
       }
-      g.position.set(p.x, CURB_HEIGHT, p.z);
+      g.position.set(p.x, baseGroundY - 0.12, p.z);
       group.add(g);
     } else if (p.kind === 'hedge') {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(6.5, 1.3, 1.3), foliageMat);
-      m.position.set(p.x, CURB_HEIGHT + 0.65, p.z);
+      const hGeo = new THREE.BoxGeometry(6.5, 1.3, 1.3, 6, 2, 2);
+      const hp = hGeo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < hp.count; i++) {
+        const vx = hp.getX(i);
+        const vy = hp.getY(i);
+        const vz = hp.getZ(i);
+        if (vy > -0.5) {
+          const d = displace3D(vx * 0.45, vy * 0.8, vz * 0.7, p.id * 1.1) * 0.18;
+          hp.setXYZ(i, vx, vy + Math.abs(d), vz + d * 0.65);
+        }
+      }
+      hGeo.computeVertexNormals();
+      const m = new THREE.Mesh(hGeo, foliageMat);
+      m.position.set(p.x, baseGroundY + 0.65, p.z);
       m.rotation.y = p.yaw ?? 0;
       m.castShadow = shadows;
       group.add(m);
@@ -400,5 +596,5 @@ export function buildCityMeshes(layout: CityLayout, shadows: boolean): CityMeshB
 
   for (const p of layout.props) addProp(p);
 
-  return { group, facadeMaterials, lampBulbMaterial, seaMesh };
+  return { group, facadeMaterials, lampBulbMaterial, seaMesh, updateWater };
 }

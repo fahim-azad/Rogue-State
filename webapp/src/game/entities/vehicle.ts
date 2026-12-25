@@ -2,6 +2,7 @@ import { CITY_CAR_BOUNDS, WORLD_BOUNDS } from '../data/city';
 import { VEHICLE_SPECS } from '../data/vehicles';
 import { clamp, lerp, pushCircleOutOfAABB } from '../math';
 import type { AABB, GameEvent, VehicleState } from '../types';
+import { getGroundHeight, getSurfaceKind, sampleSuspensionBump } from '../world/noise';
 
 export interface VehicleInput {
   throttle: number;  // -1..1
@@ -29,9 +30,23 @@ export function stepVehiclePhysics(
   const rx = cosY;
   const rz = -sinY;
 
+  // Sample terrain surface under vehicle for noise-displaced drag, grip & slope physics
+  const surface = getSurfaceKind(v.x, v.z);
+  const surfDrag = surface === 'sand' ? 9.5 : surface === 'grass' || surface === 'park' ? 6.8 : 5.0;
+  const surfGripScale = surface === 'sand' ? 0.62 : surface === 'grass' || surface === 'park' ? 0.78 : 1.0;
+
   // Project velocity into vehicle local frame
   let forwardV = v.vx * fx + v.vz * fz;
   let lateralV = v.vx * rx + v.vz * rz;
+
+  // Sample front/rear & left/right ground heights for real slope pitch, roll & gravity
+  const wheelBaseHalf = spec.length * 0.36;
+  const trackHalf = spec.width * 0.44;
+  const frontY = getGroundHeight(v.x + fx * wheelBaseHalf, v.z + fz * wheelBaseHalf);
+  const rearY = getGroundHeight(v.x - fx * wheelBaseHalf, v.z - fz * wheelBaseHalf);
+  const leftY = getGroundHeight(v.x + rx * trackHalf, v.z + rz * trackHalf);
+  const rightY = getGroundHeight(v.x - rx * trackHalf, v.z - rz * trackHalf);
+  const slopeGrade = (frontY - rearY) / Math.max(0.5, wheelBaseHalf * 2);
 
   if (!v.wrecked) {
     const throttle = clamp(input.throttle, -1, 1);
@@ -39,30 +54,35 @@ export function stepVehiclePhysics(
     v.steerAngle = lerp(v.steerAngle, steerTarget, clamp(dt * 10, 0, 1));
 
     // Acceleration / braking / reverse
+    const surfaceAccelScale = surface === 'sand' ? 0.78 : surface === 'grass' ? 0.88 : 1.0;
     if (throttle > 0.05) {
       if (forwardV < -0.5) {
         forwardV += spec.brake * throttle * dt;
       } else {
-        forwardV += spec.accel * throttle * dt;
+        forwardV += spec.accel * surfaceAccelScale * throttle * dt;
       }
     } else if (throttle < -0.05) {
       if (forwardV > 0.5) {
         forwardV += spec.brake * throttle * dt;
       } else {
-        forwardV += spec.accel * 0.65 * throttle * dt;
+        forwardV += spec.accel * 0.65 * surfaceAccelScale * throttle * dt;
       }
     } else {
-      // Rolling drag
-      const drag = Math.sign(forwardV) * Math.min(Math.abs(forwardV), 5.0 * dt);
+      // Surface-aware rolling drag
+      const drag = Math.sign(forwardV) * Math.min(Math.abs(forwardV), surfDrag * dt);
       forwardV -= drag;
     }
+
+    // Subtle slope gravity along displaced dunes & hills
+    forwardV -= clamp(slopeGrade, -0.45, 0.45) * 9.2 * dt;
 
     if (input.handbrake) {
       const hb = Math.sign(forwardV) * Math.min(Math.abs(forwardV), spec.brake * 0.9 * dt);
       forwardV -= hb;
     }
 
-    forwardV = clamp(forwardV, -spec.reverseSpeed, spec.maxSpeed);
+    const surfMaxSpeed = surface === 'sand' ? spec.maxSpeed * 0.72 : surface === 'grass' ? spec.maxSpeed * 0.85 : spec.maxSpeed;
+    forwardV = clamp(forwardV, -spec.reverseSpeed, surfMaxSpeed);
 
     // Speed-sensitive steering
     const speedFactor = clamp(Math.abs(forwardV) / 5.5, 0, 1);
@@ -72,20 +92,37 @@ export function stepVehiclePhysics(
     const yawRate = -input.steer * spec.turnRate * speedFactor * highSpeedTame * driftBoost * dirSign;
     v.yaw += yawRate * dt;
 
-    // Lateral grip (lower when handbraking for arcade drifts!)
-    const grip = input.handbrake ? spec.driftGrip * 0.25 : spec.driftGrip;
+    // Lateral grip (lower on sand/grass and when handbraking for arcade drifts!)
+    const baseGrip = spec.driftGrip * surfGripScale;
+    const grip = input.handbrake ? baseGrip * 0.25 : baseGrip;
     lateralV *= Math.pow(1 - grip, dt * 8.5);
 
-    // Body roll and pitch animation
-    const targetRoll = clamp(input.steer * (forwardV / spec.maxSpeed) * (input.handbrake ? 0.14 : 0.08), -0.16, 0.16);
-    const targetPitch = clamp(-throttle * 0.04 + (input.handbrake ? 0.04 : 0), -0.06, 0.06);
-    v.bodyRoll = lerp(v.bodyRoll, targetRoll, clamp(dt * 8, 0, 1));
-    v.bodyPitch = lerp(v.bodyPitch, targetPitch, clamp(dt * 8, 0, 1));
+    // Noise-displaced terrain slope tilt + suspension micro-bounce + steering roll/pitch
+    const slopePitch = clamp(Math.atan2(rearY - frontY, wheelBaseHalf * 2), -0.42, 0.42);
+    const slopeRoll = clamp(Math.atan2(leftY - rightY, trackHalf * 2), -0.38, 0.38);
+    const speedNorm = clamp(Math.abs(forwardV) / 22, 0, 1);
+    const bump = sampleSuspensionBump(v.x, v.z, surface) * speedNorm;
+    const bumpRoll = sampleSuspensionBump(v.x + 1.3, v.z - 0.9, surface) * speedNorm * 0.75;
+
+    const targetRoll = clamp(
+      slopeRoll + input.steer * (forwardV / spec.maxSpeed) * (input.handbrake ? 0.14 : 0.08) + bumpRoll,
+      -0.44,
+      0.44,
+    );
+    const targetPitch = clamp(
+      slopePitch - throttle * 0.04 + (input.handbrake ? 0.04 : 0) + bump * 0.9,
+      -0.46,
+      0.46,
+    );
+    v.bodyRoll = lerp(v.bodyRoll, targetRoll, clamp(dt * 10, 0, 1));
+    v.bodyPitch = lerp(v.bodyPitch, targetPitch, clamp(dt * 10, 0, 1));
   } else {
     forwardV *= Math.max(0, 1 - dt * 2.5);
     lateralV *= Math.max(0, 1 - dt * 4);
-    v.bodyRoll = lerp(v.bodyRoll, 0, dt * 5);
-    v.bodyPitch = lerp(v.bodyPitch, 0, dt * 5);
+    const slopePitch = clamp(Math.atan2(rearY - frontY, wheelBaseHalf * 2), -0.42, 0.42);
+    const slopeRoll = clamp(Math.atan2(leftY - rightY, trackHalf * 2), -0.38, 0.38);
+    v.bodyRoll = lerp(v.bodyRoll, slopeRoll, dt * 6);
+    v.bodyPitch = lerp(v.bodyPitch, slopePitch, dt * 6);
     v.sirenOn = false;
   }
 
@@ -102,6 +139,13 @@ export function stepVehiclePhysics(
   v.x += v.vx * dt;
   v.z += v.vz * dt;
   v.wheelSpin += (forwardV / spec.wheelRadius) * dt;
+
+  // Follow noise-displaced ground height with suspension smoothing & high-frequency bumps
+  const targetGroundY = getGroundHeight(v.x, v.z);
+  const speedNormY = clamp(Math.abs(v.speed) / 18, 0, 1);
+  const suspJolt = sampleSuspensionBump(v.x, v.z, surface) * speedNormY * 0.65;
+  const followRate = targetGroundY > v.y ? 14 : 9.5; // slight float over dune crests
+  v.y = lerp(v.y, Math.max(targetGroundY + suspJolt, -1.5), clamp(dt * followRate, 0, 1));
 
   // Collision against static AABBs using two sphere proxy (front & back)
   let crashImpact = 0;

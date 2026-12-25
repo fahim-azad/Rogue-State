@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { createRng } from '../game/math';
+import { fbm2D } from '../game/world/noise';
 
 const facadeCache = new Map<string, { map: THREE.CanvasTexture; emissiveMap: THREE.CanvasTexture }>();
 
@@ -166,5 +167,54 @@ export function createAsphaltTexture(): THREE.CanvasTexture {
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(36, 36);
+  return tex;
+}
+
+const bumpCache = new Map<string, THREE.CanvasTexture>();
+
+/** Generate a seamless-feeling procedural fBm noise bump map for tactile surface relief */
+export function createNoiseBumpTexture(
+  key: string,
+  freq = 0.08,
+  octaves = 3,
+  repeat = 12,
+): THREE.CanvasTexture {
+  const cacheKey = `${key}_${freq}_${octaves}_${repeat}`;
+  const existing = bumpCache.get(cacheKey);
+  if (existing) return existing;
+
+  const size = 128;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d')!;
+  const img = ctx.createImageData(size, size);
+  const seed = key.split('').reduce((acc, ch) => acc + ch.charCodeAt(0) * 13, 0) * 0.17;
+
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      // Blend periodically across edges so tiling has no harsh seams
+      const u = (x / size) * Math.PI * 2;
+      const v = (y / size) * Math.PI * 2;
+      const n = fbm2D(
+        Math.cos(u) * freq * 18 + Math.sin(u) * freq * 6 + seed,
+        Math.cos(v) * freq * 18 + Math.sin(v) * freq * 6 - seed * 0.7,
+        octaves,
+      );
+      const val = Math.max(0, Math.min(255, Math.round(128 + n * 110)));
+      const idx = (y * size + x) * 4;
+      img.data[idx] = val;
+      img.data[idx + 1] = val;
+      img.data[idx + 2] = val;
+      img.data[idx + 3] = 255;
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeat, repeat);
+  bumpCache.set(cacheKey, tex);
   return tex;
 }

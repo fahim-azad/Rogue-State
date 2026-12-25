@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { getSpecialLot } from '../game/data/city';
+import { CITY_HALF, CURB_HEIGHT, getSpecialLot, isOnRoad } from '../game/data/city';
 import { MISSIONS } from '../game/data/missions';
 import type { GameEngine } from '../game/engine';
+import { getSurfaceKind } from '../game/world/noise';
 import { sampleSky } from '../game/world/sky';
 import { buildCityMeshes, type CityMeshBundle } from './cityMesh';
 import {
@@ -179,9 +180,14 @@ export class GameRenderer {
   render(engine: GameEngine): void {
     const t = engine.simTime;
 
+    // Animate noise-displaced sea & harbor waves
+    this.cityBundle.updateWater(t);
+
     // Update shadow toggle dynamically
     if (this.renderer.shadowMap.enabled !== engine.settings.shadows) {
       this.renderer.shadowMap.enabled = engine.settings.shadows;
+      this.sunLight.castShadow = engine.settings.shadows;
+      this.renderer.shadowMap.needsUpdate = true;
     }
 
     // Camera sync
@@ -217,11 +223,25 @@ export class GameRenderer {
     }
     this.cityBundle.lampBulbMaterial.emissiveIntensity = sky.nightFactor > 0.2 ? sky.nightFactor * 2.8 : 0;
 
+    const getCharacterVisualY = (x: number, z: number, simY: number): number => {
+      if (Math.abs(x) < CITY_HALF && Math.abs(z) < CITY_HALF && !isOnRoad(x, z)) {
+        const surf = getSurfaceKind(x, z);
+        if (surf !== 'park') {
+          return simY + CURB_HEIGHT;
+        }
+      }
+      return simY;
+    };
+
     // Player mesh
     const showPlayerOnFoot = engine.player.inVehicleId === null;
     this.playerMesh.root.visible = showPlayerOnFoot;
     if (showPlayerOnFoot) {
-      this.playerMesh.root.position.set(engine.player.x, engine.player.y + 0.18, engine.player.z);
+      this.playerMesh.root.position.set(
+        engine.player.x,
+        getCharacterVisualY(engine.player.x, engine.player.z, engine.player.y),
+        engine.player.z,
+      );
       this.playerMesh.root.rotation.y = engine.player.yaw;
       poseCharacterMesh(
         this.playerMesh,
@@ -267,7 +287,7 @@ export class GameRenderer {
         this.scene.add(mesh.root);
         this.pedMeshes.set(p.id, mesh);
       }
-      mesh.root.position.set(p.x, p.y + 0.18, p.z);
+      mesh.root.position.set(p.x, getCharacterVisualY(p.x, p.z, p.y), p.z);
       mesh.root.rotation.y = p.yaw;
       poseCharacterMesh(mesh, p.pose, p.walkPhase, p.role === 'cop' && engine.wanted.stars >= 2, false);
     }

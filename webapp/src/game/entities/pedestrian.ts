@@ -1,6 +1,7 @@
 import { BLOCK_COORDS, WORLD_BOUNDS } from '../data/city';
 import { clamp, dist, lerpAngle, pushCircleOutOfAABB } from '../math';
 import type { AABB, PedState, PlayerState } from '../types';
+import { getGroundHeight } from '../world/noise';
 
 export function getSidewalkCorner(blockIdx: number, corner: number): { x: number; z: number } {
   const bx = blockIdx % 8;
@@ -43,6 +44,7 @@ export function stepPedestrian(
     ped.vz *= Math.max(0, 1 - dt * 6);
     ped.x += ped.vx * dt;
     ped.z += ped.vz * dt;
+    ped.y = getGroundHeight(ped.x, ped.z);
     if (ped.knockedTimer <= 0 && ped.alive) {
       if (ped.role === 'cop') {
         ped.pose = 'idle';
@@ -144,6 +146,7 @@ export function movePedWithCollisions(ped: PedState, dt: number, colliders: AABB
 
   ped.x = clamp(ped.x, WORLD_BOUNDS.minX + 1.5, WORLD_BOUNDS.maxX - 1.5);
   ped.z = clamp(ped.z, WORLD_BOUNDS.minZ + 1.5, WORLD_BOUNDS.maxZ - 1.5);
+  ped.y = getGroundHeight(ped.x, ped.z);
 }
 
 export function alertNearbyPeds(

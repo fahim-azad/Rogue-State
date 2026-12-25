@@ -51,6 +51,7 @@ import type {
   WantedState,
 } from './types';
 import { buildCityLayout, type CityLayout } from './world/cityLayout';
+import { getGroundHeight } from './world/noise';
 import { createRoadGraph, type RoadGraph } from './world/roadGraph';
 
 export interface EngineOptions {
@@ -573,7 +574,7 @@ export class GameEngine {
         this.player.inVehicleId = null;
         this.player.x = exitX;
         this.player.z = exitZ;
-        this.player.y = 0;
+        this.player.y = getGroundHeight(exitX, exitZ);
         currentVehicle.driverType = 'none';
         currentVehicle.hornOn = false;
         this.emit({ type: 'door' });

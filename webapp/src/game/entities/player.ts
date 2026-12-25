@@ -3,6 +3,7 @@ import { WORLD_BOUNDS, isInWater } from '../data/city';
 import { VEHICLE_SPECS } from '../data/vehicles';
 import { clamp, dist, lerpAngle, pushCircleOutOfAABB } from '../math';
 import type { AABB, GameEvent, InputState, PedState, PlayerState, VehicleState } from '../types';
+import { getGroundHeight, getSurfaceKind } from '../world/noise';
 
 export function stepPlayerOnFoot(
   player: PlayerState,
@@ -31,6 +32,7 @@ export function stepPlayerOnFoot(
     player.x += player.vx * dt;
     player.z += player.vz * dt;
     resolvePlayerCollisions(player, colliders);
+    player.y = getGroundHeight(player.x, player.z);
     if (player.knockedTimer <= 0) {
       player.pose = 'idle';
     }
@@ -67,6 +69,7 @@ export function stepPlayerOnFoot(
     player.vz = (dz / d) * spd;
     player.x += player.vx * dt;
     player.z += player.vz * dt;
+    player.y = getGroundHeight(player.x, player.z);
     player.yaw = lerpAngle(player.yaw, Math.atan2(dx, dz), dt * 12);
     player.pose = 'run';
     player.walkPhase += dt * 12;
@@ -87,7 +90,9 @@ export function stepPlayerOnFoot(
     mz /= Math.max(1, mLen);
   }
 
-  const moveSpeed = input.sprint ? 8.6 : 5.0;
+  const surface = getSurfaceKind(player.x, player.z);
+  const surfSpeedScale = surface === 'sand' ? 0.86 : 1.0;
+  const moveSpeed = (input.sprint ? 8.6 : 5.0) * surfSpeedScale;
   player.vx = mx * moveSpeed;
   player.vz = mz * moveSpeed;
 
@@ -98,20 +103,23 @@ export function stepPlayerOnFoot(
     emit({ type: 'jump' });
   }
 
-  // Gravity
-  player.vy -= 20.0 * dt;
-  player.y += player.vy * dt;
-  if (player.y <= 0) {
-    player.y = 0;
-    player.vy = 0;
-    player.onGround = true;
-  }
-
   const prevX = player.x;
   const prevZ = player.z;
   player.x += player.vx * dt;
   player.z += player.vz * dt;
   resolvePlayerCollisions(player, colliders);
+
+  // Gravity against noise-displaced terrain heightfield
+  const groundY = getGroundHeight(player.x, player.z);
+  player.vy -= 20.0 * dt;
+  player.y += player.vy * dt;
+  if (player.y <= groundY) {
+    player.y = groundY;
+    player.vy = 0;
+    player.onGround = true;
+  } else if (player.y - groundY < 0.35 && player.vy <= 0 && player.onGround) {
+    player.y = groundY;
+  }
 
   // Softly push out of parked/slow cars on foot
   for (let i = 0; i < vehicles.length; i++) {

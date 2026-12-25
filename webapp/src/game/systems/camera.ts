@@ -1,5 +1,6 @@
 import { clamp, lerp, lerpAngle } from '../math';
 import type { AABB, CameraState, GamePhase, PlayerState, VehicleState } from '../types';
+import { getGroundHeight } from '../world/noise';
 
 export function updateCamera(
   cam: CameraState,
@@ -101,7 +102,8 @@ export function updateCamera(
   }
 
   const desiredX = anchorX + dirX * finalDist;
-  const desiredY = Math.max(anchorY + dirY * finalDist + (targetHeight - 1.8) * 0.28, 1.35);
+  const camGround = getGroundHeight(desiredX, anchorZ + dirZ * finalDist);
+  const desiredY = Math.max(anchorY + dirY * finalDist + (targetHeight - 1.8) * 0.28, camGround + 1.35);
   const desiredZ = anchorZ + dirZ * finalDist;
 
   const posBlend = clamp(dt * (vehicle ? 11 : 14), 0, 1);
