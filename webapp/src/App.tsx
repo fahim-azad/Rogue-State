@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { SoundEngine } from './audio/SoundEngine';
 import type { MenuTab } from './game/brand';
 import { GameEngine } from './game/engine';
-import type { HudSnapshot, InputState, SaveData, SettingsState, Vec2 } from './game/types';
+import type { GenderId, HairId, HudSnapshot, InputState, SaveData, SettingsState, Vec2 } from './game/types';
 import { HudOverlay } from './hud/HudOverlay';
 import type { TouchInputState } from './hud/TouchControls';
 import { GameRenderer } from './renderer/GameRenderer';
 
-const SAVE_KEY = 'palmera_city_gta_save_v1';
+const SAVE_KEY = 'palmera_city_gta_save_v3';
 
 function loadSave(ignore: boolean): SaveData | null {
   if (ignore) return null;
@@ -28,6 +28,13 @@ function writeSave(data: SaveData): void {
   }
 }
 
+function detectInitialMobile(): boolean {
+  if (typeof window === 'undefined') return false;
+  const narrow = window.innerWidth <= 768;
+  const coarse = window.matchMedia?.('(pointer: coarse)').matches ?? false;
+  return narrow || (coarse && window.innerWidth <= 960);
+}
+
 export default function App() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<GameEngine | null>(null);
@@ -43,20 +50,34 @@ export default function App() {
   const queuedButtonsRef = useRef({
     interact: false,
     switchWeapon: false,
+    reload: false,
     pause: false,
   });
 
   const [hud, setHud] = useState<HudSnapshot | null>(null);
-  const [isMobile, setIsMobile] = useState<boolean>(() => {
-    return typeof window !== 'undefined' && (window.innerWidth <= 820 || 'ontouchstart' in window);
-  });
+  const [isMobile, setIsMobile] = useState<boolean>(detectInitialMobile);
+  const [muted, setMuted] = useState<boolean>(false);
 
   useEffect(() => {
     const onResize = () => {
-      setIsMobile(window.innerWidth <= 820 || 'ontouchstart' in window);
+      setIsMobile(detectInitialMobile());
+    };
+    const onTouchStart = () => {
+      if (window.innerWidth <= 960) setIsMobile(true);
+    };
+    const onMousePointer = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' && window.innerWidth > 768) {
+        setIsMobile(false);
+      }
     };
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('pointerdown', onMousePointer, { passive: true });
+    return () => {
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('pointerdown', onMousePointer);
+    };
   }, []);
 
   useEffect(() => {
@@ -86,12 +107,15 @@ export default function App() {
     const renderer = new GameRenderer(container, engine);
     setHud(engine.getHudSnapshot());
 
-    // Keyboard & mouse state
     const keys = new Set<string>();
     const edge = {
       interact: false,
       attack: false,
       switchWeapon: false,
+      selectWeaponSlot: null as number | null,
+      dodge: false,
+      doorToggle: false, useDoor:false, buildingDoor:false,
+      reload: false,
       cameraCycle: false,
       map: false,
       pause: false,
@@ -115,9 +139,32 @@ export default function App() {
         if (code === 'KeyF') edge.interact = true;
         if (code === 'KeyJ') edge.attack = true;
         if (code === 'KeyQ') edge.switchWeapon = true;
+        if (code === 'KeyR') edge.reload = true;
+        if (code === 'KeyC') edge.dodge = true;
+        if(code==='KeyE') edge.useDoor=true;
+        if(code==='KeyB') edge.buildingDoor=true;
+        if (code === 'KeyK') edge.doorToggle = true;
         if (code === 'KeyV') edge.cameraCycle = true;
         if (code === 'KeyM') edge.map = true;
         if (code === 'Escape') edge.pause = true;
+        if (code === 'KeyO' && (engine.phase === 'playing' || engine.phase === 'paused')) {
+          if (engine.phase === 'paused' && engine.menuTab === 'WARDROBE') {
+            engine.setPaused(false);
+          } else {
+            engine.setMenuTab('WARDROBE');
+            engine.setPaused(true);
+          }
+          setHud(engine.getHudSnapshot());
+        }
+        if (code.startsWith('Digit')) {
+          const n = parseInt(code.slice(5), 10);
+          if (n >= 1 && n <= 8) edge.selectWeaponSlot = n;
+        }
+        if (code === 'KeyN') {
+          const next = !sound.isMuted();
+          sound.setMuted(next);
+          setMuted(next);
+        }
       }
       keys.add(code);
     };
@@ -137,9 +184,10 @@ export default function App() {
         lastDragY = e.clientY;
         if (document.pointerLockElement !== renderer.renderer.domElement && renderer.renderer.domElement.requestPointerLock) {
           try {
-            renderer.renderer.domElement.requestPointerLock();
+            const p = renderer.renderer.domElement.requestPointerLock() as unknown as Promise<void> | undefined;
+            if (p && typeof p.catch === 'function') p.catch(() => {});
           } catch {
-            // Pointer lock may fail in automated/sandboxed browsers; drag still works!
+            // Pointer lock may fail in automated/sandboxed browsers; drag still works.
           }
         }
       }
@@ -207,6 +255,11 @@ export default function App() {
         attackHeld: mouseDown || keys.has('KeyJ') || touch.hit,
         attackPressed: edge.attack,
         switchWeaponPressed: edge.switchWeapon || qb.switchWeapon,
+        selectWeaponSlot: edge.selectWeaponSlot,
+        blockHeld: keys.has('KeyG'),
+        dodgePressed: edge.dodge,
+        doorTogglePressed: edge.doorToggle, useDoor:edge.useDoor||touch.useDoor, buildingDoor:edge.buildingDoor||touch.buildingDoor,
+        reloadPressed: edge.reload || qb.reload,
         hornHeld: keys.has('KeyH'),
         cameraCyclePressed: edge.cameraCycle,
         mapPressed: edge.map,
@@ -215,19 +268,24 @@ export default function App() {
         lookPitchDelta: edge.lookPitch + touch.lookDeltaY,
       };
 
-      // Reset single-frame edges
       edge.interact = false;
       edge.attack = false;
       edge.switchWeapon = false;
+      edge.selectWeaponSlot = null;
+      edge.dodge = false;
+      edge.doorToggle = edge.useDoor = edge.buildingDoor = false;
+      edge.reload = false;
       edge.cameraCycle = false;
       edge.map = false;
       edge.pause = false;
       edge.lookYaw = 0;
       edge.lookPitch = 0;
+      touch.useDoor=touch.buildingDoor=false;
       touch.lookDeltaX = 0;
       touch.lookDeltaY = 0;
       qb.interact = false;
       qb.switchWeapon = false;
+      qb.reload = false;
       qb.pause = false;
 
       const prevPhase = engine.phase;
@@ -241,7 +299,6 @@ export default function App() {
         }
       }
 
-      // Audio events & continuous rumble/siren
       const events = engine.drainEvents();
       if (events.length > 0) sound.playEvents(events);
       const activeVeh =
@@ -257,25 +314,31 @@ export default function App() {
           }
         }
       }
+      const skidIntensity = activeVeh
+        ? (() => {
+            const sinY = Math.sin(activeVeh.yaw);
+            const cosY = Math.cos(activeVeh.yaw);
+            const lat = Math.abs(activeVeh.vx * cosY - activeVeh.vz * sinY);
+            return Math.max(0, Math.min(1, (lat - 2.2) / 7.0 + (input.jumpOrBrake && Math.abs(activeVeh.speed) > 6 ? 0.55 : 0)));
+          })()
+        : 0;
       sound.updateContinuous(
         Boolean(activeVeh),
         activeVeh ? Math.abs(activeVeh.speed) : 0,
+        skidIntensity,
         sirenNear,
         dt,
         engine.phase === 'paused',
       );
 
-      // Render 3D scene every frame
       renderer.render(engine);
 
-      // Throttled React HUD snapshot (~20 Hz)
       hudTimer += dt;
       if (hudTimer >= 0.05 || events.length > 0 || prevPhase !== engine.phase) {
         hudTimer = 0;
         setHud(engine.getHudSnapshot());
       }
 
-      // Periodic autosave
       saveTimer += dt;
       if (saveTimer >= 2.5) {
         saveTimer = 0;
@@ -300,6 +363,15 @@ export default function App() {
     };
   }, []);
 
+  const handleToggleMute = () => {
+    const s = soundRef.current;
+    if (!s) return;
+    s.unlock();
+    const next = !s.isMuted();
+    s.setMuted(next);
+    setMuted(next);
+  };
+
   const handleClosePause = () => {
     engineRef.current?.setPaused(false);
     setHud(engineRef.current?.getHudSnapshot() ?? null);
@@ -322,6 +394,22 @@ export default function App() {
       soundRef.current?.setVolume(patch.volume);
     }
     writeSave(engineRef.current.getSaveData());
+    setHud(engineRef.current?.getHudSnapshot() ?? null);
+  };
+
+  const handleUpdateAppearance = (patch: {
+    gender?: GenderId;
+    hairStyle?: HairId;
+    outfitId?: string;
+    shirtColor?: string;
+    pantsColor?: string;
+    garmentColor?: string;
+    skinColor?: string;
+    hairColor?: string;
+  }) => {
+    if (!engineRef.current) return;
+    engineRef.current.updateAppearance(patch);
+    writeSave(engineRef.current.getSaveData());
     setHud(engineRef.current.getHudSnapshot());
   };
 
@@ -329,7 +417,7 @@ export default function App() {
     if (!engineRef.current) return;
     engineRef.current.resetNewGame();
     writeSave(engineRef.current.getSaveData());
-    setHud(engineRef.current.getHudSnapshot());
+    setHud(engineRef.current?.getHudSnapshot() ?? null);
   };
 
   return (
@@ -339,11 +427,14 @@ export default function App() {
         <HudOverlay
           hud={hud}
           isMobile={isMobile}
+          muted={muted}
           touchRef={touchRef}
+          onToggleMute={handleToggleMute}
           onClosePause={handleClosePause}
           onTabChange={handleTabChange}
           onSetWaypoint={handleSetWaypoint}
           onUpdateSettings={handleUpdateSettings}
+          onUpdateAppearance={handleUpdateAppearance}
           onNewGame={handleNewGame}
           onMobileEnterExit={() => {
             soundRef.current?.unlock();

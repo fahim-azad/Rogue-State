@@ -1,0 +1,41 @@
+import bpy,math,json,numpy as np
+from pathlib import Path
+from mathutils import Vector,Matrix
+folder=Path(__file__).resolve().parent
+bpy.ops.wm.open_mainfile(filepath=str(folder/'PalmeraFitted.blend'))
+scene=bpy.context.scene
+A=json.loads((folder/'doorAudit.json').read_text(encoding='utf-8-sig'))
+P=json.loads((folder.parents[1]/'src/game/data/interiorPlans.json').read_text())
+
+def coord(a):
+    x,z=a['cx'],a['cz']
+    u,v=a['nx'],a['nz']
+    w,d=(a['width'],a['depth']) if not u else (a['depth'],a['width'])
+    return Vector((x,-z,a['y'])),Vector((v,u,0)),Vector((u,-v,0)),w,d
+up=Vector((0,0,1))
+
+import csv,time,collections
+M=json.loads((folder/'measured.json').read_text())
+K=P['kits']
+t0=time.time()
+
+from mathutils.bvhtree import BVHTree
+ctrl={int(o.name[9:12]):o for o in scene.objects if o.name.startswith('Controls ') and 'Level' in o}
+doors=[o for o in scene.objects if 'Open' in o]
+print('Controls, doors',len(ctrl),len(doors),flush=True)
+old=[o.location.copy() for o in doors]
+for o in doors:o['Open']=1.;o.update_tag()
+cars={o.parent.name:o for o in scene.objects if o.parent and o.name.startswith(('Cab ','Service lift'))}
+stops=[];count=0
+
+for x,y in [(229,20),(229,26),(224,22),(234,22),(229,30)]:
+ light=bpy.data.lights.new('Review','POINT');light.energy=240;light.shadow_soft_size=.72
+ o=bpy.data.objects.new('Review',light);scene.collection.objects.link(o);o.location=(x,y,2.78)
+scene.render.engine='CYCLES';scene.cycles.samples=4;scene.cycles.use_denoising=True
+scene.render.resolution_x=960;scene.render.resolution_y=600;scene.render.resolution_percentage=100
+scene.render.image_settings.file_format='PNG'
+cam=scene.camera
+for name,pos,target,lens in [('Street337',(224,5,3.8),(229,17,3.25),26),('Hall337',(229,17.9,1.83),(229,27,1.7),15),('Shop337',(227.25,20.38,1.77),(222,19.6,1.45),17)]:
+ cam.location=pos;cam.rotation_euler=(Vector(target)-cam.location).to_track_quat('-Z','Y').to_euler();cam.data.lens=lens
+ bpy.context.view_layer.update()
+ scene.render.filepath=str(folder/(name+'.png'));bpy.ops.render.render(write_still=True)

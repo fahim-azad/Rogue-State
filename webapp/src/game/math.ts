@@ -135,3 +135,69 @@ export function pushCircleOutOfAABB(
   if (minD === dTop) return { hit: true, dx: 0, dz: -(dTop + radius) };
   return { hit: true, dx: 0, dz: dBottom + radius };
 }
+
+/**
+ * 2D slab ray-vs-AABB occlusion test against solid buildings/containers (ignores low props).
+ * Returns closest normalized hit t in [0, 1] or null if line segment is clear.
+ */
+export function raycastColliders2D(
+  x1: number,
+  z1: number,
+  x2: number,
+  z2: number,
+  colliders: ReadonlyArray<{ minX: number; maxX: number; minZ: number; maxZ: number; kind?: string }>,
+): { t: number; x: number; z: number } | null {
+  const dx = x2 - x1;
+  const dz = z2 - z1;
+  let bestT = Infinity;
+
+  for (let i = 0; i < colliders.length; i++) {
+    const c = colliders[i];
+    if (c.kind === 'prop') continue;
+    let tMin = 0;
+    let tMax = 1;
+
+    if (Math.abs(dx) < 1e-8) {
+      if (x1 < c.minX || x1 > c.maxX) continue;
+    } else {
+      const inv = 1 / dx;
+      let tx1 = (c.minX - x1) * inv;
+      let tx2 = (c.maxX - x1) * inv;
+      if (tx1 > tx2) { const tmp = tx1; tx1 = tx2; tx2 = tmp; }
+      tMin = Math.max(tMin, tx1);
+      tMax = Math.min(tMax, tx2);
+      if (tMin > tMax) continue;
+    }
+
+    if (Math.abs(dz) < 1e-8) {
+      if (z1 < c.minZ || z1 > c.maxZ) continue;
+    } else {
+      const inv = 1 / dz;
+      let tz1 = (c.minZ - z1) * inv;
+      let tz2 = (c.maxZ - z1) * inv;
+      if (tz1 > tz2) { const tmp = tz1; tz1 = tz2; tz2 = tmp; }
+      tMin = Math.max(tMin, tz1);
+      tMax = Math.min(tMax, tz2);
+      if (tMin > tMax) continue;
+    }
+
+    if (tMin >= 0 && tMin < bestT) {
+      bestT = tMin;
+    }
+  }
+
+  if (bestT <= 1) {
+    return { t: bestT, x: x1 + dx * bestT, z: z1 + dz * bestT };
+  }
+  return null;
+}
+
+export function hasLineOfSight2D(
+  x1: number,
+  z1: number,
+  x2: number,
+  z2: number,
+  colliders: ReadonlyArray<{ minX: number; maxX: number; minZ: number; maxZ: number; kind?: string }>,
+): boolean {
+  return raycastColliders2D(x1, z1, x2, z2, colliders) === null;
+}

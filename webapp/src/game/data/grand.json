@@ -1,0 +1,29 @@
+{
+  "blocks": [[0,2],[0,3],[1,2],[1,3],[2,2],[3,2],[3,3]],
+  "lots": [
+    [-312,-110,24,22,3,1,"brick","CHANDLERY","loft"],
+    [-281,-111,32,24,2,1,"clay","PIER NINE MARKET","shed"],
+    [-295,-143,54,22,2,-1,"blue","MILL NO. 4","shed"],
+    [-306,-56,36,24,2,-1,"brick","SALTWORKS","shed"],
+    [-275,-58,20,20,4,-1,"cream","HARBOR INN","loft"],
+    [-309,-26,27,18,3,1,"clay","THE FOUNDRY","loft"],
+    [-278,-26,25,18,2,1,"mint","CERAMICS","shed"],
+    [-232,-110,16,22,4,1,"clay","RECORDS","loft"],
+    [-213,-110,20,22,5,1,"brick","ANCHOR LOFTS","loft"],
+    [-190,-110,22,22,3,1,"mint","CITRUS CAFE","court"],
+    [-228,-144,23,22,4,-1,"cream","COURTYARD","court"],
+    [-195,-144,30,22,3,-1,"brick","BINDERY","loft"],
+    [-227,-56,26,24,4,-1,"blue","STUDIO WEST","court"],
+    [-195,-55,30,26,3,-1,"cream","THE ORPHELINE","cinema"],
+    [-210,-25,50,18,5,1,"mint","GARDEN FLATS","court"],
+    [-143,-113,26,28,7,1,"clay","GRAND HOTEL","deco"],
+    [-111,-112,30,26,5,1,"cream","MERCHANTS HALL","loft"],
+    [-127,-145,48,20,9,-1,"blue","CIVIC PRESS","glass"],
+    [-55,-119,36,36,13,1,"sand","PALMERA EXCHANGE","deco"],
+    [-23,-114,18,30,5,1,"brick","GRAND TRUST","loft"],
+    [-41,-149,52,14,4,-1,"cream","WESTGATE","court"],
+    [-58,-55,28,26,6,-1,"cream","ARCADE","deco"],
+    [-26,-47,24,42,16,-1,"blue","MERIDIAN","glass"],
+    [-54,-23,32,14,3,1,"clay","GALLERY","loft"]
+  ]
+}

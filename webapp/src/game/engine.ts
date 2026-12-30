@@ -1,19 +1,17 @@
 import { BRAND, type MenuTab } from './brand';
 import {
-  BLOCK_COORDS,
-  LANE_OFFSET,
   PLAYER_START,
-  ROAD_COORDS,
   SPECIAL_LOTS,
   getDistrictNameAt,
   getNearestStreetName,
   getSpecialLot,
 } from './data/city';
 import { MISSIONS, getMissionDef } from './data/missions';
-import { CIVILIAN_PALETTES, MISSION_GIVERS, PLAYER_APPEARANCE } from './data/people';
-import { RESPRAY_COLORS, TRAFFIC_KINDS, VEHICLE_SPECS } from './data/vehicles';
-import { getSidewalkCorner, stepPedestrian } from './entities/pedestrian';
-import { dragOutDriver, findNearestEnterableVehicle, stepPlayerOnFoot } from './entities/player';
+import { PLAYER_APPEARANCE } from './data/people';
+import { RESPRAY_COLORS, VEHICLE_SPECS } from './data/vehicles';
+import { getOutfitDef, WEAPON_ORDER, WEAPON_SPECS } from './data/wardrobe';
+import { stepPedestrian } from './entities/pedestrian';
+import { dragOutDriver, findNearestEnterableVehicle, resolvePlayerCollisions, stepPlayerOnFoot } from './entities/player';
 import { computePoliceCarInput, computeTrafficInput } from './entities/traffic';
 import { repairAndResprayVehicle, resolveVehicleCollisions, stepVehiclePhysics } from './entities/vehicle';
 import { createRng, dist, formatTimeMMSS, pick } from './math';
@@ -46,9 +44,9 @@ import type {
   StatsState,
   TracerEffect,
   Vec2,
-  VehicleKind,
   VehicleState,
   WantedState,
+  WeaponId,
 } from './types';
 import { buildCityLayout, type CityLayout } from './world/cityLayout';
 import { getGroundHeight } from './world/noise';
@@ -61,7 +59,12 @@ export interface EngineOptions {
   saved?: SaveData | null;
 }
 
+import {stops,stationAt} from './data/railLine';
+import {Access} from './access';
 export class GameEngine {
+  access:Access;
+  private pendingDoor=false;
+  private pendingUse=false;
   readonly layout: CityLayout;
   readonly roadGraph: RoadGraph;
   readonly rng: () => number;
@@ -93,7 +96,11 @@ export class GameEngine {
   wastedBustedTimer = 0;
   resprayFlash = 0;
   resprayCooldown = 0;
+  fuelCooldown = 0;
+  serviceNotice: string | null = null;
+  serviceNoticeTimer = 0;
   hitVignette = 0;
+  private smokeAccum = 0;
   waypoint: Vec2 | null = null;
   gpsRoute: Vec2[] = [];
   gpsColor: string = BRAND.colors.hudGold;
@@ -110,9 +117,21 @@ export class GameEngine {
   private nextDeltaId = 1;
   private accumulator = 0;
 
+  // ---- Render interpolation state (prev fixed-step snapshot + alpha) ----
+  // Sim runs at fixed 60Hz; displays at 120/144Hz (or uneven frame times) would otherwise
+  // redraw the same state then jump -- classic judder. Renderer lerps prev -> curr by renderAlpha.
+  renderAlpha = 0;
+  stepsLastAdvance = 0;
+  prevPlayer = { x: 0, y: 0, z: 0, yaw: 0, walkPhase: 0 };
+  prevCamera = { x: 0, y: 0, z: 0, lookX: 0, lookY: 0, lookZ: 0, fov: 58 };
+  prevVehicles = new Map<number, { x: number; y: number; z: number; yaw: number }>();
+  prevPeds = new Map<number, { x: number; y: number; z: number; yaw: number; walkPhase: number }>();
+  private wantRenderSnap = false;
+
   constructor(opts: EngineOptions = {}) {
     this.rng = createRng(987654);
     this.layout = buildCityLayout(202604);
+    this.access=new Access(this.layout.colliders);
     this.roadGraph = createRoadGraph();
     this.demoMode = Boolean(opts.demoMode);
     this.demoBot = createDemoBotState();
@@ -144,9 +163,19 @@ export class GameEngine {
         };
 
     this.money = saved?.money ?? BRAND.economy.startMoney;
+    if (saved?.dayCount !== undefined) this.dayCount = saved.dayCount;
     if (opts.startHour !== undefined && Number.isFinite(opts.startHour)) {
       this.timeOfDayHours = ((opts.startHour % 24) + 24) % 24;
+    } else if (saved?.timeOfDayHours !== undefined && Number.isFinite(saved.timeOfDayHours)) {
+      this.timeOfDayHours = ((saved.timeOfDayHours % 24) + 24) % 24;
     }
+
+    const initWeapon: WeaponId = saved?.weapon && WEAPON_SPECS[saved.weapon] ? saved.weapon : 'pistol';
+    const initMag = WEAPON_SPECS[initWeapon].magSize || 21;
+    const initAmmo =
+      saved?.ammo !== undefined && WEAPON_SPECS[initWeapon].isGun
+        ? Math.max(0, Math.min(initMag, saved.ammo))
+        : initMag;
 
     this.player = {
       x: PLAYER_START.x,
@@ -157,13 +186,14 @@ export class GameEngine {
       vz: 0,
       yaw: PLAYER_START.yaw,
       onGround: true,
-      health: BRAND.gameplay.healthMax,
+      health: saved?.health !== undefined ? Math.max(20, Math.min(BRAND.gameplay.healthMax, saved.health)) : BRAND.gameplay.healthMax,
       maxHealth: BRAND.gameplay.healthMax,
-      armour: 50,
+      armour: saved?.armour !== undefined ? Math.max(0, Math.min(BRAND.gameplay.armourMax, saved.armour)) : 50,
       maxArmour: BRAND.gameplay.armourMax,
-      weapon: 'fists',
-      ammo: 48,
-      maxAmmo: 48,
+      weapon: initWeapon,
+      ammo: initAmmo,
+      maxAmmo: initMag,
+      reloadTimer: 0,
       inVehicleId: null,
       enteringVehicleId: null,
       enterTimer: 0,
@@ -176,11 +206,37 @@ export class GameEngine {
       lastDamageTime: -10,
       lockTargetId: null,
       lockTargetIsCop: false,
-      shirtColor: PLAYER_APPEARANCE.shirtColor,
-      pantsColor: PLAYER_APPEARANCE.pantsColor,
-      skinColor: PLAYER_APPEARANCE.skinColor,
-      hairColor: PLAYER_APPEARANCE.hairColor,
+      gender: saved?.gender ?? PLAYER_APPEARANCE.gender,
+      hairStyle: saved?.hairStyle ?? PLAYER_APPEARANCE.hairStyle,
+      outfitId: saved?.outfitId ?? PLAYER_APPEARANCE.outfitId,
+      shirtColor: saved?.shirtColor ?? PLAYER_APPEARANCE.shirtColor,
+      pantsColor: saved?.pantsColor ?? PLAYER_APPEARANCE.pantsColor,
+      garmentColor: saved?.garmentColor ?? PLAYER_APPEARANCE.garmentColor,
+      shoeColor: PLAYER_APPEARANCE.shoeColor,
+      skinColor: saved?.skinColor ?? PLAYER_APPEARANCE.skinColor,
+      hairColor: saved?.hairColor ?? PLAYER_APPEARANCE.hairColor,
+      irisColor: PLAYER_APPEARANCE.irisColor,
       muzzleFlashTimer: 0,
+      talkTimer: 0,
+      blinkPhase: 0.4,
+      comboStep: 0,
+      comboCount: 0,
+      comboTimer: 0,
+      comboResetTimer: 0,
+      comboBanner: null,
+      hitstopTimer: 0,
+      blocking: false,
+      dodgeTimer: 0,
+      dodgeCooldown: 0,
+      dodgeDirX: 0,
+      dodgeDirZ: 1,
+      weaponAmmo: {
+        pistol: WEAPON_SPECS.pistol.magSize,
+        smg: WEAPON_SPECS.smg.magSize,
+        shotgun: WEAPON_SPECS.shotgun.magSize,
+        rifle: WEAPON_SPECS.rifle.magSize,
+        [initWeapon]: initAmmo,
+      },
     };
 
     this.wanted = {
@@ -235,6 +291,60 @@ export class GameEngine {
     }
 
     this.populateWorld();
+    this.snapshotPrevState();
+  }
+
+  /** Copy current sim state into prev-step snapshots for render interpolation (pooled, no per-frame allocation). */
+  private snapshotPrevState(): void {
+    const pp = this.prevPlayer;
+    pp.x = this.player.x;
+    pp.y = this.player.y;
+    pp.z = this.player.z;
+    pp.yaw = this.player.yaw;
+    pp.walkPhase = this.player.walkPhase;
+    const pc = this.prevCamera;
+    pc.x = this.camera.x;
+    pc.y = this.camera.y;
+    pc.z = this.camera.z;
+    pc.lookX = this.camera.lookX;
+    pc.lookY = this.camera.lookY;
+    pc.lookZ = this.camera.lookZ;
+    pc.fov = this.camera.fov;
+
+    const pv = this.prevVehicles;
+    if (pv.size > this.vehicles.length + 32) {
+      const alive = new Set(this.vehicles.map((v) => v.id));
+      for (const id of pv.keys()) if (!alive.has(id)) pv.delete(id);
+    }
+    for (const v of this.vehicles) {
+      let e = pv.get(v.id);
+      if (!e) {
+        e = { x: 0, y: 0, z: 0, yaw: 0 };
+        pv.set(v.id, e);
+      }
+      e.x = v.x;
+      e.y = v.y;
+      e.z = v.z;
+      e.yaw = v.yaw;
+    }
+
+    const ppd = this.prevPeds;
+    if (ppd.size > this.peds.length + 32) {
+      const alive = new Set(this.peds.map((p) => p.id));
+      for (const id of ppd.keys()) if (!alive.has(id)) ppd.delete(id);
+    }
+    for (const p of this.peds) {
+      let e = ppd.get(p.id);
+      if (!e) {
+        e = { x: 0, y: 0, z: 0, yaw: 0, walkPhase: 0 };
+        ppd.set(p.id, e);
+      }
+      e.x = p.x;
+      e.y = p.y;
+      e.z = p.z;
+      e.yaw = p.yaw;
+      e.walkPhase = p.walkPhase;
+    }
   }
 
   private nextVehicleId = () => this.nextVehId++;
@@ -261,206 +371,20 @@ export class GameEngine {
   };
 
   private populateWorld(): void {
-    // 3 Mission givers standing at their yellow markers
-    const giverDefs = [
-      { key: 'rico' as const, mission: getMissionDef('hot_wheels') },
-      { key: 'dee' as const, mission: getMissionDef('rush_hour') },
-      { key: 'vince' as const, mission: getMissionDef('debt_collector') },
-    ];
-    for (const g of giverDefs) {
-      const app = MISSION_GIVERS[g.key];
-      this.peds.push({
-        id: this.nextPedIdFn(),
-        role: 'giver',
-        name: app.name,
-        x: g.mission.markerPos.x + 1.8,
-        y: 0,
-        z: g.mission.markerPos.z - 1.2,
-        vx: 0,
-        vz: 0,
-        yaw: 0,
-        hp: 100,
-        maxHp: 100,
-        alive: true,
-        pose: 'idle',
-        knockedTimer: 0,
-        fleeTimer: 0,
-        fleeFromX: 0,
-        fleeFromZ: 0,
-        walkPhase: 0,
-        shirtColor: app.shirtColor,
-        pantsColor: app.pantsColor,
-        skinColor: app.skinColor,
-        hairColor: app.hairColor,
-        loopBlockIndex: 0,
-        loopCorner: 0,
-        loopDir: 1,
-        speed: 0,
-        shootCooldown: 0,
-        punchCooldown: 0,
-        hitFlash: 0,
-        giverLetter: app.letter,
-      });
-    }
-
-    // ~36 pedestrians walking sidewalk loops around city blocks
-    const pedCount = 36;
-    for (let i = 0; i < pedCount; i++) {
-      // Spread densely near Downtown / Palmera Park / Palm Beach / Mercado
-      const blockIdx = (i * 7 + 19) % 64;
-      const corner = i % 4;
-      const pos = getSidewalkCorner(blockIdx, corner);
-      this.peds.push({
-        id: this.nextPedIdFn(),
-        role: 'civilian',
-        name: 'Citizen',
-        x: pos.x + (this.rng() - 0.5) * 1.4,
-        y: 0,
-        z: pos.z + (this.rng() - 0.5) * 1.4,
-        vx: 0,
-        vz: 0,
-        yaw: this.rng() * Math.PI * 2,
-        hp: 20,
-        maxHp: 20,
-        alive: true,
-        pose: 'walk',
-        knockedTimer: 0,
-        fleeTimer: 0,
-        fleeFromX: 0,
-        fleeFromZ: 0,
-        walkPhase: this.rng() * Math.PI * 2,
-        shirtColor: pick(this.rng, CIVILIAN_PALETTES.shirts),
-        pantsColor: pick(this.rng, CIVILIAN_PALETTES.pants),
-        skinColor: pick(this.rng, CIVILIAN_PALETTES.skins),
-        hairColor: pick(this.rng, CIVILIAN_PALETTES.hairs),
-        loopBlockIndex: blockIdx,
-        loopCorner: (corner + 1) % 4,
-        loopDir: i % 2 === 0 ? 1 : -1,
-        speed: 1.55 + this.rng() * 0.65,
-        shootCooldown: 0,
-        punchCooldown: 0,
-        hitFlash: 0,
-      });
-    }
-
-    // Parked showcase car right near Palmera Park so player can immediately drive
-    this.spawnParkedCar('corvo_stallion', BLOCK_COORDS[3] + 10, ROAD_COORDS[5] - LANE_OFFSET, Math.PI / 2, '#d13a2e');
-    // Parked patrol car at PCPD station
-    const pcpd = getSpecialLot('police');
-    this.spawnParkedCar('sentry_cruiser', pcpd.zoneCenter.x + 12, pcpd.zoneCenter.z + 5, Math.PI / 2, '#1e2530');
-    // Additional parked cars along curbs across the city
-    const parkedSpecs: Array<[VehicleKind, number, number, number]> = [
-      ['lumen_coupe', BLOCK_COORDS[4] + 12, ROAD_COORDS[5] + LANE_OFFSET, Math.PI / 2],
-      ['imperio_sentra', BLOCK_COORDS[2] - 8, ROAD_COORDS[4] - LANE_OFFSET, -Math.PI / 2],
-      ['imperio_cab', BLOCK_COORDS[4] - 12, ROAD_COORDS[4] + LANE_OFFSET, Math.PI / 2],
-      ['ridgeback_hauler', BLOCK_COORDS[1] + 5, ROAD_COORDS[2] - LANE_OFFSET, -Math.PI / 2],
-      ['kessler_bruiser', BLOCK_COORDS[0] + 12, ROAD_COORDS[5] + LANE_OFFSET, Math.PI / 2],
-      ['corvo_stallion', BLOCK_COORDS[5] - 12, ROAD_COORDS[7] + LANE_OFFSET, Math.PI / 2],
-      ['imperio_sentra', BLOCK_COORDS[6] + 4, ROAD_COORDS[6] - LANE_OFFSET, -Math.PI / 2],
-      ['lumen_coupe', BLOCK_COORDS[3] + 15, ROAD_COORDS[7] - LANE_OFFSET, -Math.PI / 2],
-      ['ridgeback_hauler', BLOCK_COORDS[5] + 14, ROAD_COORDS[1] + LANE_OFFSET, Math.PI / 2],
-    ];
-    for (const [kind, x, z, yaw] of parkedSpecs) {
-      this.spawnParkedCar(kind, x, z, yaw, pick(this.rng, VEHICLE_SPECS[kind].colors));
-    }
-
-    // ~20 AI driving vehicles on lanes (including 2 cruising patrol cars)
-    for (let i = 0; i < 20; i++) {
-      const isCop = i === 4 || i === 13;
-      const kind: VehicleKind = isCop ? 'sentry_cruiser' : pick(this.rng, TRAFFIC_KINDS);
-      const nodeIdx = Math.floor(this.rng() * this.roadGraph.nodes.length);
-      const n = this.roadGraph.nodes[nodeIdx];
-      const nextId = n.neighbors[Math.floor(this.rng() * n.neighbors.length) % n.neighbors.length];
-      const lane = this.roadGraph.getLanePoint(nodeIdx, nextId);
-      const midX = (n.x + this.roadGraph.nodes[nextId].x) * 0.5 + (-lane.dz) * LANE_OFFSET;
-      const midZ = (n.z + this.roadGraph.nodes[nextId].z) * 0.5 + lane.dx * LANE_OFFSET;
-      const yaw = Math.atan2(lane.dx, lane.dz);
-
-      // Don't spawn directly on top of player
-      if (dist(midX, midZ, this.player.x, this.player.z) < 16) continue;
-
-      const spec = VEHICLE_SPECS[kind];
-      this.vehicles.push({
-        id: this.nextVehicleId(),
-        kind,
-        x: midX,
-        y: 0,
-        z: midZ,
-        yaw,
-        speed: 8,
-        vx: lane.dx * 8,
-        vz: lane.dz * 8,
-        steerAngle: 0,
-        wheelSpin: 0,
-        bodyRoll: 0,
-        bodyPitch: 0,
-        color: pick(this.rng, spec.colors),
-        hp: spec.hp,
-        maxHp: spec.hp,
-        wrecked: false,
-        sirenOn: false,
-        hornOn: false,
-        driverType: isCop ? 'police' : 'civilian',
-        parked: false,
-        lockedMission: null,
-        aiPath: [nodeIdx, nextId],
-        aiTargetNode: nextId,
-        aiLaneOffset: LANE_OFFSET,
-        aiWaitTimer: 0,
-        aiStuckTimer: 0,
-        aiOvertakeSide: 0,
-        aiOvertakeTimer: 0,
-        aiSirenPhase: this.rng() * 6,
-        aiOccupants: isCop ? 2 : 1,
-        aiPulledUp: false,
-        hitFlash: 0,
-      });
-    }
-  }
-
-  private spawnParkedCar(kind: VehicleKind, x: number, z: number, yaw: number, color: string): void {
-    const spec = VEHICLE_SPECS[kind];
-    this.vehicles.push({
-      id: this.nextVehicleId(),
-      kind,
-      x,
-      y: 0,
-      z,
-      yaw,
-      speed: 0,
-      vx: 0,
-      vz: 0,
-      steerAngle: 0,
-      wheelSpin: 0,
-      bodyRoll: 0,
-      bodyPitch: 0,
-      color,
-      hp: spec.hp,
-      maxHp: spec.hp,
-      wrecked: false,
-      sirenOn: false,
-      hornOn: false,
-      driverType: 'none',
-      parked: true,
-      lockedMission: null,
-      aiPath: [],
-      aiTargetNode: 0,
-      aiLaneOffset: 0,
-      aiWaitTimer: 0,
-      aiStuckTimer: 0,
-      aiOvertakeSide: 0,
-      aiOvertakeTimer: 0,
-      aiSirenPhase: 0,
-      aiOccupants: 0,
-      aiPulledUp: false,
-      hitFlash: 0,
-    });
+    // NPCs, the main character and all vehicles removed on purpose: the world
+    // now spawns no pedestrians, mission givers, parked cars or traffic.
+    // The city loads empty; the invisible player anchor is the only entity.
   }
 
   /** Advance simulation by variable real frame dt (uses fixed 60 Hz internal steps) */
   advance(realDt: number, input: InputState): void {
     const clampedDt = Math.min(realDt, 0.05);
     this.accumulator += clampedDt;
+    if(this.phase==='playing'){
+      this.pendingUse ||= !!input.useDoor;
+      this.pendingDoor ||= !!input.buildingDoor;
+    }
+    input={...input,useDoor:this.pendingUse,buildingDoor:this.pendingDoor};
     const fixed = BRAND.gameplay.fixedDt;
 
     // Handle pause & map toggle immediately (once per press)
@@ -477,6 +401,7 @@ export class GameEngine {
     }
 
     let firstStep = true;
+    let stepsRan = 0;
     while (this.accumulator >= fixed) {
       const stepInput: InputState = firstStep
         ? input
@@ -487,14 +412,26 @@ export class GameEngine {
             switchWeaponPressed: false,
             cameraCyclePressed: false,
             mapPressed: false,
-            pausePressed: false,
+            doorTogglePressed: false, useDoor:false, buildingDoor:false,
+            reloadPressed: false,
+            dodgePressed: false,
             lookYawDelta: 0,
             lookPitchDelta: 0,
           };
+      this.snapshotPrevState();
       this.fixedStep(fixed, stepInput);
+      this.pendingUse=this.pendingDoor=false;
+      if (this.wantRenderSnap) {
+        // Teleport/root reset happened inside the step: prev := curr so renderer doesn't swoop across the map.
+        this.snapshotPrevState();
+        this.wantRenderSnap = false;
+      }
       this.accumulator -= fixed;
       firstStep = false;
+      stepsRan++;
     }
+    this.stepsLastAdvance = stepsRan;
+    this.renderAlpha = this.phase === 'paused' ? 1 : Math.min(1, Math.max(0, this.accumulator / fixed));
   }
 
   private fixedStep(rawDt: number, rawInput: InputState): void {
@@ -516,15 +453,33 @@ export class GameEngine {
     if (this.vehicleLabelTimer > 0) this.vehicleLabelTimer = Math.max(0, this.vehicleLabelTimer - rawDt);
     if (this.resprayFlash > 0) this.resprayFlash = Math.max(0, this.resprayFlash - rawDt * 1.4);
     if (this.resprayCooldown > 0) this.resprayCooldown = Math.max(0, this.resprayCooldown - rawDt);
+    if (this.fuelCooldown > 0) this.fuelCooldown = Math.max(0, this.fuelCooldown - rawDt);
+    if (this.serviceNoticeTimer > 0) {
+      this.serviceNoticeTimer = Math.max(0, this.serviceNoticeTimer - rawDt);
+      if (this.serviceNoticeTimer <= 0) this.serviceNotice = null;
+    }
     if (this.hitVignette > 0) this.hitVignette = Math.max(0, this.hitVignette - rawDt * 2.5);
     if (this.moneyDelta) {
       this.moneyDelta.ttl -= rawDt;
       if (this.moneyDelta.ttl <= 0) this.moneyDelta = null;
     }
 
-    // WASTED / BUSTED countdown & respawn
+    // WASTED / BUSTED countdown & slow-mo living world (no mid-air freeze!)
     if (this.phase === 'wasted' || this.phase === 'busted') {
       this.wastedBustedTimer -= rawDt;
+      for (let i = 0; i < this.vehicles.length; i++) {
+        const v = this.vehicles[i];
+        stepVehiclePhysics(v, { throttle: 0, steer: 0, handbrake: true, horn: false }, dt, this.layout.colliders, this.emit, false);
+      }
+      for (let i = this.sparks.length - 1; i >= 0; i--) {
+        const s = this.sparks[i];
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.z += s.vz * dt;
+        s.vy -= 9.8 * dt;
+        s.ttl -= dt;
+        if (s.ttl <= 0) this.sparks.splice(i, 1);
+      }
       updateCamera(this.camera, this.player, null, this.phase, 0, 0, this.settings.invertLook, rawDt, this.layout.colliders);
       if (this.wastedBustedTimer <= 0) {
         this.respawnAfterDown();
@@ -553,30 +508,84 @@ export class GameEngine {
         )
       : rawInput;
 
+    const station=stationAt(this.player.x,this.player.z);
+    if(!currentVehicle && !this.access.inside && station>=0 && (input.useDoor||input.buildingDoor)){
+      const dest=stops[(station+(input.useDoor?1:2))%3];
+      const dx=dest.x-this.player.x,dz=dest.z-this.player.z,dy=dest.y-this.player.y;
+      Object.assign(this.player,{x:dest.x,z:dest.z,y:dest.y,vx:0,vz:0,vy:0,onGround:true});
+      this.camera.x+=dx;this.camera.z+=dz;this.camera.y+=dy;
+      this.camera.lookX+=dx;this.camera.lookZ+=dz;this.camera.lookY+=dy;
+      this.wantRenderSnap=true;
+      return;
+    }
+    if(!currentVehicle && this.player.enteringVehicleId===null && this.access.step(this.player,input,dt))return;
     // Cycle camera distance
     if (input.cameraCyclePressed) {
       this.camera.distanceMode = (this.camera.distanceMode + 1) % 3;
     }
 
-    // Switch weapon
-    if (input.switchWeaponPressed && this.player.inVehicleId === null) {
-      this.player.weapon = this.player.weapon === 'fists' ? 'pistol' : 'fists';
+    // Select weapon directly (keys 1-8) or cycle (Q)
+    if (this.player.inVehicleId === null) {
+      if (input.selectWeaponSlot && input.selectWeaponSlot >= 1 && input.selectWeaponSlot <= WEAPON_ORDER.length) {
+        this.equipWeapon(WEAPON_ORDER[input.selectWeaponSlot - 1]);
+      } else if (input.switchWeaponPressed) {
+        const curIdx = WEAPON_ORDER.indexOf(this.player.weapon);
+        const nextIdx = (curIdx + 1) % WEAPON_ORDER.length;
+        this.equipWeapon(WEAPON_ORDER[nextIdx]);
+      }
     }
 
-    // Enter / exit vehicle
+    // Manual reload (R) for any gun
+    const curWspec = WEAPON_SPECS[this.player.weapon];
+    if (
+      input.reloadPressed &&
+      this.player.inVehicleId === null &&
+      curWspec.isGun &&
+      this.player.reloadTimer <= 0 &&
+      this.player.ammo < this.player.maxAmmo
+    ) {
+      this.player.reloadTimer = curWspec.reloadSec;
+      this.emit({ type: 'reload' });
+    }
+
+    // Enter / exit vehicle (safe multi-side collider check on exit!)
     if (input.interactPressed) {
       if (currentVehicle) {
-        // Exit vehicle (bail out at speed -> tumble!)
         const spec = VEHICLE_SPECS[currentVehicle.kind];
         const spd = Math.hypot(currentVehicle.vx, currentVehicle.vz);
-        const exitX = currentVehicle.x - Math.cos(currentVehicle.yaw) * (spec.width * 0.72 + 0.85);
-        const exitZ = currentVehicle.z + Math.sin(currentVehicle.yaw) * (spec.width * 0.72 + 0.85);
+        const sideDist = spec.width * 0.72 + 0.85;
+        const backDist = spec.length * 0.65 + 0.9;
+        const sinY = Math.sin(currentVehicle.yaw);
+        const cosY = Math.cos(currentVehicle.yaw);
+        const candidates = [
+          { x: currentVehicle.x - cosY * sideDist, z: currentVehicle.z + sinY * sideDist }, // left door
+          { x: currentVehicle.x + cosY * sideDist, z: currentVehicle.z - sinY * sideDist }, // right door
+          { x: currentVehicle.x - sinY * backDist, z: currentVehicle.z - cosY * backDist }, // rear
+          { x: currentVehicle.x + sinY * backDist, z: currentVehicle.z + cosY * backDist }, // front
+        ];
+        let exitPos = candidates[0];
+        for (const cand of candidates) {
+          let blocked = false;
+          for (const c of this.layout.colliders) {
+            if (cand.x > c.minX - 0.5 && cand.x < c.maxX + 0.5 && cand.z > c.minZ - 0.5 && cand.z < c.maxZ + 0.5) {
+              blocked = true;
+              break;
+            }
+          }
+          if (!blocked) {
+            exitPos = cand;
+            break;
+          }
+        }
         this.player.inVehicleId = null;
-        this.player.x = exitX;
-        this.player.z = exitZ;
-        this.player.y = getGroundHeight(exitX, exitZ);
+        this.player.x = exitPos.x;
+        this.player.z = exitPos.z;
+        resolvePlayerCollisions(this.player, this.layout.colliders);
+        this.player.y = getGroundHeight(this.player.x, this.player.z);
         currentVehicle.driverType = 'none';
         currentVehicle.hornOn = false;
+        currentVehicle.doorTargetL = 1;
+        currentVehicle.doorHoldTimerL = 1.6;
         this.emit({ type: 'door' });
         if (spd > 9.5) {
           this.player.pose = 'tumble';
@@ -599,6 +608,8 @@ export class GameEngine {
           }
           near.driverType = 'player';
           near.parked = false;
+          near.doorTargetL = 1; // GTA-style driver door swings open as Nico approaches!
+          near.doorHoldTimerL = 1.2;
           this.player.enteringVehicleId = near.id;
           this.player.enterTimer = 0;
           this.stats.carsStolen++;
@@ -644,8 +655,9 @@ export class GameEngine {
       this.player.yaw = activeVeh.yaw;
       this.player.pose = 'drive';
 
-      // Respray drive-in check
+      // Respray & Palmera Fuel drive-in checks
       this.checkRespray(activeVeh);
+      this.checkFuelStation(activeVeh);
     } else {
       const moved = stepPlayerOnFoot(
         this.player,
@@ -660,9 +672,44 @@ export class GameEngine {
       this.stats.distanceMeters += moved;
     }
 
-    // Step AI vehicles (traffic + police pursuit)
+    // Manual GTA-style vehicle door toggle (K key) when in or near any car/bus!
+    if (input.doorTogglePressed) {
+      const targetV = currentVehicle ?? findNearestEnterableVehicle(this.player, this.vehicles, 5.5);
+      if (targetV) {
+        const nextOpen = (targetV.doorTargetL ?? 0) > 0.5 ? 0 : 1;
+        targetV.doorTargetL = nextOpen;
+        targetV.doorTargetR = nextOpen;
+        targetV.doorHoldTimerL = nextOpen ? 999 : 0;
+        targetV.doorHoldTimerR = nextOpen ? 999 : 0;
+        this.emit({ type: 'door' });
+      }
+    }
+
+    // Step AI vehicles (traffic + police pursuit) + smooth GTA door open/close animation!
     for (let i = 0; i < this.vehicles.length; i++) {
       const v = this.vehicles[i];
+      if ((v.doorHoldTimerL ?? 0) > 0 && (v.doorHoldTimerL ?? 0) < 500) {
+        v.doorHoldTimerL = Math.max(0, (v.doorHoldTimerL ?? 0) - dt);
+        if (v.doorHoldTimerL <= 0 && this.player.enteringVehicleId !== v.id) {
+          v.doorTargetL = 0;
+        }
+      }
+      if ((v.doorHoldTimerR ?? 0) > 0 && (v.doorHoldTimerR ?? 0) < 500) {
+        v.doorHoldTimerR = Math.max(0, (v.doorHoldTimerR ?? 0) - dt);
+        if (v.doorHoldTimerR <= 0) {
+          v.doorTargetR = 0;
+        }
+      }
+      if (v.driverType === 'player' && Math.abs(v.speed) > 4.0 && (v.doorHoldTimerL ?? 0) < 500) {
+        v.doorTargetL = 0;
+        v.doorTargetR = 0;
+      }
+      const dStep = dt * 6.5;
+      const curL = v.doorOpenL ?? 0;
+      const curR = v.doorOpenR ?? 0;
+      v.doorOpenL = curL + ((v.doorTargetL ?? 0) - curL) * Math.min(1, dStep);
+      v.doorOpenR = curR + ((v.doorTargetR ?? 0) - curR) * Math.min(1, dStep);
+
       if (activeVeh && v.id === activeVeh.id) continue;
       if (v.driverType === 'police' && this.wanted.stars > 0 && !v.wrecked) {
         const ai = computePoliceCarInput(v, this.player, this.player.x, this.player.z, this.wanted.stars, dt);
@@ -683,16 +730,20 @@ export class GameEngine {
       this.camera.shake = Math.min(1, impact / 22);
     }
 
-    // Pedestrians
-    for (let i = 0; i < this.peds.length; i++) {
-      stepPedestrian(this.peds[i], this.player, dt, this.layout.colliders);
+    // Pedestrians + clean permanent despawn of defeated non-mission NPCs after 18 s (never revives!)
+    for (let i = this.peds.length - 1; i >= 0; i--) {
+      const p = this.peds[i];
+      stepPedestrian(p, this.player, dt, this.layout.colliders);
+      if (!p.alive && p.role !== 'marco' && (p.deadTimer ?? 0) > 18) {
+        this.peds.splice(i, 1);
+      }
     }
 
     // Vehicle vs Pedestrian hits
     checkVehiclePedHits(this.vehicles, this.peds, activeVeh?.id ?? null, this.wanted, this.stats, this.player, this.emit);
 
-    // Combat (soft lock-on, punch/shoot, cop AI)
-    updateSoftLockOn(this.player, this.peds, this.camera.yaw);
+    // Combat (true 3D camera-reticle raycast aiming!)
+    updateSoftLockOn(this.player, this.peds, this.camera, this.layout.colliders);
     const combatCtx: CombatContext = {
       player: this.player,
       peds: this.peds,
@@ -708,17 +759,18 @@ export class GameEngine {
       onDamagePlayer: (amt, src) => this.damagePlayer(amt, src),
       onBusted: () => this.triggerBusted(),
     };
-    if (input.attackPressed || (input.attackHeld && this.player.weapon === 'pistol')) {
-      performPlayerAttack(combatCtx, this.camera.yaw);
+    if (input.attackPressed || (input.attackHeld && WEAPON_SPECS[this.player.weapon].isAutomatic)) {
+      performPlayerAttack(combatCtx, this.camera);
     }
     stepCopCombat(combatCtx, dt);
 
-    // Wanted stars & police spawns
+    // Wanted stars & police spawns (now with real building LOS occlusion!)
     stepWantedSystem(
       this.wanted,
       this.player,
       this.vehicles,
       this.peds,
+      this.layout.colliders,
       dt,
       this.nextVehicleId,
       this.nextPedIdFn,
@@ -742,6 +794,44 @@ export class GameEngine {
     };
     stepMissions(missionCtx, dt);
 
+    // Emit smoke/ember particles on wrecked or drifting vehicles
+    this.smokeAccum += dt;
+    if (this.smokeAccum >= 0.08) {
+      this.smokeAccum = 0;
+      for (let i = 0; i < this.vehicles.length; i++) {
+        const v = this.vehicles[i];
+        if (v.wrecked) {
+          this.sparks.push({
+            id: this.nextFxIdFn(),
+            x: v.x + Math.sin(v.yaw) * 1.1 + (this.rng() - 0.5) * 0.4,
+            y: v.y + 1.0,
+            z: v.z + Math.cos(v.yaw) * 1.1 + (this.rng() - 0.5) * 0.4,
+            vx: (this.rng() - 0.5) * 1.1,
+            vy: 3.2 + this.rng() * 1.8,
+            vz: (this.rng() - 0.5) * 1.1,
+            ttl: 0.9,
+            color: this.rng() < 0.25 ? '#ff7a29' : '#2d3036',
+          });
+        } else if (activeVeh && v.id === activeVeh.id && Math.abs(v.speed) > 6 && (input.jumpOrBrake || Math.abs(v.vx * Math.cos(v.yaw) - v.vz * Math.sin(v.yaw)) > 3.2)) {
+          for (const sx of [-0.78, 0.78]) {
+            const wx = v.x - Math.sin(v.yaw) * 1.35 + Math.cos(v.yaw) * sx;
+            const wz = v.z - Math.cos(v.yaw) * 1.35 - Math.sin(v.yaw) * sx;
+            this.sparks.push({
+              id: this.nextFxIdFn(),
+              x: wx,
+              y: v.y + 0.16,
+              z: wz,
+              vx: (this.rng() - 0.5) * 0.8,
+              vy: 1.2 + this.rng() * 0.7,
+              vz: (this.rng() - 0.5) * 0.8,
+              ttl: 0.38,
+              color: '#d8dbe0',
+            });
+          }
+        }
+      }
+    }
+
     // FX lifetimes
     for (let i = this.tracers.length - 1; i >= 0; i--) {
       this.tracers[i].ttl -= dt;
@@ -752,7 +842,17 @@ export class GameEngine {
       s.x += s.vx * dt;
       s.y += s.vy * dt;
       s.z += s.vz * dt;
-      s.vy -= 9.8 * dt;
+      s.vy -= (s.kind === 'shell' ? 12.5 : 9.8) * dt;
+      if (s.kind === 'shell') {
+        s.rot = (s.rot ?? 0) + dt * 22;
+        const gy = getGroundHeight(s.x, s.z) + 0.03;
+        if (s.y < gy) {
+          s.y = gy;
+          s.vy = Math.abs(s.vy) * 0.35;
+          s.vx *= 0.65;
+          s.vz *= 0.65;
+        }
+      }
       s.ttl -= dt;
       if (s.ttl <= 0) this.sparks.splice(i, 1);
     }
@@ -783,6 +883,11 @@ export class GameEngine {
     const lot = getSpecialLot('respray');
     if (dist(v.x, v.z, lot.zoneCenter.x, lot.zoneCenter.z) < lot.zoneRadius && Math.abs(v.speed) < 15) {
       if (this.wanted.stars > 0 || v.hp < v.maxHp * 0.98) {
+        if (this.money < BRAND.economy.resprayCost) {
+          this.serviceNotice = `Need $${BRAND.economy.resprayCost} for Respray.`;
+          this.serviceNoticeTimer = 2.0;
+          return;
+        }
         const nextColors = RESPRAY_COLORS.filter((c) => c !== v.color);
         const newColor = pick(this.rng, nextColors.length ? nextColors : RESPRAY_COLORS);
         repairAndResprayVehicle(v, newColor);
@@ -796,12 +901,41 @@ export class GameEngine {
     }
   }
 
-  private damagePlayer(amount: number, _source: 'bullet' | 'punch' | 'car'): void {
+  private checkFuelStation(v: VehicleState): void {
+    if (this.fuelCooldown > 0) return;
+    const lot = getSpecialLot('gas_station');
+    if (dist(v.x, v.z, lot.zoneCenter.x, lot.zoneCenter.z) < lot.zoneRadius && Math.abs(v.speed) < 10) {
+      if (v.hp < v.maxHp * 0.98 || this.player.health < this.player.maxHealth) {
+        if (this.money < BRAND.economy.fuelCost) {
+          this.serviceNotice = `Need $${BRAND.economy.fuelCost} for Fuel & Service.`;
+          this.serviceNoticeTimer = 2.0;
+          return;
+        }
+        v.hp = v.maxHp;
+        v.wrecked = false;
+        this.player.health = this.player.maxHealth;
+        this.addMoney(-BRAND.economy.fuelCost);
+        this.resprayFlash = 0.4;
+        this.fuelCooldown = 5.0;
+        this.serviceNotice = 'Vehicle repaired & topped up!';
+        this.serviceNoticeTimer = 2.2;
+        this.emit({ type: 'refuel' });
+      }
+    }
+  }
+
+  private damagePlayer(amount: number, source: 'bullet' | 'punch' | 'car'): void {
     if (this.phase !== 'playing') return;
-    this.player.lastDamageTime = this.simTime;
-    this.hitVignette = Math.min(1, this.hitVignette + 0.55);
-    this.camera.shake = Math.min(1, this.camera.shake + 0.25);
+    // John Wick dodge roll brief i-frames against bullets/punches!
+    if (this.player.dodgeTimer > 0.12 && source !== 'car') return;
     let rem = amount;
+    if (this.player.blocking && source !== 'car') {
+      rem *= 0.25; // Street Fighter guard reduces incoming damage by 75%!
+      this.emit({ type: 'block' });
+    }
+    this.player.lastDamageTime = this.simTime;
+    this.hitVignette = Math.min(1, this.hitVignette + (this.player.blocking ? 0.2 : 0.55));
+    this.camera.shake = Math.min(1, this.camera.shake + (this.player.blocking ? 0.1 : 0.25));
     if (this.player.armour > 0) {
       const absorbed = Math.min(this.player.armour, rem * 0.7);
       this.player.armour -= absorbed;
@@ -848,7 +982,7 @@ export class GameEngine {
     clearWanted(this.wanted);
     this.player.x = dest.x;
     this.player.z = dest.z;
-    this.player.y = 0;
+    this.player.y = getGroundHeight(dest.x, dest.z);
     this.player.vx = 0;
     this.player.vy = 0;
     this.player.vz = 0;
@@ -858,6 +992,7 @@ export class GameEngine {
     this.player.inVehicleId = null;
     this.player.enteringVehicleId = null;
     this.phase = 'playing';
+    this.wantRenderSnap = true;
   }
 
   private makeMissionCtx(): MissionContext {
@@ -918,6 +1053,7 @@ export class GameEngine {
   }
 
   resetNewGame(): void {
+    this.access=new Access(this.layout.colliders);
     this.money = BRAND.economy.startMoney;
     this.mission.completedIds = [];
     this.mission.activeId = null;
@@ -938,13 +1074,48 @@ export class GameEngine {
     clearWanted(this.wanted);
     this.player.x = PLAYER_START.x;
     this.player.z = PLAYER_START.z;
-    this.player.y = 0;
+    this.player.y = getGroundHeight(PLAYER_START.x, PLAYER_START.z);
     this.player.inVehicleId = null;
     this.player.health = this.player.maxHealth;
     this.player.armour = 50;
+    this.player.ammo = this.player.maxAmmo;
+    this.player.reloadTimer = 0;
     this.phase = 'playing';
     this.waypoint = null;
     this.gpsRoute = [];
+    this.wantRenderSnap = true;
+  }
+
+  equipWeapon(w: WeaponId): void {
+    if (this.player.weapon === w) return;
+    this.player.weaponAmmo[this.player.weapon] = this.player.ammo;
+    this.player.weapon = w;
+    this.player.reloadTimer = 0;
+    const spec = WEAPON_SPECS[w];
+    this.player.maxAmmo = spec.magSize;
+    this.player.ammo = spec.isGun ? (this.player.weaponAmmo[w] ?? spec.magSize) : 0;
+    this.player.fireCooldown = 0.08;
+    this.player.comboStep = 0;
+  }
+
+  updateAppearance(patch: Partial<Pick<PlayerState, 'gender' | 'hairStyle' | 'outfitId' | 'shirtColor' | 'pantsColor' | 'garmentColor' | 'skinColor' | 'hairColor' | 'shoeColor'>>): void {
+    if (patch.gender !== undefined) this.player.gender = patch.gender;
+    if (patch.hairStyle !== undefined) this.player.hairStyle = patch.hairStyle;
+    if (patch.outfitId !== undefined) {
+      this.player.outfitId = patch.outfitId;
+      const odef = getOutfitDef(patch.outfitId);
+      if (patch.shirtColor === undefined) this.player.shirtColor = odef.topColor;
+      if (patch.pantsColor === undefined) this.player.pantsColor = odef.bottomColor;
+      if (patch.garmentColor === undefined) this.player.garmentColor = odef.garmentColor ?? odef.topColor;
+      if (patch.shoeColor === undefined) this.player.shoeColor = odef.shoeColor;
+      if (odef.hairOverride) this.player.hairStyle = odef.hairOverride;
+    }
+    if (patch.shirtColor !== undefined) this.player.shirtColor = patch.shirtColor;
+    if (patch.pantsColor !== undefined) this.player.pantsColor = patch.pantsColor;
+    if (patch.garmentColor !== undefined) this.player.garmentColor = patch.garmentColor;
+    if (patch.skinColor !== undefined) this.player.skinColor = patch.skinColor;
+    if (patch.hairColor !== undefined) this.player.hairColor = patch.hairColor;
+    if (patch.shoeColor !== undefined) this.player.shoeColor = patch.shoeColor;
   }
 
   getSaveData(): SaveData {
@@ -953,6 +1124,20 @@ export class GameEngine {
       completedIds: [...this.mission.completedIds],
       stats: { ...this.stats },
       settings: { ...this.settings },
+      timeOfDayHours: this.timeOfDayHours,
+      dayCount: this.dayCount,
+      weapon: this.player.weapon,
+      ammo: this.player.ammo,
+      health: this.player.health,
+      armour: this.player.armour,
+      gender: this.player.gender,
+      hairStyle: this.player.hairStyle,
+      outfitId: this.player.outfitId,
+      shirtColor: this.player.shirtColor,
+      pantsColor: this.player.pantsColor,
+      garmentColor: this.player.garmentColor,
+      skinColor: this.player.skinColor,
+      hairColor: this.player.hairColor,
     };
   }
 
@@ -962,9 +1147,17 @@ export class GameEngine {
         ? this.vehicles.find((v) => v.id === this.player.inVehicleId) ?? null
         : null;
 
-    // Context prompt (bottom/top left concise hint)
-    let contextPrompt: string | null = null;
-    if (!activeVeh && this.phase === 'playing' && this.player.enteringVehicleId === null) {
+    // Context prompt (includes Respray & Palmera Fuel prompts!)
+    let contextPrompt: string | null = (!activeVeh && this.access.prompt) || this.serviceNotice;
+    if (!contextPrompt && activeVeh && this.phase === 'playing') {
+      const rsLot = getSpecialLot('respray');
+      const fuelLot = getSpecialLot('gas_station');
+      if (dist(activeVeh.x, activeVeh.z, rsLot.zoneCenter.x, rsLot.zoneCenter.z) < rsLot.zoneRadius * 2.2) {
+        contextPrompt = BRAND.words.resprayPrompt;
+      } else if (dist(activeVeh.x, activeVeh.z, fuelLot.zoneCenter.x, fuelLot.zoneCenter.z) < fuelLot.zoneRadius * 2.0) {
+        contextPrompt = BRAND.words.fuelPrompt;
+      }
+    } else if (!contextPrompt && !activeVeh && this.phase === 'playing' && this.player.enteringVehicleId === null) {
       const near = findNearestEnterableVehicle(this.player, this.vehicles, 5.5);
       if (near) {
         contextPrompt = BRAND.words.pressEnterVehicle;
@@ -978,6 +1171,8 @@ export class GameEngine {
       }
     }
 
+    const stop=stationAt(this.player.x,this.player.z);
+    if(stop>=0&&!activeVeh&&!this.access.inside)contextPrompt=stops[stop].name+' · E to '+stops[(stop+1)%3].name+' · B to '+stops[(stop+2)%3].name;
     // Blips for radar & map
     const blips: RadarBlip[] = [];
     for (const lot of SPECIAL_LOTS) {
@@ -986,7 +1181,7 @@ export class GameEngine {
           id: `lot_${lot.id}`,
           x: lot.zoneCenter.x,
           z: lot.zoneCenter.z,
-          kind: lot.id === 'respray' ? 'respray' : lot.id === 'hospital' ? 'hospital' : 'police',
+          kind: lot.id === 'respray' ? 'respray' : lot.id === 'gas_station' ? 'fuel' : lot.id === 'hospital' ? 'hospital' : 'police',
           label: lot.blipLetter,
           color: lot.blipColor ?? '#ffffff',
         });
@@ -1073,6 +1268,20 @@ export class GameEngine {
       weapon: this.player.weapon,
       ammo: this.player.ammo,
       maxAmmo: this.player.maxAmmo,
+      reloading: this.player.reloadTimer > 0,
+      comboCount: this.player.comboCount,
+      comboTimer: this.player.comboTimer,
+      comboBanner: this.player.comboBanner,
+      blocking: this.player.blocking,
+      dodging: this.player.dodgeTimer > 0,
+      gender: this.player.gender,
+      hairStyle: this.player.hairStyle,
+      outfitId: this.player.outfitId,
+      shirtColor: this.player.shirtColor,
+      pantsColor: this.player.pantsColor,
+      garmentColor: this.player.garmentColor,
+      skinColor: this.player.skinColor,
+      hairColor: this.player.hairColor,
       stars: this.wanted.stars,
       starsFlashing: this.wanted.flashing,
       evading: this.wanted.evading,
@@ -1086,7 +1295,7 @@ export class GameEngine {
       playerZ: this.player.z,
       playerYaw: this.player.yaw,
       cameraYaw: this.camera.yaw,
-      reticleVisible: !activeVeh && this.player.weapon === 'pistol' && this.phase === 'playing',
+      reticleVisible: !activeVeh && WEAPON_SPECS[this.player.weapon].isGun && this.phase === 'playing',
       reticleRed: this.player.lockTargetIsCop,
       reticleLocked: this.player.lockTargetId !== null,
       helpTimer: this.helpTimer,

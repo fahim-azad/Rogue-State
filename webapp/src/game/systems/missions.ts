@@ -1,20 +1,10 @@
 import { BRAND } from '../brand';
 import { getSpecialLot } from '../data/city';
-import {
-  HOT_WHEELS_CAR_POS,
-  MARCO_SPAWN_POS,
-  MISSIONS,
-  RUSH_HOUR_CAR_POS,
-  RUSH_HOUR_CHECKPOINTS,
-  RUSH_HOUR_TIME_LIMIT,
-  getMissionDef,
-} from '../data/missions';
-import { MISSION_GIVERS } from '../data/people';
+import { getMissionDef } from '../data/missions';
 import { dist } from '../math';
 import { raiseWanted } from './wanted';
 import type {
   GameEvent,
-  MissionDef,
   MissionRuntime,
   PedState,
   PickupState,
@@ -37,175 +27,6 @@ export interface MissionContext {
   nextPedId: () => number;
   nextPickupId: () => number;
   emit: (e: GameEvent) => void;
-}
-
-export function startMission(ctx: MissionContext, id: MissionDef['id']): void {
-  const { mission, vehicles, peds, pickups, nextVehicleId, nextPedId, emit } = ctx;
-  const def = getMissionDef(id);
-
-  // Clean up leftover mission props
-  ctx.pickups.splice(0, pickups.length, ...pickups.filter((p) => !p.missionId));
-  mission.activeId = id;
-  mission.stage = 0;
-  mission.timer = 0;
-  mission.timeLimit = null;
-  mission.checkpoints = [];
-  mission.checkpointIndex = 0;
-  mission.outcome = null;
-  mission.titleCardTimer = 3.2;
-  mission.titleCardText = def.title.toUpperCase();
-  mission.titleCardSub = `${def.giver}  •  $${def.reward.toLocaleString('en-US')}`;
-  mission.targetVehicleId = null;
-  mission.targetPedId = null;
-
-  if (id === 'hot_wheels') {
-    const carId = nextVehicleId();
-    vehicles.push({
-      id: carId,
-      kind: 'corvo_stallion',
-      x: HOT_WHEELS_CAR_POS.x,
-      y: 0,
-      z: HOT_WHEELS_CAR_POS.z,
-      yaw: 0, // facing south toward Cypress Blvd
-      speed: 0,
-      vx: 0,
-      vz: 0,
-      steerAngle: 0,
-      wheelSpin: 0,
-      bodyRoll: 0,
-      bodyPitch: 0,
-      color: '#f2c230',
-      hp: 160,
-      maxHp: 160,
-      wrecked: false,
-      sirenOn: false,
-      hornOn: false,
-      driverType: 'none',
-      parked: true,
-      lockedMission: 'hot_wheels',
-      aiPath: [],
-      aiTargetNode: 0,
-      aiLaneOffset: 0,
-      aiWaitTimer: 0,
-      aiStuckTimer: 0,
-      aiOvertakeSide: 0,
-      aiOvertakeTimer: 0,
-      aiSirenPhase: 0,
-      aiOccupants: 0,
-      aiPulledUp: false,
-      hitFlash: 0,
-    });
-    mission.targetVehicleId = carId;
-    mission.targetPos = { ...HOT_WHEELS_CAR_POS };
-    mission.targetColor = 'blue';
-    mission.subtitle = [
-      { text: 'Steal the yellow ' },
-      { text: 'Corvo Stallion', color: 'blue' },
-      { text: ' in ' },
-      { text: 'Vista Hills', color: 'yellow' },
-      { text: '.' },
-    ];
-  } else if (id === 'rush_hour') {
-    const carId = nextVehicleId();
-    vehicles.push({
-      id: carId,
-      kind: 'lumen_coupe',
-      x: RUSH_HOUR_CAR_POS.x,
-      y: 0,
-      z: RUSH_HOUR_CAR_POS.z,
-      yaw: Math.PI / 2,
-      speed: 0,
-      vx: 0,
-      vz: 0,
-      steerAngle: 0,
-      wheelSpin: 0,
-      bodyRoll: 0,
-      bodyPitch: 0,
-      color: '#2b9ed9',
-      hp: 135,
-      maxHp: 135,
-      wrecked: false,
-      sirenOn: false,
-      hornOn: false,
-      driverType: 'none',
-      parked: true,
-      lockedMission: 'rush_hour',
-      aiPath: [],
-      aiTargetNode: 0,
-      aiLaneOffset: 0,
-      aiWaitTimer: 0,
-      aiStuckTimer: 0,
-      aiOvertakeSide: 0,
-      aiOvertakeTimer: 0,
-      aiSirenPhase: 0,
-      aiOccupants: 0,
-      aiPulledUp: false,
-      hitFlash: 0,
-    });
-    mission.targetVehicleId = carId;
-    mission.targetPos = { ...RUSH_HOUR_CAR_POS };
-    mission.targetColor = 'blue';
-    mission.timeLimit = RUSH_HOUR_TIME_LIMIT;
-    mission.checkpoints = RUSH_HOUR_CHECKPOINTS.map((pt, index) => ({
-      index,
-      x: pt.x,
-      z: pt.z,
-      radius: 7.5,
-    }));
-    mission.subtitle = [
-      { text: 'Get in the ' },
-      { text: 'Lumen Coupe', color: 'blue' },
-      { text: ' on ' },
-      { text: 'Ocean Ave', color: 'yellow' },
-      { text: '.' },
-    ];
-  } else if (id === 'debt_collector') {
-    const marcoId = nextPedId();
-    peds.push({
-      id: marcoId,
-      role: 'marco',
-      name: MISSION_GIVERS.marco.name,
-      x: MARCO_SPAWN_POS.x,
-      y: 0,
-      z: MARCO_SPAWN_POS.z,
-      vx: 0,
-      vz: 0,
-      yaw: Math.PI / 2,
-      hp: 32,
-      maxHp: 32,
-      alive: true,
-      pose: 'idle',
-      knockedTimer: 0,
-      fleeTimer: 0,
-      fleeFromX: 0,
-      fleeFromZ: 0,
-      walkPhase: 0,
-      shirtColor: MISSION_GIVERS.marco.shirtColor,
-      pantsColor: MISSION_GIVERS.marco.pantsColor,
-      skinColor: MISSION_GIVERS.marco.skinColor,
-      hairColor: MISSION_GIVERS.marco.hairColor,
-      loopBlockIndex: 0,
-      loopCorner: 0,
-      loopDir: 1,
-      speed: 3.0,
-      shootCooldown: 0,
-      punchCooldown: 0,
-      hitFlash: 0,
-      isMissionTarget: true,
-    });
-    mission.targetPedId = marcoId;
-    mission.targetPos = { ...MARCO_SPAWN_POS };
-    mission.targetColor = 'red';
-    mission.subtitle = [
-      { text: 'Find ' },
-      { text: 'Marco', color: 'red' },
-      { text: ' in the ' },
-      { text: 'Harbor', color: 'yellow' },
-      { text: ' and knock him down.' },
-    ];
-  }
-
-  emit({ type: 'mission_start' });
 }
 
 export function passMission(ctx: MissionContext): void {
@@ -268,14 +89,8 @@ export function stepMissions(ctx: MissionContext, dt: number): void {
 
   // If no mission active, check yellow cylinder mission start markers
   if (!mission.activeId) {
-    if (player.inVehicleId === null) {
-      for (const m of MISSIONS) {
-        if (dist(player.x, player.z, m.markerPos.x, m.markerPos.z) < 2.8) {
-          startMission(ctx, m.id);
-          return;
-        }
-      }
-    }
+    // Mission start markers disabled: every mission spawned an NPC or a
+    // vehicle, and all NPCs and vehicles were removed from the game.
     return;
   }
 

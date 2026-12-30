@@ -78,12 +78,13 @@ export function computeTrafficInput(
   const turnSlow = 1 - clamp(Math.abs(err) / 1.1, 0, 0.55);
   let targetSpeed = cruiseSpeed * turnSlow;
 
-  // Obstacle detection ahead (vehicles + player on foot)
+  // Obstacle detection ahead (ignores oncoming opposite-lane traffic & shoulder-parked cars!)
   const fx = Math.sin(v.yaw);
   const fz = Math.cos(v.yaw);
   let blockerDist = Infinity;
   let blockerSpeed = 0;
   let blockerStopped = false;
+  let blockerLatSigned = 0;
 
   for (let i = 0; i < allVehicles.length; i++) {
     const other = allVehicles[i];
@@ -91,14 +92,18 @@ export function computeTrafficInput(
     const dx = other.x - v.x;
     const dz = other.z - v.z;
     const fwd = dx * fx + dz * fz;
-    if (fwd < 1.5 || fwd > 18) continue;
-    const lat = Math.abs(-dx * fz + dz * fx);
-    if (lat < 2.55) {
-      if (fwd < blockerDist) {
-        blockerDist = fwd;
-        blockerSpeed = other.speed;
-        blockerStopped = Math.abs(other.speed) < 1.5;
-      }
+    if (fwd < 1.8 || fwd > 17) continue;
+    // Ignore oncoming opposite-direction cars so two-way lanes never deadlock!
+    const otherDot = Math.sin(other.yaw) * fx + Math.cos(other.yaw) * fz;
+    if (!other.parked && otherDot < -0.25) continue;
+    const latSigned = -dx * fz + dz * fx;
+    const lat = Math.abs(latSigned);
+    const laneTol = other.parked ? 1.95 : 2.35;
+    if (lat < laneTol && fwd < blockerDist) {
+      blockerDist = fwd;
+      blockerSpeed = other.speed;
+      blockerStopped = other.parked || Math.abs(other.speed) < 1.6;
+      blockerLatSigned = latSigned;
     }
   }
 
@@ -107,9 +112,9 @@ export function computeTrafficInput(
     const dx = player.x - v.x;
     const dz = player.z - v.z;
     const fwd = dx * fx + dz * fz;
-    if (fwd > 0 && fwd < 14) {
+    if (fwd > 0 && fwd < 13) {
       const lat = Math.abs(-dx * fz + dz * fx);
-      if (lat < 2.1 && fwd < blockerDist) {
+      if (lat < 1.9 && fwd < blockerDist) {
         blockerDist = fwd;
         blockerSpeed = 0;
         blockerStopped = false;
@@ -117,26 +122,37 @@ export function computeTrafficInput(
     }
   }
 
-  let horn = false;
-  if (blockerDist < 7.5) {
-    targetSpeed = 0;
-    if (blockerStopped && v.aiOvertakeTimer <= 0) {
-      v.aiOvertakeSide = -1; // swerve left to pass stopped blocker
-      v.aiOvertakeTimer = 3.2;
-      horn = rng() < 0.35;
-    }
-  } else if (blockerDist < 16) {
-    targetSpeed = Math.min(targetSpeed, Math.max(0, blockerSpeed * 0.85));
+  // Active timed unstick maneuver (holds reverse for 1.1s so cars reliably escape bumpers/curbs!)
+  if (v.aiWaitTimer > 0) {
+    v.aiWaitTimer -= dt;
+    return { throttle: -0.75, steer: v.aiOvertakeSide >= 0 ? -0.85 : 0.85, handbrake: false, horn: false };
   }
 
-  // Stuck recovery
-  if (Math.abs(v.speed) < 0.6 && targetSpeed > 2) {
+  let horn = false;
+  if (blockerStopped && blockerDist < 15) {
+    // Dynamically overtake stopped blockers cleanly by shifting around the clear side!
+    v.aiOvertakeSide = blockerLatSigned >= 0 ? -1.25 : 1.05;
+    v.aiOvertakeTimer = 4.2;
+    targetSpeed = Math.max(targetSpeed * 0.72, 6.5);
+    if (blockerDist < 5.5) {
+      targetSpeed = 0;
+      horn = rng() < 0.25;
+    }
+  } else if (blockerDist < 7.2) {
+    targetSpeed = Math.min(targetSpeed, Math.max(0, blockerSpeed * 0.8));
+  } else if (blockerDist < 16) {
+    targetSpeed = Math.min(targetSpeed, Math.max(4.0, blockerSpeed * 0.95));
+  }
+
+  // Stuck recovery with full 1.1s reverse+turn hold
+  if (Math.abs(v.speed) < 0.8) {
     v.aiStuckTimer += dt;
-    if (v.aiStuckTimer > 2.2) {
+    if (v.aiStuckTimer > 1.8) {
       v.aiStuckTimer = 0;
-      v.aiOvertakeSide = v.aiOvertakeSide === 0 ? -1 : 0;
-      v.aiOvertakeTimer = 2.5;
-      return { throttle: -0.7, steer: -steer, handbrake: false, horn: false };
+      v.aiWaitTimer = 1.1;
+      v.aiOvertakeSide = v.aiOvertakeSide >= 0 ? -1.25 : 1.05;
+      v.aiOvertakeTimer = 4.5;
+      return { throttle: -0.75, steer: -steer, handbrake: false, horn: false };
     }
   } else {
     v.aiStuckTimer = Math.max(0, v.aiStuckTimer - dt);

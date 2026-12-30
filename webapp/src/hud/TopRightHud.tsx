@@ -1,14 +1,21 @@
 import { BRAND } from '../game/brand';
+import { WEAPON_SPECS } from '../game/data/wardrobe';
 import { formatMoney } from '../game/math';
 import type { HudSnapshot } from '../game/types';
 
-export function TopRightHud({ hud }: { hud: HudSnapshot }) {
+interface TopRightHudProps {
+  hud: HudSnapshot;
+  muted: boolean;
+  onToggleMute: () => void;
+}
+
+export function TopRightHud({ hud, muted, onToggleMute }: TopRightHudProps) {
   return (
     <div
       style={{
         position: 'absolute',
         top: 18,
-        right: 22,
+        right: 20,
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
@@ -17,30 +24,91 @@ export function TopRightHud({ hud }: { hud: HudSnapshot }) {
         zIndex: 20,
       }}
     >
-      {/* Weapon icon + ammo */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-        <div
+      {/* Weapon icon + ammo + quick mute button */}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+        <button
+          onClick={onToggleMute}
+          title={muted ? 'Unmute audio (N)' : 'Mute audio (N)'}
           style={{
-            background: 'rgba(0,0,0,0.55)',
-            border: '1px solid rgba(255,255,255,0.18)',
+            pointerEvents: 'auto',
+            background: 'rgba(0,0,0,0.58)',
+            border: '1px solid rgba(255,255,255,0.22)',
             borderRadius: 4,
-            padding: '3px 9px',
+            padding: '4px 7px',
+            color: muted ? BRAND.colors.hudRed : '#ffffff',
+            cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
-            gap: 6,
+            justifyContent: 'center',
           }}
+          aria-label={muted ? 'Unmute audio' : 'Mute audio'}
         >
-          {hud.weapon === 'pistol' ? (
-            <svg width="24" height="16" viewBox="0 0 24 16" fill="#ffffff">
-              <path d="M2 3h19v4h-6l-2 7h-4l1-7H2V3z" />
+          {muted ? (
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
             </svg>
           ) : (
-            <svg width="20" height="18" viewBox="0 0 20 18" fill="#ffffff">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M19 5a10 10 0 0 1 0 14" />
+            </svg>
+          )}
+        </button>
+
+        <div
+          style={{
+            background: 'rgba(0,0,0,0.62)',
+            border: `1px solid ${hud.reloading ? BRAND.colors.hudGold : 'rgba(255,255,255,0.2)'}`,
+            borderRadius: 4,
+            padding: '4px 10px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+          }}
+        >
+          <span
+            className="hud-condensed"
+            style={{
+              fontSize: 11,
+              fontWeight: 700,
+              color: BRAND.colors.hudGold,
+              background: 'rgba(240,200,80,0.16)',
+              borderRadius: 3,
+              padding: '1px 4px',
+            }}
+          >
+            {WEAPON_SPECS[hud.weapon].slot}
+          </span>
+          {WEAPON_SPECS[hud.weapon].isGun ? (
+            <svg width="24" height="14" viewBox="0 0 28 16" fill="#ffffff">
+              <path d="M1 4h22v3h-3v2h-4l-1.5 6h-3.5l1-6H1V4z" />
+            </svg>
+          ) : WEAPON_SPECS[hud.weapon].isBlade ? (
+            <svg width="22" height="16" viewBox="0 0 24 16" fill="#d9eeff">
+              <path d="M2 12l6-4 12-6-3 7-8 4-3 2z" />
+            </svg>
+          ) : (
+            <svg width="18" height="16" viewBox="0 0 20 18" fill="#ffffff">
               <path d="M4 6h12v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6zM5 3h2v3H5zM8 2h2v4H8zM11 2h2v4h-2zM14 3h2v3h-2z" />
             </svg>
           )}
-          <span className="hud-condensed text-outline" style={{ fontSize: 16, fontWeight: 700, letterSpacing: '0.04em' }}>
-            {hud.weapon === 'pistol' ? `${hud.ammo}/${hud.maxAmmo}` : 'FISTS'}
+          <span
+            className="hud-condensed text-outline"
+            style={{
+              fontSize: 16,
+              fontWeight: 700,
+              letterSpacing: '0.04em',
+              color: hud.reloading ? BRAND.colors.hudGold : '#ffffff',
+            }}
+          >
+            {WEAPON_SPECS[hud.weapon].isGun
+              ? hud.reloading
+                ? `${WEAPON_SPECS[hud.weapon].shortLabel} RELOAD`
+                : `${WEAPON_SPECS[hud.weapon].shortLabel} ${hud.ammo}/${hud.maxAmmo}`
+              : WEAPON_SPECS[hud.weapon].shortLabel}
           </span>
         </div>
       </div>
@@ -95,15 +163,7 @@ export function TopRightHud({ hud }: { hud: HudSnapshot }) {
 
       {/* Rush Hour mission progress & timer rows */}
       {hud.missionProgressRow && (
-        <div
-          style={{
-            marginTop: 8,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 4,
-            minWidth: 168,
-          }}
-        >
+        <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 4, minWidth: 160 }}>
           <div
             style={{
               background: 'rgba(10,12,16,0.78)',

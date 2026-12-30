@@ -1,15 +1,26 @@
+import meridian from '../data/meridian.json';
+import spire from '../data/spire.json';
+import cypress from '../data/cypress.json';
+import { vistaColliders } from '../data/vista';
+import { mercadoBlocks, mercadoColliders } from '../data/mercado';
+import { downtownBlocks, downtownColliders } from '../data/downtown';
+import { grandBlocks, grandColliders } from '../data/grand';
 import { BRAND } from '../brand';
 import {
   BLOCK_COORDS,
+  BUS_STOPS,
+  FOOT_OVERBRIDGES,
   GRID_BLOCKS,
   ROAD_COORDS,
   ROAD_WIDTH,
   SIDEWALK_WIDTH,
+  UNDERPASSES,
   getBlockBounds,
   getDistrictAtBlock,
   getSpecialLotAt,
 } from '../data/city';
 import { createRng, pick } from '../math';
+import { BEACH, getExpansionColliders } from '../data/expansion';
 import type { AABB, BuildingDef, PropDef } from '../types';
 
 export interface CityLayout {
@@ -31,8 +42,12 @@ export function buildCityLayout(seed = 202604): CityLayout {
   let bId = 1;
   let pId = 1;
 
+  // Still consume the original seeded choices so every other block stays unchanged.
+  const authoredBlocks = grandBlocks.concat(downtownBlocks, mercadoBlocks, cypress.blocks, spire.blocks);
+  let authoredBlock = false;
   const pushBuilding = (b: Omit<BuildingDef, 'id'>, solid = true) => {
     const def: BuildingDef = { id: bId++, ...b };
+    if (authoredBlock) return;
     buildings.push(def);
     if (solid) {
       colliders.push({
@@ -40,13 +55,24 @@ export function buildCityLayout(seed = 202604): CityLayout {
         maxX: b.x + b.w / 2,
         minZ: b.z - b.d / 2,
         maxZ: b.z + b.d / 2,
-        height: b.h + (b.setbackH ?? 0),
+        height: b.specialLot === 'respray' ? meridian.height : b.h + (b.setbackH ?? 0),
         kind: b.style === 'container' ? 'container' : 'building',
       });
     }
   };
 
+  const coreColliders = [...downtownColliders(), ...mercadoColliders(), ...vistaColliders(),
+    ...cypress.solids.concat(spire.solids, meridian.solids).map(([x,z,w,d,height]): AABB => ({
+      minX:x-w/2,maxX:x+w/2,minZ:z-d/2,maxZ:z+d/2,height,
+      kind:w>=10 && d>=10 ? 'building' : 'prop'
+    }))];
   const pushProp = (p: Omit<PropDef, 'id'>, colliderHalf?: number, colliderH = 3) => {
+    if (p.x>-336 && p.x<168 && p.z>-252 && p.z<-168 && (p.kind==='hedge'||p.kind==='tree_round')) return;
+    if (p.kind === 'hedge' && p.x > 0 && p.z < -252) return;
+    // Keep the original planting outside the new podiums and landscaped beds.
+    if (p.kind.startsWith("tree_") && coreColliders.some(c =>
+      p.x > c.minX - 1 && p.x < c.maxX + 1 && p.z > c.minZ - 1 && p.z < c.maxZ + 1
+    )) return;
     props.push({ id: pId++, ...p });
     if (colliderHalf && colliderHalf > 0) {
       colliders.push({
@@ -106,6 +132,7 @@ export function buildCityLayout(seed = 202604): CityLayout {
     for (let bx = 0; bx < GRID_BLOCKS; bx++) {
       const { cx, cz, minX, maxX, minZ, maxZ } = getBlockBounds(bx, bz);
       const lot = getSpecialLotAt(bx, bz);
+      authoredBlock = !lot && authoredBlocks.some(([ix, iz]) => bx === ix && bz === iz);
       const district = getDistrictAtBlock(bx, bz);
 
       // Street lamps at two corners of every block (on sidewalk edge)
@@ -134,17 +161,18 @@ export function buildCityLayout(seed = 202604): CityLayout {
           pushProp({ kind: 'bench', x: cx + bd, z: cz, yaw: -Math.PI / 2 }, 0.8, 0.9);
           pushProp({ kind: 'bench', x: cx, z: cz - bd, yaw: 0 }, 0.8, 0.9);
           pushProp({ kind: 'bench', x: cx, z: cz + bd, yaw: Math.PI }, 0.8, 0.9);
-          // Trees around perimeter of lawn
-          const ring: Array<[number, number, 'tree_round' | 'tree_palm']> = [
-            [-21, -21, 'tree_round'], [-10, -24, 'tree_palm'], [10, -24, 'tree_palm'], [21, -21, 'tree_round'],
-            [-24, -10, 'tree_round'], [24, -10, 'tree_round'],
-            [-24, 10, 'tree_round'], [24, 10, 'tree_round'],
-            [-21, 21, 'tree_round'], [-10, 23, 'tree_palm'], [12, 22, 'tree_palm'], [21, 21, 'tree_round'],
+          // Lush multi-species park grove around fountain & lawn!
+          const ring: Array<[number, number, PropDef['kind']]> = [
+            [-21, -21, 'tree_oak'], [-10, -24, 'tree_jacaranda'], [10, -24, 'tree_palm'], [21, -21, 'tree_oak'],
+            [-24, -10, 'tree_cypress'], [24, -10, 'tree_jacaranda'],
+            [-24, 10, 'tree_jacaranda'], [24, 10, 'tree_cypress'],
+            [-21, 21, 'tree_oak'], [-10, 23, 'tree_palm'], [12, 22, 'tree_palm'], [21, 21, 'tree_oak'],
+            [-14, -14, 'tree_pine'], [14, -14, 'tree_cypress'], [-15, 14, 'tree_jacaranda'], [15, 14, 'tree_pine'],
           ];
           for (const [ox, oz, kind] of ring) {
-            pushProp({ kind, x: cx + ox, z: cz + oz, scale: 0.9 + rng() * 0.35 }, 0.55, 5);
+            pushProp({ kind, x: cx + ox, z: cz + oz, scale: 0.92 + rng() * 0.32, yaw: rng() * Math.PI * 2 }, 0.55, 5);
           }
-          // Park sign monument on south edge
+          // Park sign monument on south edge (plain stone monument — no glowing building windows!)
           pushBuilding({
             x: cx + 2,
             z: cz + 27,
@@ -152,8 +180,8 @@ export function buildCityLayout(seed = 202604): CityLayout {
             d: 1.2,
             h: 2.6,
             district,
-            color: '#e6dfd1',
-            style: 'special',
+            color: '#cfc7b7',
+            style: 'monument',
             windowSeed: 901,
             specialLot: 'park',
             signText: lot.shortSign,
@@ -301,6 +329,27 @@ export function buildCityLayout(seed = 202604): CityLayout {
           pushProp({ kind: 'pole', x: cx + 11, z: cz + 5 }, 0.4, 5.0);
           pushProp({ kind: 'pole', x: cx - 11, z: cz + 15 }, 0.4, 5.0);
           pushProp({ kind: 'pole', x: cx + 11, z: cz + 15 }, 0.4, 5.0);
+        } else if (lot.id === 'bus_station') {
+          // Palmera Central Transit Terminal (arched steel/glass canopy + open bus pickup apron!)
+          pushProp({ kind: 'bus_station', x: cx, z: cz - 6, yaw: 0 });
+          pushBuilding({
+            x: cx,
+            z: cz - 2.5,
+            w: 22,
+            d: 6.2,
+            h: 4.5,
+            district,
+            color: '#d8d4cc',
+            style: 'monument',
+            windowSeed: 910,
+            specialLot: 'bus_station',
+            signText: 'PALMERA TRANSIT',
+            signBg: '#125968',
+            signColor: '#ffd452',
+            signFacing: 'south',
+          });
+          pushProp({ kind: 'tree_jacaranda', x: cx - 25, z: cz + 22, scale: 1.05 }, 0.5, 5);
+          pushProp({ kind: 'tree_oak', x: cx + 25, z: cz + 22, scale: 1.05 }, 0.5, 5);
         }
         continue;
       }
@@ -354,9 +403,16 @@ export function buildCityLayout(seed = 202604): CityLayout {
             });
           }
         }
+        // Roadside boulevard tree accents on block edges (oak / jacaranda / cypress / palm!)
+        const roadTreeKinds: PropDef['kind'][] = ['tree_oak', 'tree_jacaranda', 'tree_cypress', 'tree_palm'];
+        const rt1 = roadTreeKinds[(bx + bz) % roadTreeKinds.length];
+        const rt2 = roadTreeKinds[(bx * 2 + bz + 1) % roadTreeKinds.length];
+        pushProp({ kind: rt1, x: minX + 2.2, z: cz - 14, scale: 0.86 + rng() * 0.24, yaw: rng() * Math.PI * 2 }, 0.42, 5);
+        pushProp({ kind: rt2, x: maxX - 2.2, z: cz + 14, scale: 0.86 + rng() * 0.24, yaw: rng() * Math.PI * 2 }, 0.42, 5);
+
         // Corner palms/trees on downtown plazas
         pushProp({ kind: 'tree_palm', x: cx - 26, z: cz - 26, scale: 0.9 }, 0.45, 5);
-        pushProp({ kind: 'tree_palm', x: cx + 26, z: cz + 26, scale: 0.9 }, 0.45, 5);
+        pushProp({ kind: 'tree_jacaranda', x: cx + 26, z: cz + 26, scale: 0.92 }, 0.45, 5);
       } else if (district === 'mercado') {
         // Colourful shop rows with awnings
         const rowZ = [cz - 14, cz + 14];
@@ -380,7 +436,7 @@ export function buildCityLayout(seed = 202604): CityLayout {
             });
           }
         }
-        pushProp({ kind: 'tree_round', x: cx, z: cz, scale: 0.85 }, 0.45, 4);
+        pushProp({ kind: (bx + bz) % 2 === 0 ? 'tree_jacaranda' : 'tree_oak', x: cx, z: cz, scale: 0.9 }, 0.45, 4);
       } else if (district === 'palm_beach') {
         // Pastel stucco blocks and palms
         const cols = 2;
@@ -562,15 +618,68 @@ export function buildCityLayout(seed = 202604): CityLayout {
     }
   }
 
-  // Beach palms along south sand strip
-  for (let x = -300; x <= 300; x += 55) {
-    pushProp({
-      kind: 'tree_palm',
-      x: x + (rng() - 0.5) * 16,
-      z: 362 + rng() * 18,
-      scale: 1.05 + rng() * 0.35,
-    }, 0.45, 6);
+  // Place 8 detailed Bus Stop shelters on curbs!
+  for (const bs of BUS_STOPS) {
+    pushProp({ kind: 'bus_stop', x: bs.x, z: bs.z, yaw: bs.yaw }, 0.7, 2.5);
   }
+
+  // Place 2 Pedestrian Foot Overbridges spanning major avenues!
+  for (const fb of FOOT_OVERBRIDGES) {
+    pushProp({ kind: 'foot_overbridge', x: fb.x, z: fb.z, yaw: fb.yaw });
+  }
+
+  // Place twin Pedestrian Underpass stairwell portals on both sides of major crossings!
+  for (const up of UNDERPASSES) {
+    if (up.axis === 'x') {
+      pushProp({ kind: 'underpass', x: up.x - 10.6, z: up.z, yaw: -Math.PI / 2 });
+      pushProp({ kind: 'underpass', x: up.x + 10.6, z: up.z, yaw: Math.PI / 2 });
+    } else {
+      pushProp({ kind: 'underpass', x: up.x, z: up.z - 10.6, yaw: Math.PI });
+      pushProp({ kind: 'underpass', x: up.x, z: up.z + 10.6, yaw: 0 });
+    }
+  }
+
+  // Boulevard roadside tree avenue lining Sunset Blvd, Palmera Pkwy, Ocean Ave & Parkside Blvd!
+  const avenueKinds: PropDef['kind'][] = ['tree_oak', 'tree_jacaranda', 'tree_cypress', 'tree_palm'];
+  for (let i = 0; i < GRID_BLOCKS; i++) {
+    const bxCenter = BLOCK_COORDS[i];
+    const kind = avenueKinds[i % avenueKinds.length];
+    for (const rz of [ROAD_COORDS[4], ROAD_COORDS[5], ROAD_COORDS[7]]) {
+      const lx = bxCenter - 26;
+      const rx = bxCenter + 26;
+      if (!BUS_STOPS.some((s) => Math.hypot(s.x - lx, s.z - (rz - 9.0)) < 7) &&
+          !FOOT_OVERBRIDGES.some((f) => Math.hypot(f.x - lx, f.z - rz) < 16)) {
+        pushProp({ kind, x: lx, z: rz - 9.0, scale: 0.85 + rng() * 0.22, yaw: rng() * Math.PI * 2 }, 0.4, 5);
+      }
+      if (!BUS_STOPS.some((s) => Math.hypot(s.x - rx, s.z - (rz + 9.0)) < 7) &&
+          !FOOT_OVERBRIDGES.some((f) => Math.hypot(f.x - rx, f.z - rz) < 16)) {
+        pushProp({ kind: avenueKinds[(i + 2) % avenueKinds.length], x: rx, z: rz + 9.0, scale: 0.85 + rng() * 0.22, yaw: rng() * Math.PI * 2 }, 0.4, 5);
+      }
+    }
+  }
+
+  // Beach palms along south sand strip (skipping the map-expansion pads)
+  const palmBlocked = (px: number, pz: number): boolean => {
+    if (px>=-275 && px<=335) return true;
+    const rects = [BEACH.boardwalkPad, BEACH.hospitalPad, BEACH.parkingLot, BEACH.interchange.pad, BEACH.pierWalk];
+    for (const r of rects) {
+      if (px >= r.minX - 3 && px <= r.maxX + 3 && pz >= r.minZ - 3 && pz <= r.maxZ + 3) return true;
+    }
+    return false;
+  };
+  for (let x = -300; x <= 300; x += 38) {
+    const px = x + (rng() - 0.5) * 14;
+    const pz = 358 + rng() * 20;
+    const pscale = 1.05 + rng() * 0.4;
+    const pyaw = rng() * Math.PI * 2;
+    if (!palmBlocked(px, pz)) {
+      pushProp({ kind: 'tree_palm', x: px, z: pz, scale: pscale, yaw: pyaw }, 0.45, 6);
+    }
+  }
+
+  // Map expansion landmark colliders (Northgate Airport, Union Rail Yards, Palm Beach strip)
+  colliders.push(...getExpansionColliders(), ...grandColliders(), ...coreColliders);
 
   return { buildings, props, colliders, parkBlock, lampPositions, vistaHouseDriveway };
 }
+

@@ -1,0 +1,412 @@
+﻿Blender collection,Building,City X,City Z,Lowest level,Highest level,Total levels,Apartment units,Room doors,Ground west,Ground east,Stair flights,Lift stops
+001,House,-309,-308,-1,0,2,0,12,Kitchen,Lounge,1,2
+002,House,-279,-308,-1,0,2,0,12,Kitchen,Lounge,1,2
+003,House,-309,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+004,House,-279,-280,0,1,2,2,12,Kitchen,Lounge,1,2
+005,House,-225,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+006,House,-195,-308,-1,0,2,0,12,Kitchen,Lounge,1,2
+007,House,-225,-280,0,1,2,2,12,Kitchen,Lounge,1,2
+008,House,-195,-280,0,1,2,2,12,Kitchen,Lounge,1,2
+009,House,-141,-308,-1,0,2,0,12,Kitchen,Lounge,1,2
+010,House,-111,-308,-1,0,2,0,12,Kitchen,Lounge,1,2
+011,House,-141,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+012,House,-111,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+013,House,-57,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+014,House,-27,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+015,House,-57,-280,0,1,2,2,12,Kitchen,Lounge,1,2
+016,House,-27,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+017,House,27,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+018,House,57,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+019,House,27,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+020,House,57,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+021,House,111,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+022,House,141,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+023,House,111,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+024,House,141,-280,0,1,2,2,12,Kitchen,Lounge,1,2
+025,House,195,-308,-1,0,2,0,12,Kitchen,Lounge,1,2
+026,House,225,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+027,House,195,-280,0,1,2,2,12,Kitchen,Lounge,1,2
+028,House,225,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+029,House,279,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+030,House,309,-308,0,1,2,2,12,Kitchen,Lounge,1,2
+031,House,279,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+032,House,309,-280,-1,0,2,0,12,Kitchen,Lounge,1,2
+033,Meridian Court,126,-140,0,29,30,0,180,Office,Office,29,30
+034,Police station,-126,-49,0,3,4,6,24,Office,Service,3,4
+035,Shop,-304,28,0,2,3,4,18,Retail,Office,2,3
+036,Shop,-214,34,0,2,3,4,18,Retail,Office,2,3
+037,Hospital,42,36,0,8,9,16,54,Pharmacy,Office,8,9
+038,Rico’s Garage,126,28,0,1,2,2,12,Office,Service,1,2
+039,Shop,104,48,-1,0,2,0,12,Retail,Office,1,2
+040,Shop,-298,118,0,2,3,4,18,Retail,Office,2,3
+041,Bus station,-42,123.5,-1,0,2,0,12,Office,Service,1,2
+042,Shop,-298,202,0,2,3,4,18,Retail,Office,2,3
+043,Shop,-140,196,0,2,3,4,18,Retail,Office,2,3
+044,Shop,-112,196,0,3,4,6,24,Retail,Office,3,4
+045,Shop,-140,224,0,2,3,4,18,Retail,Office,2,3
+046,Apartments,-112,224,0,5,6,12,36,Flat,Flat,5,6
+047,Palmera Fuel,-42,194,0,1,2,2,12,Retail,Office,1,2
+048,Apartments,28,196,0,4,5,10,30,Flat,Flat,4,5
+049,Shop,56,196,0,2,3,4,18,Retail,Office,2,3
+050,Apartments,28,224,0,5,6,12,36,Flat,Flat,5,6
+051,Apartments,56,224,0,4,5,10,30,Flat,Flat,4,5
+052,Shop,112,196,0,3,4,6,24,Retail,Office,3,4
+053,Apartments,140,196,0,5,6,12,36,Flat,Flat,5,6
+054,Apartments,112,224,0,4,5,10,30,Flat,Flat,4,5
+055,Shop,140,224,0,2,3,4,18,Retail,Office,2,3
+056,Shop,196,196,0,3,4,6,24,Retail,Office,3,4
+057,Shop,224,196,0,3,4,6,24,Retail,Office,3,4
+058,Shop,196,224,0,2,3,4,18,Retail,Office,2,3
+059,Shop,224,224,0,1,2,2,12,Retail,Office,1,2
+060,Shop,280,196,0,3,4,6,24,Retail,Office,3,4
+061,Shop,308,196,0,2,3,4,18,Retail,Office,2,3
+062,Apartments,280,224,0,5,6,12,36,Flat,Flat,5,6
+063,Apartments,308,224,0,5,6,12,36,Flat,Flat,5,6
+064,Apartments,-308,280,0,6,7,14,42,Flat,Flat,6,7
+065,Shop,-280,280,0,3,4,6,24,Retail,Office,3,4
+066,Shop,-308,308,0,3,4,6,24,Retail,Office,3,4
+067,Shop,-280,308,0,2,3,4,18,Retail,Office,2,3
+068,Shop,-224,280,0,3,4,6,24,Retail,Office,3,4
+069,Shop,-196,280,0,3,4,6,24,Retail,Office,3,4
+070,Shop,-224,308,0,3,4,6,24,Retail,Office,3,4
+071,Shop,-196,308,0,2,3,4,18,Retail,Office,2,3
+072,Apartments,-140,280,0,4,5,10,30,Flat,Flat,4,5
+073,Apartments,-112,280,0,4,5,10,30,Flat,Flat,4,5
+074,Shop,-140,308,0,3,4,6,24,Retail,Office,3,4
+075,Shop,-112,308,0,3,4,6,24,Retail,Office,3,4
+076,Apartments,-56,280,0,5,6,12,36,Flat,Flat,5,6
+077,Shop,-28,280,0,3,4,6,24,Retail,Office,3,4
+078,Apartments,-56,308,0,4,5,10,30,Flat,Flat,4,5
+079,Shop,-28,308,0,2,3,4,18,Retail,Office,2,3
+080,Shop,28,280,0,3,4,6,24,Retail,Office,3,4
+081,Shop,56,280,0,2,3,4,18,Retail,Office,2,3
+082,Shop,28,308,0,3,4,6,24,Retail,Office,3,4
+083,Shop,56,308,0,3,4,6,24,Retail,Office,3,4
+084,Shop,112,280,0,3,4,6,24,Retail,Office,3,4
+085,Shop,140,280,0,2,3,4,18,Retail,Office,2,3
+086,Shop,112,308,0,3,4,6,24,Retail,Office,3,4
+087,Shop,140,308,0,2,3,4,18,Retail,Office,2,3
+088,Shop,196,280,0,3,4,6,24,Retail,Office,3,4
+089,Apartments,224,280,0,5,6,12,36,Flat,Flat,5,6
+090,Shop,196,308,0,2,3,4,18,Retail,Office,2,3
+091,Shop,224,308,0,1,2,2,12,Retail,Office,1,2
+092,Apartments,280,280,0,6,7,14,42,Flat,Flat,6,7
+093,Shop,308,280,0,3,4,6,24,Retail,Office,3,4
+094,Shop,280,308,0,2,3,4,18,Retail,Office,2,3
+095,Apartments,308,308,0,5,6,12,36,Flat,Flat,5,6
+096,Apartments,-489,0,0,5,6,12,36,Flat,Flat,5,6
+097,Shop,-453,-230,0,1,2,2,12,Retail,Office,1,2
+098,Shop,-421,-232,0,2,3,4,18,Retail,Office,2,3
+099,Shop,-388,-231,0,1,2,2,12,Retail,Office,1,2
+100,House,-465,-269,0,2,3,4,18,Kitchen,Lounge,2,3
+101,House,-448,-268,0,1,2,2,12,Kitchen,Lounge,1,2
+102,House,-429,-270,0,2,3,4,18,Kitchen,Lounge,2,3
+103,House,-464,-297,0,1,2,2,12,Kitchen,Lounge,1,2
+104,House,-438,-296,0,2,3,4,18,Kitchen,Lounge,2,3
+105,House,-390,-271,0,2,3,4,18,Kitchen,Lounge,2,3
+106,House,-367,-269,0,1,2,2,12,Kitchen,Lounge,1,2
+107,House,-390,-300,0,2,3,4,18,Kitchen,Lounge,2,3
+108,House,-368,-305,0,2,3,4,18,Kitchen,Lounge,2,3
+109,Shop,-453,230,0,3,4,6,24,Retail,Office,3,4
+110,Shop,-421,232,0,1,2,2,12,Retail,Office,1,2
+111,Shop,-388,231,0,2,3,4,18,Retail,Office,2,3
+112,House,-465,269,0,1,2,2,12,Kitchen,Lounge,1,2
+113,House,-448,268,0,2,3,4,18,Kitchen,Lounge,2,3
+114,Shop,-429,270,0,2,3,4,18,Retail,Office,2,3
+115,Shop,-464,297,0,2,3,4,18,Retail,Office,2,3
+116,Shop,-438,296,0,3,4,6,24,Retail,Office,3,4
+117,Shop,-390,271,0,1,2,2,12,Retail,Office,1,2
+118,House,-367,269,0,2,3,4,18,Kitchen,Lounge,2,3
+119,Shop,-390,300,0,2,3,4,18,Retail,Office,2,3
+120,Shop,-368,305,0,1,2,2,12,Retail,Office,1,2
+121,House,526,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+122,House,526,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+123,House,508,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+124,House,508,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+125,House,490,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+126,House,490,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+127,House,472,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+128,House,472,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+129,House,566,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+130,House,566,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+131,House,584,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+132,House,584,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+133,House,602,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+134,House,602,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+135,House,620,-497.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+136,House,620,-530.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+137,House,526,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+138,House,526,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+139,House,508,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+140,House,508,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+141,House,490,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+142,House,490,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+143,House,472,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+144,House,472,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+145,House,566,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+146,House,566,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+147,House,584,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+148,House,584,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+149,House,602,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+150,House,602,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+151,House,620,-345.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+152,House,620,-378.5,-1,0,2,0,12,Kitchen,Lounge,1,2
+153,Airport facilities,60,-470,0,1,2,2,12,Office,Service,1,2
+154,Airport facilities,165,-515,0,3,4,6,24,Office,Service,3,4
+155,Airport facilities,240,-515,0,3,4,6,24,Office,Service,3,4
+156,Airport facilities,-240,-455,0,3,4,6,24,Office,Service,3,4
+157,Warehouse,675,37,0,1,2,2,12,Office,Service,1,2
+158,Warehouse,675,114,0,1,2,2,12,Office,Service,1,2
+159,Shop,703,74,0,1,2,2,12,Retail,Office,1,2
+160,House,662,-60,-1,0,2,0,12,Kitchen,Lounge,1,2
+161,House,676,-60,-1,0,2,0,12,Kitchen,Lounge,1,2
+162,House,690,-60,-1,0,2,0,12,Kitchen,Lounge,1,2
+163,House,704,-60,-1,0,2,0,12,Kitchen,Lounge,1,2
+164,House,662,-92,-1,0,2,0,12,Kitchen,Lounge,1,2
+165,House,676,-92,-1,0,2,0,12,Kitchen,Lounge,1,2
+166,House,690,-92,-1,0,2,0,12,Kitchen,Lounge,1,2
+167,House,704,-92,-1,0,2,0,12,Kitchen,Lounge,1,2
+168,House,662,3,-1,0,2,0,12,Kitchen,Lounge,1,2
+169,House,676,3,-1,0,2,0,12,Kitchen,Lounge,1,2
+170,House,690,3,-1,0,2,0,12,Kitchen,Lounge,1,2
+171,House,704,3,-1,0,2,0,12,Kitchen,Lounge,1,2
+172,House,662,-29,-1,0,2,0,12,Kitchen,Lounge,1,2
+173,House,676,-29,-1,0,2,0,12,Kitchen,Lounge,1,2
+174,House,690,-29,-1,0,2,0,12,Kitchen,Lounge,1,2
+175,House,704,-29,-1,0,2,0,12,Kitchen,Lounge,1,2
+176,House,504,-37,-1,0,2,0,12,Kitchen,Lounge,1,2
+177,House,518,-37,-1,0,2,0,12,Kitchen,Lounge,1,2
+178,House,504,-69,-1,0,2,0,12,Kitchen,Lounge,1,2
+179,House,518,-69,-1,0,2,0,12,Kitchen,Lounge,1,2
+180,Shop,-603,-230,0,2,3,4,18,Retail,Office,2,3
+181,Shop,-588,-230,0,1,2,2,12,Retail,Office,1,2
+182,Shop,-572,-230,0,2,3,4,18,Retail,Office,2,3
+183,Shop,-547,-230,0,1,2,2,12,Retail,Office,1,2
+184,Shop,-531,-230,0,2,3,4,18,Retail,Office,2,3
+185,Shop,-516,-230,0,1,2,2,12,Retail,Office,1,2
+186,House,-636,-276,0,2,3,4,18,Kitchen,Lounge,2,3
+187,House,-624,-276,0,1,2,2,12,Kitchen,Lounge,1,2
+188,House,-612,-276,0,1,2,2,12,Kitchen,Lounge,1,2
+189,House,-600,-276,0,1,2,2,12,Kitchen,Lounge,1,2
+190,House,-588,-276,0,2,3,4,18,Kitchen,Lounge,2,3
+191,House,-576,-276,0,1,2,2,12,Kitchen,Lounge,1,2
+192,House,-564,-276,0,1,2,2,12,Kitchen,Lounge,1,2
+193,House,-552,-276,0,1,2,2,12,Kitchen,Lounge,1,2
+194,House,-540,-276,0,2,3,4,18,Kitchen,Lounge,2,3
+195,House,-528,-276,0,1,2,2,12,Kitchen,Lounge,1,2
+196,House,-459,-195,-1,0,2,0,12,Kitchen,Lounge,1,2
+197,House,-459,-139,-1,0,2,0,12,Kitchen,Lounge,1,2
+198,House,-563,0,0,1,2,2,12,Kitchen,Lounge,1,2
+199,House,-605.25,-85,0,1,2,2,12,Kitchen,Lounge,1,2
+200,House,-605.25,-71,-1,0,2,0,12,Kitchen,Lounge,1,2
+201,House,-605.25,-57,0,1,2,2,12,Kitchen,Lounge,1,2
+202,House,-605.25,-43,0,1,2,2,12,Kitchen,Lounge,1,2
+203,House,-605.25,-29,-1,0,2,0,12,Kitchen,Lounge,1,2
+204,House,-605.25,-15,0,1,2,2,12,Kitchen,Lounge,1,2
+205,House,-579.75,-85,0,1,2,2,12,Kitchen,Lounge,1,2
+206,House,-579.75,-71,-1,0,2,0,12,Kitchen,Lounge,1,2
+207,House,-579.75,-57,0,1,2,2,12,Kitchen,Lounge,1,2
+208,House,-579.75,-43,0,1,2,2,12,Kitchen,Lounge,1,2
+209,House,-579.75,-29,-1,0,2,0,12,Kitchen,Lounge,1,2
+210,House,-579.75,-15,0,1,2,2,12,Kitchen,Lounge,1,2
+211,Shop,-638,-73,0,1,2,2,12,Retail,Office,1,2
+212,Shop,-638,-25,0,1,2,2,12,Retail,Office,1,2
+213,Shop,-638,19,0,1,2,2,12,Retail,Office,1,2
+214,Shop,-546,-94,0,1,2,2,12,Retail,Office,1,2
+215,Shop,-546,-60,0,1,2,2,12,Retail,Office,1,2
+216,Shop,-546,-26,0,1,2,2,12,Retail,Office,1,2
+217,Shop,-596,21,0,1,2,2,12,Retail,Office,1,2
+218,Shop,-548,25,0,1,2,2,12,Retail,Office,1,2
+219,House,-500,80,0,1,2,2,12,Kitchen,Lounge,1,2
+220,House,-500,95,0,1,2,2,12,Kitchen,Lounge,1,2
+221,House,-500,110,-1,0,2,0,12,Kitchen,Lounge,1,2
+222,House,-500,125,0,1,2,2,12,Kitchen,Lounge,1,2
+223,House,-500,140,-1,0,2,0,12,Kitchen,Lounge,1,2
+224,House,-500,155,0,1,2,2,12,Kitchen,Lounge,1,2
+225,House,-500,170,0,1,2,2,12,Kitchen,Lounge,1,2
+226,House,-464,80,0,1,2,2,12,Kitchen,Lounge,1,2
+227,House,-464,95,0,1,2,2,12,Kitchen,Lounge,1,2
+228,House,-464,110,-1,0,2,0,12,Kitchen,Lounge,1,2
+229,House,-464,125,0,1,2,2,12,Kitchen,Lounge,1,2
+230,House,-464,140,-1,0,2,0,12,Kitchen,Lounge,1,2
+231,House,-464,155,0,1,2,2,12,Kitchen,Lounge,1,2
+232,House,-464,170,0,1,2,2,12,Kitchen,Lounge,1,2
+233,Harbor tower,-531,47,0,6,7,12,42,Retail,Office,6,7
+234,Marina shop,-498,375,0,2,3,4,18,Retail,Cafe,2,3
+235,Marina shop,-466,375,0,1,2,2,12,Retail,Cafe,1,2
+236,Marina shop,-452,375,0,2,3,4,18,Retail,Cafe,2,3
+237,Marina shop,-437,375,0,2,3,4,18,Retail,Cafe,2,3
+238,Marina shop,-423,375,0,1,2,2,12,Retail,Cafe,1,2
+239,Fish Market,-395,375,0,2,3,4,18,Retail,Cafe,2,3
+240,Marina shop,-380,375,0,2,3,4,18,Retail,Cafe,2,3
+241,House,-347,378,0,1,2,2,12,Kitchen,Lounge,1,2
+242,House,-331,378,0,1,2,2,12,Kitchen,Lounge,1,2
+243,House,-315,378,-1,0,2,0,12,Kitchen,Lounge,1,2
+244,House,-299,378,0,1,2,2,12,Kitchen,Lounge,1,2
+245,House,-283,378,0,1,2,2,12,Kitchen,Lounge,1,2
+246,House,505,317,0,1,2,2,12,Kitchen,Lounge,1,2
+247,House,505,271,0,1,2,2,12,Kitchen,Lounge,1,2
+248,House,521,317,0,1,2,2,12,Kitchen,Lounge,1,2
+249,House,521,271,0,1,2,2,12,Kitchen,Lounge,1,2
+250,House,537,317,0,1,2,2,12,Kitchen,Lounge,1,2
+251,House,537,271,0,1,2,2,12,Kitchen,Lounge,1,2
+252,House,553,317,0,1,2,2,12,Kitchen,Lounge,1,2
+253,House,553,271,0,1,2,2,12,Kitchen,Lounge,1,2
+254,House,585,317,0,1,2,2,12,Kitchen,Lounge,1,2
+255,House,585,271,0,1,2,2,12,Kitchen,Lounge,1,2
+256,House,601,317,0,1,2,2,12,Kitchen,Lounge,1,2
+257,House,601,271,0,1,2,2,12,Kitchen,Lounge,1,2
+258,House,617,317,0,1,2,2,12,Kitchen,Lounge,1,2
+259,House,617,271,0,1,2,2,12,Kitchen,Lounge,1,2
+260,House,633,317,0,1,2,2,12,Kitchen,Lounge,1,2
+261,House,633,271,0,1,2,2,12,Kitchen,Lounge,1,2
+262,Palm Beach Medical,-160,374,0,2,3,4,18,Pharmacy,Office,2,3
+263,Shop,268,375,0,1,2,2,12,Retail,Office,1,2
+264,Beach shop,-55,371,-1,0,2,0,12,Retail,Office,1,2
+265,Beach shop,-35,371,0,1,2,2,12,Retail,Office,1,2
+266,Beach shop,27,371,-1,0,2,0,12,Retail,Office,1,2
+267,Beach shop,89,371,0,1,2,2,12,Retail,Office,1,2
+268,CHANDLERY,-312,-110,0,2,3,4,18,Retail,Office,2,3
+269,PIER NINE MARKET,-281,-111,0,2,3,4,18,Retail,Retail,2,3
+270,MILL NO. 4,-295,-143,0,2,3,4,18,Retail,Office,2,3
+271,SALTWORKS,-306,-56,0,2,3,4,18,Retail,Office,2,3
+272,HARBOR INN,-275,-58,0,3,4,6,24,Retail,Office,3,4
+273,THE FOUNDRY,-309,-26,0,2,3,4,18,Retail,Office,2,3
+274,CERAMICS,-278,-26,0,2,3,4,18,Retail,Office,2,3
+275,RECORDS,-232,-110,0,3,4,6,24,Retail,Office,3,4
+276,ANCHOR LOFTS,-213,-110,0,4,5,10,30,Flat,Flat,4,5
+277,CITRUS CAFE,-190,-110,0,2,3,4,18,Cafe,Retail,2,3
+278,COURTYARD,-228,-144,0,3,4,6,24,Retail,Office,3,4
+279,BINDERY,-195,-144,0,2,3,4,18,Retail,Office,2,3
+280,STUDIO WEST,-227,-56,0,3,4,6,24,Retail,Office,3,4
+281,THE ORPHELINE,-195,-55,0,2,3,4,18,Retail,Office,2,3
+282,GARDEN FLATS,-210,-25,0,4,5,10,30,Flat,Flat,4,5
+283,GRAND HOTEL,-143,-113,0,8,9,16,54,Retail,Office,8,9
+284,MERCHANTS HALL,-111,-112,0,4,5,8,30,Retail,Office,4,5
+285,CIVIC PRESS,-127,-145,0,10,11,20,66,Retail,Office,10,11
+286,PALMERA EXCHANGE,-55,-119,0,14,15,0,90,Office,Office,14,15
+287,GRAND TRUST,-23,-114,0,4,5,0,30,Office,Office,4,5
+288,WESTGATE,-41,-149,0,3,4,6,24,Retail,Office,3,4
+289,ARCADE,-58,-55,0,7,8,14,48,Retail,Office,7,8
+290,MERIDIAN,-26,-47,0,17,18,34,108,Retail,Office,17,18
+291,GALLERY,-54,-23,0,2,3,4,18,Retail,Office,2,3
+292,AURELIA,42,-132,0,46,47,0,282,Office,Office,46,47
+293,PACIFIC UNION,42,-48,0,36,37,0,222,Office,Office,36,37
+294,PAPER & INK,27,-18,0,2,3,4,18,Retail,Office,2,3
+295,CAFÉ LUNA,55,-18,0,2,3,4,18,Cafe,Retail,2,3
+296,SOLSTICE HOTEL,127,-50,0,26,27,52,162,Retail,Office,26,27
+297,CITRUS HALL,112,-20,0,3,4,6,24,Retail,Office,3,4
+298,BOTANICA,141,-20,0,2,3,4,18,Retail,Office,2,3
+299,VERANDA,-136,43,0,20,21,42,126,Flat,Flat,20,21
+300,WEST COURT,-102,31,0,9,10,18,60,Retail,Office,9,10
+301,GROVE,-102,63,0,2,3,4,18,Retail,Office,2,3
+302,THE FIG,-126,115,0,12,13,26,78,Flat,Flat,12,13
+303,BLOSSOM,-139,147,0,3,4,6,24,Retail,Office,3,4
+304,ATELIER,-109,147,0,4,5,8,30,Retail,Office,4,5
+305,CIVIC ARCADE,28,128,0,22,23,44,138,Retail,Office,22,23
+306,ORCHID,61,120,0,10,11,20,66,Retail,Office,10,11
+307,MOSAIC,61,147,0,3,4,6,24,Retail,Office,3,4
+308,House,191,-225,-1,0,2,0,12,Kitchen,Lounge,1,2
+309,House,210,-225,0,1,2,2,12,Kitchen,Lounge,1,2
+310,House,229,-225,-1,0,2,0,12,Kitchen,Lounge,1,2
+311,House,191,-195,0,1,2,2,12,Kitchen,Lounge,1,2
+312,House,210,-195,-1,0,2,0,12,Kitchen,Lounge,1,2
+313,House,229,-195,-1,0,2,0,12,Kitchen,Lounge,1,2
+314,House,275,-225,-1,0,2,0,12,Kitchen,Lounge,1,2
+315,House,294,-225,0,1,2,2,12,Kitchen,Lounge,1,2
+316,House,313,-225,-1,0,2,0,12,Kitchen,Lounge,1,2
+317,House,275,-195,0,1,2,2,12,Kitchen,Lounge,1,2
+318,House,294,-195,-1,0,2,0,12,Kitchen,Lounge,1,2
+319,House,313,-195,-1,0,2,0,12,Kitchen,Lounge,1,2
+320,Libros,191,-142,0,2,3,4,18,Retail,Office,2,3
+321,Cantina,210,-142,-1,0,2,0,12,Cafe,Retail,1,2
+322,Botica · Pharmacy,229,-142,0,3,4,6,24,Pharmacy,Office,3,4
+323,Mercado Sur,191,-110,0,31,32,62,192,Retail,Retail,31,32
+324,Casa Verde,210,-110,0,2,3,4,18,Retail,Office,2,3
+325,Tacos Río,229,-110,0,9,10,18,60,Cafe,Retail,9,10
+326,House,275,-141,-1,0,2,0,12,Kitchen,Lounge,1,2
+327,House,294,-141,0,1,2,2,12,Kitchen,Lounge,1,2
+328,House,313,-141,-1,0,2,0,12,Kitchen,Lounge,1,2
+329,Frutas Luz,275,-110,0,6,7,12,42,Retail,Retail,6,7
+330,Libros,294,-110,0,2,3,4,18,Retail,Office,2,3
+331,Cantina,313,-110,-1,0,2,0,12,Cafe,Retail,1,2
+332,Café Nopal,191,-58,0,1,2,2,12,Cafe,Retail,1,2
+333,Florería,210,-58,0,8,9,16,54,Retail,Office,8,9
+334,Frutas Luz,229,-58,0,22,23,44,138,Retail,Retail,22,23
+335,Libros,191,-26,0,2,3,4,18,Retail,Office,2,3
+336,Cantina,210,-26,-1,0,2,0,12,Cafe,Retail,1,2
+337,Botica · Pharmacy,229,-26,0,3,4,6,24,Pharmacy,Office,3,4
+338,Telas,275,-58,0,1,2,2,12,Retail,Office,1,2
+339,Café Nopal,294,-58,0,6,7,12,42,Cafe,Retail,6,7
+340,Florería,313,-58,0,1,2,2,12,Retail,Office,1,2
+341,House,275,-27,0,1,2,2,12,Kitchen,Lounge,1,2
+342,House,294,-27,-1,0,2,0,12,Kitchen,Lounge,1,2
+343,House,313,-27,-1,0,2,0,12,Kitchen,Lounge,1,2
+344,Panadería Sol,191,26,0,1,2,2,12,Cafe,Retail,1,2
+345,La Estrella,210,26,0,1,2,2,12,Retail,Office,1,2
+346,Telas,229,26,0,1,2,2,12,Retail,Office,1,2
+347,Café Nopal,191,58,0,1,2,2,12,Cafe,Retail,1,2
+348,Florería,210,58,0,1,2,2,12,Retail,Office,1,2
+349,Frutas Luz,229,58,-1,0,2,0,12,Retail,Retail,1,2
+350,House,275,27,-1,0,2,0,12,Kitchen,Lounge,1,2
+351,House,294,27,0,1,2,2,12,Kitchen,Lounge,1,2
+352,House,313,27,-1,0,2,0,12,Kitchen,Lounge,1,2
+353,House,275,57,0,1,2,2,12,Kitchen,Lounge,1,2
+354,House,294,57,-1,0,2,0,12,Kitchen,Lounge,1,2
+355,House,313,57,-1,0,2,0,12,Kitchen,Lounge,1,2
+356,La Estrella,107,110,0,1,2,2,12,Retail,Office,1,2
+357,Telas,126,110,0,1,2,2,12,Retail,Office,1,2
+358,Café Nopal,145,110,0,1,2,2,12,Cafe,Retail,1,2
+359,House,107,141,-1,0,2,0,12,Kitchen,Lounge,1,2
+360,House,126,141,0,1,2,2,12,Kitchen,Lounge,1,2
+361,House,145,141,-1,0,2,0,12,Kitchen,Lounge,1,2
+362,House,191,111,0,1,2,2,12,Kitchen,Lounge,1,2
+363,House,210,111,-1,0,2,0,12,Kitchen,Lounge,1,2
+364,House,229,111,-1,0,2,0,12,Kitchen,Lounge,1,2
+365,House,191,141,-1,0,2,0,12,Kitchen,Lounge,1,2
+366,House,210,141,0,1,2,2,12,Kitchen,Lounge,1,2
+367,House,229,141,-1,0,2,0,12,Kitchen,Lounge,1,2
+368,House,275,111,0,1,2,2,12,Kitchen,Lounge,1,2
+369,House,294,111,-1,0,2,0,12,Kitchen,Lounge,1,2
+370,House,313,111,-1,0,2,0,12,Kitchen,Lounge,1,2
+371,House,275,141,-1,0,2,0,12,Kitchen,Lounge,1,2
+372,House,294,141,0,1,2,2,12,Kitchen,Lounge,1,2
+373,House,313,141,-1,0,2,0,12,Kitchen,Lounge,1,2
+374,House,31.3,-400,0,2,3,4,18,Kitchen,Lounge,2,3
+375,House,60.7,-397,0,2,3,4,18,Kitchen,Lounge,2,3
+376,Apartments,79.3,-396,0,4,5,10,30,Flat,Flat,4,5
+377,Apartments,108.7,-399,0,4,5,10,30,Flat,Flat,4,5
+378,Apartments,143.3,-399,0,4,5,10,30,Flat,Flat,4,5
+379,Apartments,172.7,-396,0,4,5,10,30,Flat,Flat,4,5
+380,House,191.3,-397,0,2,3,4,18,Kitchen,Lounge,2,3
+381,House,220.7,-400,0,2,3,4,18,Kitchen,Lounge,2,3
+382,Apartments,-310.5,-227,0,1,2,2,12,Retail,Cafe,1,2
+383,Apartments,-277.5,-227,0,2,3,4,18,Retail,Office,2,3
+384,Apartments,-310.5,-193,0,3,4,6,24,Retail,Cafe,3,4
+385,Apartments,-277.5,-193,0,1,2,2,12,Retail,Office,1,2
+386,Apartments,-226.5,-227,0,2,3,4,18,Retail,Cafe,2,3
+387,Apartments,-193.5,-227,0,3,4,6,24,Retail,Office,3,4
+388,Apartments,-226.5,-193,0,4,5,8,30,Retail,Cafe,4,5
+389,Apartments,-193.5,-193,0,2,3,4,18,Retail,Office,2,3
+390,Apartments,-142.5,-227,0,3,4,6,24,Retail,Cafe,3,4
+391,Apartments,-109.5,-227,0,4,5,8,30,Retail,Office,4,5
+392,Apartments,-142.5,-193,0,5,6,10,36,Retail,Cafe,5,6
+393,Shop,-107.5,-196,0,3,4,6,24,Retail,Office,3,4
+394,Apartments,-58.5,-227,0,4,5,8,30,Retail,Cafe,4,5
+395,Apartments,-25.5,-227,0,5,6,10,36,Retail,Office,5,6
+396,Apartments,-58.5,-193,0,6,7,12,42,Retail,Cafe,6,7
+397,Apartments,-25.5,-193,0,4,5,8,30,Retail,Office,4,5
+398,Apartments,25.5,-227,0,5,6,10,36,Retail,Cafe,5,6
+399,Apartments,58.5,-227,0,6,7,12,42,Retail,Office,6,7
+400,Apartments,25.5,-193,0,7,8,14,48,Retail,Cafe,7,8
+401,Apartments,58.5,-193,0,5,6,10,36,Retail,Office,5,6
+402,Apartments,109,-227,0,36,37,74,222,Flat,Flat,36,37
+403,Apartments,143,-227,0,25,26,52,156,Flat,Flat,25,26
+404,Apartments,103,-193,0,6,7,14,42,Flat,Flat,6,7
+405,Apartments,115,-193,0,6,7,14,42,Flat,Flat,6,7
+406,Apartments,137,-193,0,8,9,18,54,Flat,Flat,8,9
+407,Apartments,149,-193,0,8,9,18,54,Flat,Flat,8,9
+408,Apartments,102,-110,0,4,5,10,30,Flat,Flat,4,5
+409,Apartments,150,-110,0,5,6,12,36,Flat,Flat,5,6
+410,Sable,100,-140,0,5,6,10,36,Retail,Office,5,6
+411,Citron,152,-140,0,7,8,14,48,Cafe,Retail,7,8
