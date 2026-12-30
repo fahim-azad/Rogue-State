@@ -1,0 +1,111 @@
+import bpy,math,json,numpy as np
+from pathlib import Path
+from mathutils import Vector,Matrix
+folder=Path(__file__).resolve().parent
+bpy.ops.wm.open_mainfile(filepath=str(folder/'PalmeraFitted.blend'))
+scene=bpy.context.scene
+A=json.loads((folder/'doorAudit.json').read_text(encoding='utf-8-sig'))
+P=json.loads((folder.parents[1]/'src/game/data/interiorPlans.json').read_text())
+
+def coord(a):
+    x,z=a['cx'],a['cz']
+    u,v=a['nx'],a['nz']
+    w,d=(a['width'],a['depth']) if not u else (a['depth'],a['width'])
+    return Vector((x,-z,a['y'])),Vector((v,u,0)),Vector((u,-v,0)),w,d
+up=Vector((0,0,1))
+
+import csv,time,collections
+M=json.loads((folder/'measured.json').read_text())
+K=P['kits']
+t0=time.time()
+
+from mathutils.bvhtree import BVHTree
+ctrl={int(o.name[9:12]):o for o in scene.objects if o.name.startswith('Controls ') and 'Level' in o}
+doors=[o for o in scene.objects if 'Open' in o]
+print('Controls, doors',len(ctrl),len(doors),flush=True)
+old=[o.location.copy() for o in doors]
+for o in doors:o['Open']=1.;o.update_tag()
+for q in M:
+ o=ctrl[q['id']];o['Level']=float(len(q['layers'])-1+q['base']);o.update_tag()
+bpy.context.view_layer.update()
+failed=[o.name for o,x in zip(doors,old) if (o.location-x).length<.3]
+invalid=[o.name for o in scene.objects if o.animation_data and any(not d.driver.is_valid for d in o.animation_data.drivers)]
+print('Slide, driver faults',len(failed),failed[:3],len(invalid),invalid[:3],flush=True)
+graph=bpy.context.evaluated_depsgraph_get()
+index=collections.defaultdict(list);bvh={};big=[]
+def cells(v,w):
+ return [(a,b) for a in range(math.floor(v.x/10),math.floor(w.x/10)+1) for b in range(math.floor(v.y/10),math.floor(w.y/10)+1)]
+for o in scene.objects:
+ if o.type!='MESH' or o.hide_render or o.hide_viewport or not o.data.polygons:continue
+ m=o.matrix_world.copy();pts=[m@Vector(a) for a in o.bound_box]
+ l,h=Vector(map(min,*pts)),Vector(map(max,*pts));keys=cells(l,h)
+ entry=(o,l,h,m.inverted_safe())
+ if len(keys)>300:big.append(entry)
+ else:
+    for k in keys:index[k].append(entry)
+print('Indexed',len(index),len(big),round(time.time()-t0,1),flush=True)
+def ray(a,b,skipGlass=False):
+ direction=b-a
+ L=direction.length
+ l,h=Vector(map(min,a,b)),Vector(map(max,a,b))
+ hits=[]
+ for Set in [big]+[index[k] for k in cells(l,h)]:
+    for ob,low,high,inv in Set:
+        if l.x>high.x or l.y>high.y or l.z>high.z or h.x<low.x or h.y<low.y or h.z<low.z:continue
+        geo=ob.data
+        if geo not in bvh:bvh[geo]=BVHTree.FromObject(ob,graph)
+        tree=bvh[geo]
+        start=inv@a;dr=inv@b-start
+        length=dr.length;dr.normalize()
+        for j in range(4):
+            pt,normal,face,dist=tree.ray_cast(start,dr,length)
+            if pt is None:break
+            if skipGlass and ob.name.startswith('Window reveals') and geo.materials[geo.polygons[face].material_index].name.startswith('Fit | glass'):
+                start=pt+dr*.003;length-=dist+.003
+                if length<=0:break
+                continue
+            hits.append((dist,ob.name+' : '+(geo.materials[geo.polygons[face].material_index].name if geo.materials else '-')+' '+str([round(v,2) for v in pt])))
+            break
+ return min(hits)[1] if hits else ''
+issues=[];stats=collections.Counter()
+for q in M:
+ i=q['id'];tag=f'{i:03}';a=A[i-1];w,d=q['w'],q['d'];sx=w/21;sy=d/15.6
+ c,r,f,_,_=coord(a)
+ def test(label,j,p,t,window=False):
+    def cv(x,z,y):return c+r*x+f*z+up*y
+    stats[label]+=1
+    hit=ray(cv(*p),cv(*t),window)
+    if hit:issues.append([i,label,j,hit])
+ y=q['layers'][-q['base']][0]
+ if i==96:
+    test('entrance',0,(-4,0,2),(-1.45,0,2));continue
+ if i==156:
+    test('entrance',0,(0,22,1.6),(0,18,1.6));continue
+ off=q['offset'];front=q['front'];mid=d/2
+ for delta in [-.28,0,.28]:
+    for v in [.23,1.81]:
+        end=mid+.74 if off else mid-.55
+        test('entrance',0,(off+delta,front+1.06,y+v),(off+delta,end,y+v))
+        if off:
+            test('vestibule',0,(off,mid+.74+delta,y+v),(0,mid+.74+delta,y+v))
+            test('inner',0,(delta,mid+.74,y+v),(delta,mid-.55,y+v))
+ for k,(y,h,keys) in enumerate(q['layers']):
+    for s in (-1,1):
+        test('unit',k,(sx*s,4.8*sy,y+1.26),(2.4*sx*s,4.8*sy,y+1.26))
+        for dx in [3.2,8.8]:test('room',k,(dx*sx*s,2.75*sy,y+1.26),(dx*sx*s,1.75*sy,y+1.26))
+    if k==len(q['layers'])-1:
+        test('lift',k,(0,-4.21*sy,y+1.1),(0,-6.21*sy,y+1.1))
+    else:
+        for j in [1,5,9,13,17]:
+            x=(2.8+(j+.5)*4.9/18)*sx;z=-6.31*sy;t=y+h*(j+1)/18
+            test('stairs',k,(x,z,t+.07),(x,z,t+1.91))
+ for k,axis,s,u,width,bot,top,det in q['windows']:
+   for u in [u-width*.22,u+width*.22]:
+    y=(bot+top)/2
+    if axis:test('glazing',str((axis,s,u)),(u,d/2-.16,y),(u,q['front']+.65,y),True)
+    else:test('glazing',str((axis,s,u)),(s*(w/2-.16),u,y),(s*(q['width']/2+.57),u,y),True)
+ if i%100==0:print(i,len(issues),round(time.time()-t0,1),flush=True)
+print(stats)
+print(collections.Counter((a[1],a[3].split('.')[0]) for a in issues).most_common(16))
+print('Total',len(issues),round(time.time()-t0,1))
+(folder/'diag.json').write_text(json.dumps(dict(failed=failed,drivers=invalid,stats=stats,issues=issues)))

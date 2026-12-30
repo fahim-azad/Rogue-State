@@ -1,0 +1,30 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+Thumbs.db
+.superpowers/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.blend[0-9]*
+*.blend@
+*_backup.blend
+/assets-blender/backups/
+/assets-blender/renders/
+/assets-blender/raw-human-model/
+/Blend Files/Character & Npc Blender FIle/
+
+# Keep historical scenes and generated QA images local.
+/Blend Files/Expansion/*.blend
+!/Blend Files/Expansion/Palmera[0-9][0-9][0-9].blend
+!/Blend Files/Expansion/Review[0-9][0-9][0-9].blend
+/Blend Files/Expansion/Palmera03[6-9].blend
+/Blend Files/Expansion/Review03[6-9].blend
+/Blend Files/Expansion/Palmera040.blend
+/Blend Files/Expansion/Review040.blend
+/Blend Files/Expansion/*.png
+/Blend Files/Expansion/*.mp4

@@ -1,5 +1,5 @@
 import type { MenuTab } from '../game/brand';
-import type { HudSnapshot, SettingsState, Vec2 } from '../game/types';
+import type { GenderId, HairId, HudSnapshot, SettingsState, Vec2 } from '../game/types';
 import { Banners } from './Banners';
 import { PauseMenu } from './PauseMenu';
 import { Radar } from './Radar';
@@ -9,11 +9,23 @@ import { TouchControls, type TouchInputState } from './TouchControls';
 interface HudOverlayProps {
   hud: HudSnapshot;
   isMobile: boolean;
+  muted: boolean;
   touchRef: React.MutableRefObject<TouchInputState>;
+  onToggleMute: () => void;
   onClosePause: () => void;
   onTabChange: (tab: MenuTab) => void;
   onSetWaypoint: (pt: Vec2 | null) => void;
   onUpdateSettings: (patch: Partial<SettingsState>) => void;
+  onUpdateAppearance: (patch: {
+    gender?: GenderId;
+    hairStyle?: HairId;
+    outfitId?: string;
+    shirtColor?: string;
+    pantsColor?: string;
+    garmentColor?: string;
+    skinColor?: string;
+    hairColor?: string;
+  }) => void;
   onNewGame: () => void;
   onMobileEnterExit: () => void;
   onMobileSwitchWeapon: () => void;
@@ -23,11 +35,14 @@ interface HudOverlayProps {
 export function HudOverlay({
   hud,
   isMobile,
+  muted,
   touchRef,
+  onToggleMute,
   onClosePause,
   onTabChange,
   onSetWaypoint,
   onUpdateSettings,
+  onUpdateAppearance,
   onNewGame,
   onMobileEnterExit,
   onMobileSwitchWeapon,
@@ -38,9 +53,9 @@ export function HudOverlay({
       {hud.phase !== 'paused' && (
         <>
           <Radar hud={hud} isMobile={isMobile} />
-          <TopRightHud hud={hud} />
+          <TopRightHud hud={hud} muted={muted} onToggleMute={onToggleMute} />
 
-          {/* Bottom-right italic vehicle name on entry, then district and street */}
+          {/* Bottom-right speed/vehicle/street/district readout */}
           {!isMobile && (
             <div
               style={{
@@ -52,16 +67,18 @@ export function HudOverlay({
                 zIndex: 20,
               }}
             >
+              {hud.inVehicle && (
+                <div
+                  className="hud-condensed text-outline"
+                  style={{ fontSize: 16, fontWeight: 700, color: '#f0c850', letterSpacing: '0.06em', lineHeight: 1.05 }}
+                >
+                  {hud.vehicleSpeedKmh} KM/H
+                </div>
+              )}
               {hud.vehicleName && (hud.vehicleLabelTimer > 0 || hud.inVehicle) && (
                 <div
                   className="hud-condensed text-outline"
-                  style={{
-                    fontSize: 28,
-                    fontStyle: 'italic',
-                    fontWeight: 700,
-                    color: '#ffffff',
-                    lineHeight: 1.05,
-                  }}
+                  style={{ fontSize: 28, fontStyle: 'italic', fontWeight: 700, color: '#ffffff', lineHeight: 1.05 }}
                 >
                   {hud.vehicleName}
                 </div>
@@ -81,7 +98,7 @@ export function HudOverlay({
             </div>
           )}
 
-          <Banners hud={hud} />
+          <Banners hud={hud} isMobile={isMobile} />
 
           {isMobile && hud.phase === 'playing' && (
             <TouchControls
@@ -103,6 +120,7 @@ export function HudOverlay({
             onTabChange={onTabChange}
             onSetWaypoint={onSetWaypoint}
             onUpdateSettings={onUpdateSettings}
+            onUpdateAppearance={onUpdateAppearance}
             onNewGame={onNewGame}
           />
         </div>

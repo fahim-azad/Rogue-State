@@ -67,8 +67,19 @@ export function updateCamera(
     cam.pitch = lerp(cam.pitch, 0.16, clamp(dt * 1.4, 0, 1));
   } else {
     targetDist = 5.6 * distMult;
-    targetHeight = 2.1 * Math.max(0.9, distMult);
-    targetFov = player.weapon === 'pistol' && player.lockTargetId !== null ? 50 : 58;
+    targetHeight = 2.15 * Math.max(0.9, distMult);
+    // Over-the-shoulder right shift when pistol is drawn so the center reticle clears the player's head!
+    if (player.weapon === 'pistol') {
+      const rightX = Math.cos(cam.yaw);
+      const rightZ = -Math.sin(cam.yaw);
+      anchorX += rightX * 0.72;
+      anchorZ += rightZ * 0.72;
+      anchorY += 0.14;
+      targetDist = 4.2 * Math.max(0.85, distMult);
+      targetFov = player.lockTargetId !== null ? 48 : 53;
+    } else {
+      targetFov = 58;
+    }
   }
 
   // Camera sits along (+sin(yaw), +sin(pitch), +cos(yaw)) looking back toward (-sin(yaw), -, -cos(yaw))

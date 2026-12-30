@@ -1,7 +1,33 @@
 import type { MenuTab, TimePreset } from './brand';
 
-export type DistrictId = 'vista_hills' | 'downtown' | 'mercado' | 'palm_beach' | 'harbor';
-export type WeaponId = 'fists' | 'pistol';
+export type DistrictId =
+  | 'vista_hills'
+  | 'downtown'
+  | 'mercado'
+  | 'palm_beach'
+  | 'harbor'
+  | 'east_ridge'
+  | 'north_gate'
+  | 'hill_track'
+  | 'rail_yards';
+export type WeaponId =
+  | 'fists'
+  | 'karambit'
+  | 'tanto'
+  | 'machete'
+  | 'pistol'
+  | 'smg'
+  | 'shotgun'
+  | 'rifle';
+export type GenderId = 'male' | 'female';
+export type HairId =
+  | 'hair_short_crop'
+  | 'hair_quiff'
+  | 'hair_bob'
+  | 'hair_ponytail'
+  | 'hair_long_waves'
+  | 'hair_bun'
+  | 'hair_hijab';
 export type VehicleKind =
   | 'corvo_stallion'
   | 'lumen_coupe'
@@ -9,7 +35,12 @@ export type VehicleKind =
   | 'imperio_cab'
   | 'kessler_bruiser'
   | 'ridgeback_hauler'
-  | 'sentry_cruiser';
+  | 'sentry_cruiser'
+  | 'palmera_bus'
+  | 'gt500'
+  | 'frontier'
+  | 'hemi_cuda'
+  | 'corvette';
 
 export type SpecialLotId =
   | 'park'
@@ -17,7 +48,15 @@ export type SpecialLotId =
   | 'police'
   | 'rico_garage'
   | 'respray'
-  | 'gas_station';
+  | 'gas_station'
+  | 'bus_station'
+  // ---- Map expansion districts (off-grid; sentinel bx/bz = -1) ----
+  | 'airport'
+  | 'railway_station'
+  | 'hospital_beach'
+  | 'parking_airport'
+  | 'parking_rail'
+  | 'bus_interchange';
 
 export interface Vec2 {
   x: number;
@@ -31,6 +70,7 @@ export interface Vec3 {
 }
 
 export interface AABB {
+  topY?: number;
   minX: number;
   maxX: number;
   minZ: number;
@@ -48,6 +88,13 @@ export interface InputState {
   attackHeld: boolean;
   attackPressed: boolean;
   switchWeaponPressed: boolean;
+  selectWeaponSlot?: number | null;
+  blockHeld?: boolean;
+  dodgePressed?: boolean;
+  reloadPressed?: boolean;
+  useDoor?: boolean;
+  buildingDoor?: boolean;
+  doorTogglePressed?: boolean;
   hornHeld: boolean;
   cameraCyclePressed: boolean;
   mapPressed: boolean;
@@ -78,6 +125,7 @@ export interface VehicleSpec {
   isPickup?: boolean;
   isVan?: boolean;
   isSports?: boolean;
+  isBus?: boolean;
 }
 
 export interface VehicleState {
@@ -115,6 +163,13 @@ export interface VehicleState {
   aiOccupants: number;
   aiPulledUp: boolean;
   hitFlash: number;
+  // GTA-style articulated doors (0 = closed, 1 = wide open)
+  doorOpenL?: number;
+  doorOpenR?: number;
+  doorTargetL?: number;
+  doorTargetR?: number;
+  doorHoldTimerL?: number;
+  doorHoldTimerR?: number;
 }
 
 export type PedRole = 'civilian' | 'cop' | 'marco' | 'giver';
@@ -124,6 +179,15 @@ export interface PedState {
   id: number;
   role: PedRole;
   name: string;
+  gender?: GenderId;
+  hairStyle?: HairId;
+  outfitId?: string;
+  npcModelId?: string;
+  garmentColor?: string;
+  shoeColor?: string;
+  irisColor?: string;
+  blinkPhase?: number;
+  talkTimer?: number;
   x: number;
   y: number;
   z: number;
@@ -153,6 +217,10 @@ export interface PedState {
   shootCooldown: number;
   punchCooldown: number;
   hitFlash: number;
+  deadTimer?: number;
+  // Obstacle avoidance steering (persistent side-step choice while skirting props)
+  avoidSide?: number;
+  avoidTimer?: number;
   // Giver marker
   giverLetter?: string;
   // Special flag
@@ -176,11 +244,30 @@ export interface PlayerState {
   weapon: WeaponId;
   ammo: number;
   maxAmmo: number;
+  reloadTimer: number;
   inVehicleId: number | null;
   enteringVehicleId: number | null;
   enterTimer: number;
   exitingTimer: number;
-  pose: 'idle' | 'walk' | 'run' | 'jump' | 'punch' | 'pistol' | 'knocked' | 'hands_up' | 'drive' | 'tumble';
+  pose:
+    | 'idle'
+    | 'walk'
+    | 'run'
+    | 'jump'
+    | 'punch'
+    | 'punch_jab'
+    | 'punch_cross'
+    | 'punch_upper'
+    | 'kick_roundhouse'
+    | 'slash'
+    | 'block'
+    | 'dodge'
+    | 'pistol'
+    | 'gun_car'
+    | 'knocked'
+    | 'hands_up'
+    | 'drive'
+    | 'tumble';
   walkPhase: number;
   actionTimer: number;
   fireCooldown: number;
@@ -188,11 +275,34 @@ export interface PlayerState {
   lastDamageTime: number;
   lockTargetId: number | null;
   lockTargetIsCop: boolean;
+  gender: GenderId;
+  hairStyle: HairId;
+  outfitId: string;
   shirtColor: string;
   pantsColor: string;
+  garmentColor?: string;
+  shoeColor: string;
   skinColor: string;
   hairColor: string;
+  irisColor: string;
   muzzleFlashTimer: number;
+  talkTimer: number;
+  blinkPhase: number;
+  // Street Fighter combo & guard state
+  comboStep: number;          // 0=Jab, 1=Cross, 2=Uppercut, 3=Roundhouse
+  comboCount: number;         // HUD consecutive hits
+  comboTimer: number;         // display decay timer
+  comboResetTimer: number;    // window to chain next combo hit
+  comboBanner: string | null; // e.g. "K.O.!", "GUN-FU!", "UPPERCUT!"
+  hitstopTimer: number;       // freeze frames on heavy impact
+  blocking: boolean;
+  // John Wick tactical dodge roll
+  dodgeTimer: number;
+  dodgeCooldown: number;
+  dodgeDirX: number;
+  dodgeDirZ: number;
+  // Per-weapon ammo magazine tracking
+  weaponAmmo: Partial<Record<WeaponId, number>>;
 }
 
 export interface TracerEffect {
@@ -218,6 +328,8 @@ export interface SparkEffect {
   vz: number;
   ttl: number;
   color: string;
+  kind?: 'spark' | 'shell' | 'hitspark';
+  rot?: number;
 }
 
 export interface PickupState {
@@ -303,7 +415,7 @@ export interface BuildingDef {
   h: number;
   district: DistrictId;
   color: string;
-  style: 'tower' | 'tower_setback' | 'shop' | 'stucco' | 'house' | 'warehouse' | 'container' | 'special';
+  style: 'tower' | 'tower_setback' | 'shop' | 'stucco' | 'house' | 'warehouse' | 'container' | 'special' | 'monument';
   awningColor?: string;
   roofColor?: string;
   setbackW?: number;
@@ -319,7 +431,24 @@ export interface BuildingDef {
 
 export interface PropDef {
   id: number;
-  kind: 'tree_round' | 'tree_palm' | 'hedge' | 'lamp' | 'bench' | 'fountain' | 'pump' | 'canopy' | 'pole';
+  kind:
+    | 'tree_round'
+    | 'tree_oak'
+    | 'tree_palm'
+    | 'tree_pine'
+    | 'tree_jacaranda'
+    | 'tree_cypress'
+    | 'hedge'
+    | 'lamp'
+    | 'bench'
+    | 'fountain'
+    | 'pump'
+    | 'canopy'
+    | 'pole'
+    | 'bus_stop'
+    | 'foot_overbridge'
+    | 'underpass'
+    | 'bus_station';
   x: number;
   z: number;
   y?: number;
@@ -372,13 +501,20 @@ export interface MoneyDelta {
 }
 
 export type GameEvent =
-  | { type: 'punch'; hit: boolean }
-  | { type: 'gunshot'; byPlayer: boolean }
+  | { type: 'punch'; hit: boolean; comboStep?: number; heavy?: boolean }
+  | { type: 'slash'; hit: boolean; heavy?: boolean }
+  | { type: 'gunshot'; byPlayer: boolean; weapon?: WeaponId }
+  | { type: 'shell' }
+  | { type: 'dodge' }
+  | { type: 'block' }
+  | { type: 'ko' }
   | { type: 'crash'; intensity: number }
   | { type: 'horn' }
   | { type: 'door' }
   | { type: 'pickup' }
   | { type: 'respray' }
+  | { type: 'refuel' }
+  | { type: 'reload' }
   | { type: 'mission_start' }
   | { type: 'mission_passed' }
   | { type: 'mission_failed' }
@@ -395,7 +531,7 @@ export interface RadarBlip {
   id: string;
   x: number;
   z: number;
-  kind: 'giver' | 'respray' | 'hospital' | 'police' | 'cop' | 'target' | 'vehicle' | 'pickup' | 'waypoint' | 'checkpoint';
+  kind: 'giver' | 'respray' | 'fuel' | 'hospital' | 'police' | 'cop' | 'target' | 'vehicle' | 'pickup' | 'waypoint' | 'checkpoint' | 'landmark';
   label?: string;
   color: string;
   flashing?: boolean;
@@ -406,6 +542,20 @@ export interface SaveData {
   completedIds: MissionDef['id'][];
   stats: StatsState;
   settings: SettingsState;
+  timeOfDayHours?: number;
+  dayCount?: number;
+  weapon?: WeaponId;
+  ammo?: number;
+  health?: number;
+  armour?: number;
+  gender?: GenderId;
+  hairStyle?: HairId;
+  outfitId?: string;
+  shirtColor?: string;
+  pantsColor?: string;
+  garmentColor?: string;
+  skinColor?: string;
+  hairColor?: string;
 }
 
 export interface HudSnapshot {
@@ -422,6 +572,20 @@ export interface HudSnapshot {
   weapon: WeaponId;
   ammo: number;
   maxAmmo: number;
+  reloading: boolean;
+  comboCount: number;
+  comboTimer: number;
+  comboBanner: string | null;
+  blocking: boolean;
+  dodging: boolean;
+  gender: GenderId;
+  hairStyle: HairId;
+  outfitId: string;
+  shirtColor: string;
+  pantsColor: string;
+  garmentColor?: string;
+  skinColor: string;
+  hairColor: string;
   stars: number;
   starsFlashing: boolean;
   evading: boolean;

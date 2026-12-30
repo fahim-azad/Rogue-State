@@ -1,0 +1,412 @@
+﻿ID,Address label,Blender X,Blender Y,Type,Lowest stop,Highest stop,Fitted windows,Floor elevations (world m),Layouts from bottom up,Clearance hits
+001,House,-309,308,Modular,-1,0,3,-2.886 / 0.273,Service1 + Office2 / Kitchen0 + Lounge1,0
+002,House,-279,308,Modular,-1,0,3,-2.881 / 0.279,Service1 + Office2 / Kitchen3 + Lounge0,0
+003,House,-309,280,Modular,-1,0,4,-2.883 / 0.277,Service1 + Office2 / Kitchen2 + Lounge3,0
+004,House,-279,280,Modular,-1,0,3,-2.873 / 0.287,Service1 + Office2 / Kitchen1 + Lounge2,0
+005,House,-225,308,Modular,-1,0,3,-2.878 / 0.281,Service1 + Office2 / Kitchen0 + Lounge1,0
+006,House,-195,308,Modular,-1,0,4,-2.880 / 0.280,Service1 + Office2 / Kitchen3 + Lounge0,0
+007,House,-225,280,Modular,-1,0,3,-2.872 / 0.288,Service1 + Office2 / Kitchen2 + Lounge3,0
+008,House,-195,280,Modular,-1,0,3,-2.879 / 0.281,Service1 + Office2 / Kitchen1 + Lounge2,0
+009,House,-141,308,Modular,-1,0,4,-2.880 / 0.280,Service1 + Office2 / Kitchen0 + Lounge1,0
+010,House,-111,308,Modular,-1,0,4,-2.879 / 0.281,Service1 + Office2 / Kitchen3 + Lounge0,0
+011,House,-141,280,Modular,-1,0,3,-2.884 / 0.276,Service1 + Office2 / Kitchen2 + Lounge3,0
+012,House,-111,280,Modular,-1,0,3,-2.885 / 0.275,Service1 + Office2 / Kitchen1 + Lounge2,0
+013,House,-57,308,Modular,-1,0,4,-2.876 / 0.284,Service1 + Office2 / Kitchen0 + Lounge1,0
+014,House,-27,308,Modular,-1,0,3,-2.874 / 0.286,Service1 + Office2 / Kitchen3 + Lounge0,0
+015,House,-57,280,Modular,-1,0,3,-2.877 / 0.282,Service1 + Office2 / Kitchen2 + Lounge3,0
+016,House,-27,280,Modular,-1,0,3,-2.880 / 0.280,Service1 + Office2 / Kitchen1 + Lounge2,0
+017,House,27,308,Modular,0,1,8,0.235 / 3.370,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+018,House,57,308,Modular,0,1,8,0.235 / 3.370,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+019,House,27,280,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+020,House,57,280,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+021,House,111,308,Modular,0,1,8,0.235 / 3.370,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+022,House,141,308,Modular,0,1,8,0.235 / 3.370,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+023,House,111,280,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+024,House,141,280,Modular,0,1,8,0.235 / 3.370,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+025,House,195,308,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen0 + Lounge1,0
+026,House,225,308,Modular,0,1,8,0.235 / 3.370,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+027,House,195,280,Modular,0,1,8,0.235 / 3.370,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+028,House,225,280,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+029,House,279,308,Modular,0,1,8,0.235 / 3.370,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+030,House,309,308,Modular,0,1,8,0.235 / 3.370,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+031,House,279,280,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+032,House,309,280,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+033,Meridian Court,126,140,Modular,0,29,120,0.271 / 4.471 / 8.781 / 12.281 / 15.781 / 19.281 / 22.781 / 26.281 / 29.781 / 33.281 / 36.781 / 40.281 / 43.781 / 47.281 / 50.781 / 54.281 / 57.781 / 61.281 / 64.781 / 68.281 / 71.781 / 75.281 / 78.781 / 82.281 / 85.781 / 89.281 / 92.781 / 96.281 / 99.781 / 103.281,Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2,0
+034,Police station,-126,49,Modular,0,2,12,0.303 / 4.121 / 7.939,Office3 + Service0 / Flat0 + Flat1 / Flat1 + Flat2,0
+035,Shop,-304,-28,Modular,0,1,8,0.282 / 3.940,Retail2 + Office3 / Flat3 + Flat0,0
+036,Shop,-214,-34,Modular,0,1,8,0.287 / 4.325,Retail1 + Office2 / Flat2 + Flat3,0
+037,Hospital,42,-36,Modular,0,6,28,0.381 / 3.871 / 7.362 / 10.853 / 14.344 / 17.835 / 21.326,Pharmacy0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+038,Rico’s Garage,126,-28,Modular,0,1,8,0.274 / 3.519,Office3 + Service0 / Flat0 + Flat1,0
+039,Shop,104,-48,Garage annex,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Service1 + Office2,0
+040,Shop,-298,-118,Modular,0,1,8,0.283 / 4.019,Retail1 + Office2 / Flat2 + Flat3,0
+041,Bus station,-42,-123.5,Transit office,-1,0,2,-2.925 / 0.235,Service1 + Office2 / Service1 + Office2,0
+042,Shop,-298,-202,Modular,0,1,8,0.285 / 4.161,Retail3 + Office0 / Flat0 + Flat1,0
+043,Shop,-140,-196,Modular,0,2,12,0.296 / 3.568 / 6.840,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+044,Shop,-112,-196,Modular,0,3,16,0.318 / 3.670 / 7.021 / 10.373,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+045,Shop,-140,-224,Modular,0,1,8,0.284 / 4.261,Retail0 + Office1 / Flat1 + Flat2,0
+046,Apartments,-112,-224,Modular,0,4,20,0.350 / 4.052 / 7.754 / 11.456 / 15.158,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+047,Palmera Fuel,-42,-194,Modular,-1,0,4,-2.900 / 0.260,Service1 + Office2 / Retail2 + Office3,0
+048,Apartments,28,-196,Modular,0,4,20,0.334 / 3.515 / 6.696 / 9.877 / 13.059,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+049,Shop,56,-196,Modular,0,2,12,0.291 / 3.297 / 6.303,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3,0
+050,Apartments,28,-224,Modular,0,4,20,0.344 / 3.849 / 7.354 / 10.860 / 14.365,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+051,Apartments,56,-224,Modular,0,3,16,0.319 / 3.710 / 7.101 / 10.491,Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+052,Shop,112,-196,Modular,0,2,12,0.304 / 3.991 / 7.679,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+053,Apartments,140,-196,Modular,0,4,20,0.341 / 3.748 / 7.156 / 10.564 / 13.972,Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+054,Apartments,112,-224,Modular,0,3,16,0.323 / 3.887 / 7.451 / 11.015,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+055,Shop,140,-224,Modular,0,2,12,0.294 / 3.452 / 6.609,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+056,Shop,196,-196,Modular,0,2,12,0.309 / 4.275 / 8.242,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+057,Shop,224,-196,Modular,0,3,16,0.314 / 3.514 / 6.714 / 9.914,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+058,Shop,196,-224,Modular,0,1,8,0.289 / 4.620,Retail3 + Office0 / Flat0 + Flat1,0
+059,Shop,224,-224,Modular,0,1,8,0.278 / 3.790,Retail2 + Office3 / Flat3 + Flat0,0
+060,Shop,280,-196,Modular,0,3,16,0.311 / 3.364 / 6.417 / 9.471,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+061,Shop,308,-196,Modular,0,1,8,0.286 / 4.421,Retail0 + Office1 / Flat1 + Flat2,0
+062,Apartments,280,-224,Modular,0,4,20,0.351 / 4.095 / 7.839 / 11.583 / 15.327,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+063,Apartments,308,-224,Modular,0,4,20,0.344 / 3.845 / 7.347 / 10.849 / 14.351,Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+064,Apartments,-308,-280,Modular,0,5,24,0.360 / 3.722 / 7.084 / 10.445 / 13.807 / 17.169,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+065,Shop,-280,-280,Modular,0,2,12,0.309 / 4.268 / 8.227,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3,0
+066,Shop,-308,-308,Modular,0,2,12,0.300 / 3.824 / 7.347,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+067,Shop,-280,-308,Modular,0,2,12,0.294 / 3.482 / 6.670,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+068,Shop,-224,-280,Modular,0,3,16,0.312 / 3.426 / 6.540 / 9.654,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+069,Shop,-196,-280,Modular,0,2,12,0.308 / 4.259 / 8.210,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3,0
+070,Shop,-224,-308,Modular,0,2,12,0.304 / 4.008 / 7.712,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+071,Shop,-196,-308,Modular,0,1,8,0.285 / 4.332,Retail2 + Office3 / Flat3 + Flat0,0
+072,Apartments,-140,-280,Modular,0,3,16,0.319 / 3.713 / 7.106 / 10.499,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+073,Apartments,-112,-280,Modular,0,3,16,0.322 / 3.817 / 7.313 / 10.809,Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+074,Shop,-140,-308,Modular,0,3,16,0.317 / 3.611 / 6.905 / 10.200,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+075,Shop,-112,-308,Modular,0,2,12,0.306 / 4.142 / 7.978,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+076,Apartments,-56,-280,Modular,0,4,20,0.344 / 3.874 / 7.403 / 10.933 / 14.462,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+077,Shop,-28,-280,Modular,0,3,16,0.319 / 3.688 / 7.057 / 10.426,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+078,Apartments,-56,-308,Modular,0,3,16,0.321 / 3.771 / 7.221 / 10.671,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+079,Shop,-28,-308,Modular,0,1,8,0.285 / 4.305,Retail2 + Office3 / Flat3 + Flat0,0
+080,Shop,28,-280,Modular,0,3,16,0.318 / 3.678 / 7.038 / 10.399,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+081,Shop,56,-280,Modular,0,1,8,0.285 / 4.289,Retail0 + Office1 / Flat1 + Flat2,0
+082,Shop,28,-308,Modular,0,3,16,0.318 / 3.653 / 6.989 / 10.325,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+083,Shop,56,-308,Modular,0,3,16,0.317 / 3.620 / 6.924 / 10.227,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+084,Shop,112,-280,Modular,0,2,12,0.307 / 4.201 / 8.094,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+085,Shop,140,-280,Modular,0,1,8,0.281 / 4.036,Retail0 + Office1 / Flat1 + Flat2,0
+086,Shop,112,-308,Modular,0,2,12,0.309 / 4.303 / 8.297,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+087,Shop,140,-308,Modular,0,2,12,0.299 / 3.760 / 7.221,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+088,Shop,196,-280,Modular,0,3,16,0.317 / 3.632 / 6.946 / 10.260,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+089,Apartments,224,-280,Modular,0,4,20,0.339 / 3.704 / 7.069 / 10.434 / 13.799,Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+090,Shop,196,-308,Modular,0,2,12,0.295 / 3.513 / 6.731,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+091,Shop,224,-308,Modular,0,1,8,0.279 / 3.809,Retail2 + Office3 / Flat3 + Flat0,0
+092,Apartments,280,-280,Modular,0,5,24,0.357 / 3.644 / 6.931 / 10.218 / 13.505 / 16.792,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+093,Shop,308,-280,Modular,0,3,16,0.313 / 3.461 / 6.609 / 9.757,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+094,Shop,280,-308,Modular,0,1,8,0.287 / 4.516,Retail3 + Office0 / Flat0 + Flat1,0
+095,Apartments,308,-308,Modular,0,4,20,0.343 / 3.822 / 7.301 / 10.781 / 14.260,Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+096,Apartments,-489,0,Beacon and service platform,0,3,0,0.840 / 4.760 / 9.040 / 13.320, /  /  / ,0
+097,Shop,-453,230,Modular,0,1,8,0.235 / 3.835,Retail0 + Office1 / Flat1 + Flat2,0
+098,Shop,-421,232,Modular,0,2,12,0.235 / 3.702 / 7.168,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+099,Shop,-388,231,Modular,0,1,8,0.235 / 3.835,Retail2 + Office3 / Flat3 + Flat0,0
+100,House,-465,269,Modular,0,2,12,0.235 / 3.702 / 7.168,Kitchen1 + Lounge2 / Flat2 + Flat3 / Flat3 + Flat0,0
+101,House,-448,268,Modular,0,1,8,0.235 / 3.835,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+102,House,-429,270,Modular,0,3,16,0.235 / 3.635 / 7.035 / 10.435,Kitchen3 + Lounge0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat1 + Flat2,0
+103,House,-464,297,Modular,0,1,8,0.235 / 3.835,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+104,House,-438,296,Modular,0,2,12,0.235 / 3.702 / 7.168,Kitchen1 + Lounge2 / Flat2 + Flat3 / Flat3 + Flat0,0
+105,House,-390,271,Modular,0,2,12,0.235 / 3.702 / 7.168,Kitchen0 + Lounge1 / Flat1 + Flat2 / Flat2 + Flat3,0
+106,House,-367,269,Modular,0,1,8,0.235 / 3.835,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+107,House,-390,300,Modular,0,3,16,0.235 / 3.635 / 7.035 / 10.435,Kitchen2 + Lounge3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat0 + Flat1,0
+108,House,-368,305,Modular,0,2,12,0.235 / 3.702 / 7.168,Kitchen1 + Lounge2 / Flat2 + Flat3 / Flat3 + Flat0,0
+109,Shop,-453,-230,Modular,0,3,16,0.235 / 3.635 / 7.035 / 10.435,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+110,Shop,-421,-232,Modular,0,1,8,0.235 / 3.835,Retail3 + Office0 / Flat0 + Flat1,0
+111,Shop,-388,-231,Modular,0,2,12,0.235 / 3.702 / 7.168,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+112,House,-465,-269,Modular,0,1,8,0.235 / 3.835,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+113,House,-448,-268,Modular,0,3,16,0.235 / 3.635 / 7.035 / 10.435,Kitchen0 + Lounge1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat2 + Flat3,0
+114,Shop,-429,-270,Modular,0,2,12,0.235 / 3.702 / 7.168,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+115,Shop,-464,-297,Modular,0,2,12,0.235 / 3.702 / 7.168,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+116,Shop,-438,-296,Modular,0,3,16,0.235 / 3.635 / 7.035 / 10.435,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+117,Shop,-390,-271,Modular,0,1,8,0.235 / 3.835,Retail0 + Office1 / Flat1 + Flat2,0
+118,House,-367,-269,Modular,0,2,12,0.235 / 3.702 / 7.168,Kitchen3 + Lounge0 / Flat0 + Flat1 / Flat1 + Flat2,0
+119,Shop,-390,-300,Modular,0,2,12,0.235 / 3.702 / 7.168,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+120,Shop,-368,-305,Modular,0,1,8,0.235 / 3.835,Retail1 + Office2 / Flat2 + Flat3,0
+121,House,526,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+122,House,526,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+123,House,508,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+124,House,508,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+125,House,490,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+126,House,490,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+127,House,472,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+128,House,472,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+129,House,566,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+130,House,566,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+131,House,584,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+132,House,584,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+133,House,602,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+134,House,602,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+135,House,620,497.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+136,House,620,530.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+137,House,526,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+138,House,526,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+139,House,508,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+140,House,508,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+141,House,490,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+142,House,490,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+143,House,472,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+144,House,472,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+145,House,566,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+146,House,566,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+147,House,584,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+148,House,584,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+149,House,602,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen0 + Lounge1,0
+150,House,602,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen3 + Lounge0,0
+151,House,620,345.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen2 + Lounge3,0
+152,House,620,378.5,Modular,-1,0,4,-3.105 / 0.055,Service1 + Office2 / Kitchen1 + Lounge2,0
+153,Airport facilities,60,470,Modular,-1,0,4,-3.095 / 0.065,Service1 + Office2 / Office0 + Service1,0
+154,Airport facilities,165,515,Modular,0,2,12,0.055 / 4.388 / 8.722,Office3 + Service0 / Flat0 + Flat1 / Flat1 + Flat2,0
+155,Airport facilities,240,515,Modular,0,2,12,0.055 / 4.388 / 8.722,Office2 + Service3 / Flat3 + Flat0 / Flat0 + Flat1,0
+156,Airport facilities,-240,455,Parking decks,0,3,0,0.385 / 3.755 / 7.125 / 10.495,Service1 + Office2 / Service1 + Office2 / Service1 + Office2 / Service1 + Office2,0
+157,Warehouse,675,-37,Modular,0,1,7,1.655 / 5.965,Office0 + Service1 / Flat1 + Flat2,0
+158,Warehouse,675,-114,Modular,0,1,8,1.655 / 5.965,Office3 + Service0 / Flat0 + Flat1,0
+159,Shop,703,-74,Modular,0,1,8,1.655 / 5.965,Retail2 + Office3 / Flat3 + Flat0,0
+160,House,662,60,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen1 + Lounge2,0
+161,House,676,60,Modular,0,1,8,1.655 / 5.255,Kitchen0 + Lounge1 / Kitchen0 + Lounge1,0
+162,House,690,60,Modular,0,1,8,1.655 / 5.255,Kitchen3 + Lounge0 / Kitchen3 + Lounge0,0
+163,House,704,60,Modular,0,1,8,1.655 / 5.255,Kitchen2 + Lounge3 / Kitchen2 + Lounge3,0
+164,House,662,92,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen1 + Lounge2,0
+165,House,676,92,Modular,0,1,8,1.655 / 5.255,Kitchen0 + Lounge1 / Kitchen0 + Lounge1,0
+166,House,690,92,Modular,0,1,8,1.655 / 5.255,Kitchen3 + Lounge0 / Kitchen3 + Lounge0,0
+167,House,704,92,Modular,0,1,8,1.655 / 5.255,Kitchen2 + Lounge3 / Kitchen2 + Lounge3,0
+168,House,662,-3,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen1 + Lounge2,0
+169,House,676,-3,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen0 + Lounge1,0
+170,House,690,-3,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen3 + Lounge0,0
+171,House,704,-3,Modular,0,1,8,1.655 / 5.255,Kitchen2 + Lounge3 / Kitchen2 + Lounge3,0
+172,House,662,29,Modular,0,1,8,1.655 / 5.255,Kitchen1 + Lounge2 / Kitchen1 + Lounge2,0
+173,House,676,29,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen0 + Lounge1,0
+174,House,690,29,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen3 + Lounge0,0
+175,House,704,29,Modular,0,1,8,1.655 / 5.255,Kitchen2 + Lounge3 / Kitchen2 + Lounge3,0
+176,House,504,37,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen1 + Lounge2,0
+177,House,518,37,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen0 + Lounge1,0
+178,House,504,69,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen3 + Lounge0,0
+179,House,518,69,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen2 + Lounge3,0
+180,Shop,-603,230,Modular,0,2,9,0.235 / 3.902 / 7.568,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+181,Shop,-588,230,Modular,0,2,9,0.235 / 3.402 / 6.568,Retail0 + Office1 / Flat1 + Flat2 / Flat1 + Flat2,0
+182,Shop,-572,230,Modular,0,2,12,0.235 / 3.902 / 7.568,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+183,Shop,-547,230,Modular,0,1,8,0.235 / 4.235,Retail2 + Office3 / Flat3 + Flat0,0
+184,Shop,-531,230,Modular,0,2,12,0.235 / 3.902 / 7.568,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+185,Shop,-516,230,Modular,0,1,8,0.235 / 4.235,Retail0 + Office1 / Flat1 + Flat2,0
+186,House,-636,276,Modular,0,2,12,0.235 / 3.602 / 6.968,Kitchen3 + Lounge0 / Flat0 + Flat1 / Flat1 + Flat2,0
+187,House,-624,276,Modular,0,1,8,0.235 / 3.845,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+188,House,-612,276,Modular,0,1,8,0.235 / 3.845,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+189,House,-600,276,Modular,0,1,8,0.235 / 3.845,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+190,House,-588,276,Modular,0,2,12,0.235 / 3.602 / 6.968,Kitchen3 + Lounge0 / Flat0 + Flat1 / Flat1 + Flat2,0
+191,House,-576,276,Modular,0,1,8,0.235 / 3.845,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+192,House,-564,276,Modular,0,1,8,0.235 / 3.845,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+193,House,-552,276,Modular,0,1,8,0.235 / 3.845,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+194,House,-540,276,Modular,0,2,12,0.235 / 3.602 / 6.968,Kitchen3 + Lounge0 / Flat0 + Flat1 / Flat1 + Flat2,0
+195,House,-528,276,Modular,0,1,8,0.235 / 3.845,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+196,House,-459,195,Fountain
+197,House,-459,139,Fountain
+198,House,-563,0,Traffic island
+199,House,-605.25,85,Modular,0,1,8,0.235 / 3.790,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+200,House,-605.25,71,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+201,House,-605.25,57,Modular,0,1,8,0.235 / 3.840,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+202,House,-605.25,43,Modular,0,1,8,0.235 / 3.980,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+203,House,-605.25,29,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+204,House,-605.25,15,Modular,0,1,8,0.235 / 3.815,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+205,House,-579.75,85,Modular,0,1,8,0.235 / 3.790,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+206,House,-579.75,71,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+207,House,-579.75,57,Modular,0,1,8,0.235 / 3.840,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+208,House,-579.75,43,Modular,0,1,8,0.235 / 3.980,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+209,House,-579.75,29,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen0 + Lounge1,0
+210,House,-579.75,15,Modular,0,1,8,0.235 / 3.815,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+211,Shop,-638,73,Modular,0,1,8,0.235 / 4.395,Retail2 + Office3 / Flat3 + Flat0,0
+212,Shop,-638,25,Modular,0,1,8,0.235 / 4.395,Retail1 + Office2 / Flat2 + Flat3,0
+213,Shop,-638,-19,Modular,0,1,8,0.235 / 4.395,Retail0 + Office1 / Flat1 + Flat2,0
+214,Shop,-546,94,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Retail3 + Office0,0
+215,Shop,-546,60,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Retail2 + Office3,0
+216,Shop,-546,26,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Retail1 + Office2,0
+217,Shop,-596,-21,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Retail0 + Office1,0
+218,Shop,-548,-25,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Retail3 + Office0,0
+219,House,-500,-80,Modular,0,1,8,0.245 / 4.065,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+220,House,-500,-95,Modular,0,1,8,0.245 / 4.065,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+221,House,-500,-110,Modular,-1,0,4,-2.915 / 0.245,Service1 + Office2 / Kitchen0 + Lounge1,0
+222,House,-500,-125,Modular,0,1,8,0.245 / 4.065,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+223,House,-500,-140,Modular,-1,0,4,-2.915 / 0.245,Service1 + Office2 / Kitchen2 + Lounge3,0
+224,House,-500,-155,Modular,0,1,8,0.245 / 4.065,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+225,House,-500,-170,Modular,0,1,8,0.245 / 4.065,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+226,House,-464,-80,Modular,0,1,8,0.245 / 4.065,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+227,House,-464,-95,Modular,0,1,8,0.245 / 4.065,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+228,House,-464,-110,Modular,-1,0,4,-2.915 / 0.245,Service1 + Office2 / Kitchen1 + Lounge2,0
+229,House,-464,-125,Modular,0,1,8,0.245 / 4.065,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+230,House,-464,-140,Modular,-1,0,4,-2.915 / 0.245,Service1 + Office2 / Kitchen3 + Lounge0,0
+231,House,-464,-155,Modular,0,1,8,0.245 / 4.065,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+232,House,-464,-170,Modular,0,1,8,0.245 / 4.065,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+233,Harbor tower,-531,-47,Water tank
+234,Marina shop,-498,-375,Modular,0,2,12,0.235 / 3.172 / 6.108,Retail3 + Cafe0 / Flat0 + Flat1 / Flat1 + Flat2,0
+235,Marina shop,-466,-375,Modular,-1,0,3,-2.925 / 0.235,Service1 + Office2 / Retail2 + Cafe3,0
+236,Marina shop,-452,-375,Modular,0,2,6,0.235 / 3.172 / 6.108,Retail1 + Cafe2 / Flat2 + Flat3 / Flat3 + Flat0,0
+237,Marina shop,-437,-375,Modular,0,2,6,0.235 / 3.172 / 6.108,Retail0 + Cafe1 / Flat1 + Flat2 / Flat2 + Flat3,0
+238,Marina shop,-423,-375,Modular,-1,0,3,-2.925 / 0.235,Service1 + Office2 / Retail3 + Cafe0,0
+239,Fish Market,-395,-375,Modular,0,2,12,0.235 / 3.172 / 6.108,Retail2 + Cafe3 / Flat3 + Flat0 / Flat0 + Flat1,0
+240,Marina shop,-380,-375,Modular,0,2,12,0.235 / 3.172 / 6.108,Retail1 + Cafe2 / Flat2 + Flat3 / Flat3 + Flat0,0
+241,House,-347,-378,Modular,0,1,8,0.235 / 3.645,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+242,House,-331,-378,Modular,0,1,8,0.235 / 3.645,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+243,House,-315,-378,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+244,House,-299,-378,Modular,0,1,8,0.235 / 3.645,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+245,House,-283,-378,Modular,0,1,8,0.235 / 3.645,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+246,House,505,-317,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen3 + Lounge0,0
+247,House,505,-271,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen2 + Lounge3,0
+248,House,521,-317,Modular,0,1,8,1.655 / 4.975,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+249,House,521,-271,Modular,0,1,8,1.655 / 4.975,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+250,House,537,-317,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen3 + Lounge0,0
+251,House,537,-271,Modular,0,1,8,1.655 / 4.975,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+252,House,553,-317,Modular,0,1,8,1.655 / 4.975,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+253,House,553,-271,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen0 + Lounge1,0
+254,House,585,-317,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen3 + Lounge0,0
+255,House,585,-271,Modular,0,1,8,1.655 / 4.975,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+256,House,601,-317,Modular,0,1,8,1.655 / 4.975,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+257,House,601,-271,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen0 + Lounge1,0
+258,House,617,-317,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen3 + Lounge0,0
+259,House,617,-271,Modular,0,1,8,1.655 / 4.975,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+260,House,633,-317,Modular,-1,0,4,-1.505 / 1.655,Service1 + Office2 / Kitchen1 + Lounge2,0
+261,House,633,-271,Modular,0,1,8,1.655 / 4.975,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+262,Palm Beach Medical,-160,-374,Modular,0,2,12,1.205 / 4.538 / 7.872,Pharmacy3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+263,Shop,268,-375,Modular,-1,0,4,-1.955 / 1.205,Service1 + Office2 / Retail2 + Office3,0
+264,Beach shop,-55,-371,Modular,-1,0,4,-1.955 / 1.205,Service1 + Office2 / Retail1 + Office2,0
+265,Beach shop,-35,-371,Modular,-1,0,4,-1.955 / 1.205,Service1 + Office2 / Retail0 + Office1,0
+266,Beach shop,27,-371,Modular,-1,0,4,-1.955 / 1.205,Service1 + Office2 / Retail3 + Office0,0
+267,Beach shop,89,-371,Modular,-1,0,4,-1.955 / 1.205,Service1 + Office2 / Retail2 + Office3,0
+268,CHANDLERY,-312,110,Modular,0,2,12,0.235 / 5.055 / 8.405,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+269,PIER NINE MARKET,-281,111,Modular,0,1,8,0.235 / 5.055,Retail0 + Retail1 / Flat1 + Flat2,0
+270,MILL NO. 4,-295,143,Modular,0,1,8,0.235 / 5.055,Retail3 + Office0 / Flat0 + Flat1,0
+271,SALTWORKS,-306,56,Modular,0,1,8,0.235 / 5.055,Retail2 + Office3 / Flat3 + Flat0,0
+272,HARBOR INN,-275,58,Modular,0,3,16,0.235 / 5.055 / 8.405 / 11.755,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+273,THE FOUNDRY,-309,26,Modular,0,2,12,0.235 / 5.055 / 8.405,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3,0
+274,CERAMICS,-278,26,Modular,0,1,8,0.235 / 5.055,Retail3 + Office0 / Flat0 + Flat1,0
+275,RECORDS,-232,110,Modular,0,3,16,0.235 / 5.055 / 8.405 / 11.755,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+276,ANCHOR LOFTS,-213,110,Modular,0,4,20,0.235 / 5.055 / 8.405 / 11.755 / 15.105,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+277,CITRUS CAFE,-190,110,Modular,0,2,12,0.235 / 5.055 / 8.405,Cafe0 + Retail1 / Flat1 + Flat2 / Flat2 + Flat3,0
+278,COURTYARD,-228,144,Modular,0,3,16,0.235 / 5.055 / 8.405 / 11.755,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+279,BINDERY,-195,144,Modular,0,2,12,0.235 / 5.055 / 8.405,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+280,STUDIO WEST,-227,56,Modular,0,3,16,0.235 / 5.055 / 8.405 / 11.755,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+281,THE ORPHELINE,-195,55,Modular,0,2,12,0.235 / 5.055 / 8.405,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3,0
+282,GARDEN FLATS,-210,25,Modular,0,4,20,0.235 / 5.055 / 8.405 / 11.755 / 15.105,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+283,GRAND HOTEL,-143,113,Modular,0,6,28,0.235 / 5.055 / 8.405 / 11.755 / 15.105 / 18.455 / 21.805,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+284,MERCHANTS HALL,-111,112,Modular,0,4,20,0.235 / 5.055 / 8.405 / 11.755 / 15.105,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+285,CIVIC PRESS,-127,145,Modular,0,8,36,0.235 / 5.055 / 8.405 / 11.755 / 15.105 / 18.455 / 21.805 / 25.155 / 28.505,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+286,PALMERA EXCHANGE,-55,119,Modular,0,12,52,0.235 / 5.055 / 8.405 / 11.755 / 15.105 / 18.455 / 21.805 / 25.155 / 28.505 / 31.855 / 35.205 / 38.555 / 41.905,Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0,0
+287,GRAND TRUST,-23,114,Modular,0,4,20,0.235 / 5.055 / 8.405 / 11.755 / 15.105,Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3,0
+288,WESTGATE,-41,149,Modular,0,3,16,0.235 / 5.055 / 8.405 / 11.755,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+289,ARCADE,-58,55,Modular,0,5,24,0.235 / 5.055 / 8.405 / 11.755 / 15.105 / 18.455,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+290,MERIDIAN,-26,47,Modular,0,15,64,0.235 / 5.055 / 8.405 / 11.755 / 15.105 / 18.455 / 21.805 / 25.155 / 28.505 / 31.855 / 35.205 / 38.555 / 41.905 / 45.255 / 48.605 / 51.955,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+291,GALLERY,-54,23,Modular,0,2,12,0.235 / 5.055 / 8.405,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+292,AURELIA,42,132,Modular,0,41,168,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795 / 34.415 / 38.035 / 41.655 / 45.275 / 48.895 / 52.515 / 56.135 / 59.755 / 63.375 / 66.995 / 70.615 / 74.235 / 77.855 / 81.475 / 85.095 / 88.715 / 92.335 / 95.955 / 99.575 / 103.195 / 106.815 / 110.435 / 114.055 / 117.675 / 121.295 / 124.915 / 128.535 / 132.155 / 135.775 / 139.395 / 143.015 / 146.635 / 150.255,Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3,0
+293,PACIFIC UNION,42,48,Modular,0,35,144,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795 / 34.415 / 38.035 / 41.655 / 45.275 / 48.895 / 52.515 / 56.135 / 59.755 / 63.375 / 66.995 / 70.615 / 74.235 / 77.855 / 81.475 / 85.095 / 88.715 / 92.335 / 95.955 / 99.575 / 103.195 / 106.815 / 110.435 / 114.055 / 117.675 / 121.295 / 124.915 / 128.535,Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0 / Office0 + Office1 / Office1 + Office2 / Office2 + Office3 / Office3 + Office0,0
+294,PAPER & INK,27,18,Modular,0,1,8,0.235 / 5.455,Retail3 + Office0 / Flat0 + Flat1,0
+295,CAFÉ LUNA,55,18,Modular,0,1,8,0.235 / 5.455,Cafe2 + Retail3 / Flat3 + Flat0,0
+296,SOLSTICE HOTEL,127,50,Modular,0,25,104,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795 / 34.415 / 38.035 / 41.655 / 45.275 / 48.895 / 52.515 / 56.135 / 59.755 / 63.375 / 66.995 / 70.615 / 74.235 / 77.855 / 81.475 / 85.095 / 88.715 / 92.335,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+297,CITRUS HALL,112,20,Modular,0,2,12,0.235 / 5.455 / 9.075,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3,0
+298,BOTANICA,141,20,Modular,0,1,8,0.235 / 5.455,Retail3 + Office0 / Flat0 + Flat1,0
+299,VERANDA,-136,-43,Modular,0,19,80,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795 / 34.415 / 38.035 / 41.655 / 45.275 / 48.895 / 52.515 / 56.135 / 59.755 / 63.375 / 66.995 / 70.615,Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+300,WEST COURT,-102,-31,Modular,0,8,36,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+301,GROVE,-102,-63,Modular,0,1,8,0.235 / 5.455,Retail0 + Office1 / Flat1 + Flat2,0
+302,THE FIG,-126,-115,Modular,0,11,48,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795 / 34.415 / 38.035 / 41.655,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+303,BLOSSOM,-139,-147,Modular,0,2,12,0.235 / 5.455 / 9.075,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+304,ATELIER,-109,-147,Modular,0,3,16,0.235 / 5.455 / 9.075 / 12.695,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+305,CIVIC ARCADE,28,-128,Modular,0,21,87,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795 / 34.415 / 38.035 / 41.655 / 45.275 / 48.895 / 52.515 / 56.135 / 59.755 / 63.375 / 66.995 / 70.615 / 74.235 / 77.855,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+306,ORCHID,61,-120,Modular,0,9,40,0.235 / 5.455 / 9.075 / 12.695 / 16.315 / 19.935 / 23.555 / 27.175 / 30.795 / 34.415,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+307,MOSAIC,61,-147,Modular,0,2,12,0.235 / 5.455 / 9.075,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+308,House,191,225,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+309,House,210,225,Modular,0,1,8,0.235 / 3.505,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+310,House,229,225,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+311,House,191,195,Modular,0,1,8,0.235 / 3.505,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+312,House,210,195,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+313,House,229,195,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen0 + Lounge1,0
+314,House,275,225,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+315,House,294,225,Modular,0,1,8,0.235 / 3.505,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+316,House,313,225,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+317,House,275,195,Modular,0,1,8,0.235 / 3.505,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+318,House,294,195,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+319,House,313,195,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+320,Libros,191,142,Modular,0,2,12,0.235 / 4.885 / 8.085,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+321,Cantina,210,142,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Cafe0 + Retail1,0
+322,Botica · Pharmacy,229,142,Modular,0,3,16,0.235 / 4.885 / 8.085 / 11.285,Pharmacy3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+323,Mercado Sur,191,110,Modular,0,31,128,0.235 / 4.885 / 8.085 / 12.935 / 16.235 / 19.535 / 22.835 / 26.135 / 29.435 / 32.735 / 36.035 / 39.335 / 42.635 / 45.935 / 49.235 / 52.535 / 55.835 / 59.135 / 62.435 / 65.735 / 69.035 / 72.335 / 75.635 / 78.935 / 82.235 / 85.535 / 88.835 / 92.135 / 95.435 / 98.735 / 102.035 / 105.335,Retail2 + Retail3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+324,Casa Verde,210,110,Modular,0,2,12,0.235 / 4.885 / 8.085,Retail1 + Office2 / Flat2 + Flat3 / Flat3 + Flat0,0
+325,Tacos Río,229,110,Modular,0,8,36,0.235 / 6.535 / 9.835 / 13.135 / 16.435 / 19.735 / 23.035 / 26.335 / 29.635,Cafe0 + Retail1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+326,House,275,141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+327,House,294,141,Modular,0,1,8,0.235 / 3.505,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+328,House,313,141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+329,Frutas Luz,275,110,Modular,0,5,24,0.235 / 6.535 / 9.835 / 13.135 / 16.435 / 19.735,Retail0 + Retail1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+330,Libros,294,110,Modular,0,2,12,0.235 / 4.885 / 8.085,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2,0
+331,Cantina,313,110,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Cafe2 + Retail3,0
+332,Café Nopal,191,58,Modular,0,1,8,0.235 / 4.885,Cafe1 + Retail2 / Flat2 + Flat3,0
+333,Florería,210,58,Modular,0,7,32,0.235 / 4.885 / 9.735 / 13.035 / 16.335 / 19.635 / 22.935 / 26.235,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+334,Frutas Luz,229,58,Modular,0,22,92,0.235 / 6.535 / 9.835 / 13.135 / 16.435 / 19.735 / 23.035 / 26.335 / 29.635 / 32.935 / 36.235 / 39.535 / 42.835 / 46.135 / 49.435 / 52.735 / 56.035 / 59.335 / 62.635 / 65.935 / 69.235 / 72.535 / 75.835,Retail3 + Retail0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+335,Libros,191,26,Modular,0,2,12,0.235 / 4.885 / 8.085,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+336,Cantina,210,26,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Cafe1 + Retail2,0
+337,Botica · Pharmacy,229,26,Modular,0,3,16,0.235 / 4.885 / 8.085 / 11.285,Pharmacy0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+338,Telas,275,58,Modular,0,1,8,0.235 / 4.885,Retail3 + Office0 / Flat0 + Flat1,0
+339,Café Nopal,294,58,Modular,0,5,24,0.235 / 4.885 / 9.735 / 13.035 / 16.335 / 19.635,Cafe2 + Retail3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+340,Florería,313,58,Modular,0,1,8,0.235 / 4.885,Retail1 + Office2 / Flat2 + Flat3,0
+341,House,275,27,Modular,0,1,8,0.235 / 3.505,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+342,House,294,27,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+343,House,313,27,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+344,Panadería Sol,191,-26,Modular,0,1,8,0.235 / 4.885,Cafe1 + Retail2 / Flat2 + Flat3,0
+345,La Estrella,210,-26,Modular,0,1,8,0.235 / 4.885,Retail0 + Office1 / Flat1 + Flat2,0
+346,Telas,229,-26,Modular,0,1,8,0.235 / 4.885,Retail3 + Office0 / Flat0 + Flat1,0
+347,Café Nopal,191,-58,Modular,0,1,8,0.235 / 4.885,Cafe2 + Retail3 / Flat3 + Flat0,0
+348,Florería,210,-58,Modular,0,1,8,0.235 / 4.885,Retail1 + Office2 / Flat2 + Flat3,0
+349,Frutas Luz,229,-58,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Retail0 + Retail1,0
+350,House,275,-27,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+351,House,294,-27,Modular,0,1,8,0.235 / 3.505,Kitchen2 + Lounge3 / Flat3 + Flat0,0
+352,House,313,-27,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+353,House,275,-57,Modular,0,1,8,0.235 / 3.505,Kitchen0 + Lounge1 / Flat1 + Flat2,0
+354,House,294,-57,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+355,House,313,-57,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+356,La Estrella,107,-110,Modular,0,1,8,0.235 / 4.885,Retail1 + Office2 / Flat2 + Flat3,0
+357,Telas,126,-110,Modular,0,1,8,0.235 / 4.885,Retail0 + Office1 / Flat1 + Flat2,0
+358,Café Nopal,145,-110,Modular,0,1,8,0.235 / 4.885,Cafe3 + Retail0 / Flat0 + Flat1,0
+359,House,107,-141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+360,House,126,-141,Modular,0,1,8,0.235 / 3.505,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+361,House,145,-141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen0 + Lounge1,0
+362,House,191,-111,Modular,0,1,8,0.235 / 3.505,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+363,House,210,-111,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+364,House,229,-111,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen1 + Lounge2,0
+365,House,191,-141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen0 + Lounge1,0
+366,House,210,-141,Modular,0,1,8,0.235 / 3.505,Kitchen3 + Lounge0 / Flat0 + Flat1,0
+367,House,229,-141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+368,House,275,-111,Modular,0,1,8,0.235 / 3.505,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+369,House,294,-111,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen0 + Lounge1,0
+370,House,313,-111,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen3 + Lounge0,0
+371,House,275,-141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen2 + Lounge3,0
+372,House,294,-141,Modular,0,1,8,0.235 / 3.505,Kitchen1 + Lounge2 / Flat2 + Flat3,0
+373,House,313,-141,Modular,-1,0,4,-2.925 / 0.235,Service1 + Office2 / Kitchen0 + Lounge1,0
+374,House,31.3,400,Modular,-1,0,3,2.978 / 6.138,Service1 + Office2 / Kitchen3 + Lounge0,0
+375,House,60.7,397,Modular,-1,0,3,6.400 / 9.560,Service1 + Office2 / Kitchen2 + Lounge3,0
+376,Apartments,79.3,396,Modular,-1,0,3,9.822 / 12.982,Service1 + Office2 / Flat1 + Flat2,0
+377,Apartments,108.7,399,Modular,-1,0,3,12.219 / 15.379,Service1 + Office2 / Flat0 + Flat1,0
+378,Apartments,143.3,399,Modular,-1,0,3,12.219 / 15.379,Service1 + Office2 / Flat3 + Flat0,0
+379,Apartments,172.7,396,Modular,-1,0,3,9.822 / 12.982,Service1 + Office2 / Flat2 + Flat3,0
+380,House,191.3,397,Modular,-1,0,3,6.400 / 9.560,Service1 + Office2 / Kitchen1 + Lounge2,0
+381,House,220.7,400,Modular,-1,0,3,2.978 / 6.138,Service1 + Office2 / Kitchen0 + Lounge1,0
+382,Apartments,-310.5,227,Modular,0,1,8,0.255 / 4.875,Retail3 + Cafe0 / Flat0 + Flat1,0
+383,Apartments,-277.5,227,Modular,0,2,12,0.255 / 4.875 / 8.075,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1,0
+384,Apartments,-310.5,193,Modular,0,3,16,0.255 / 4.875 / 8.075 / 11.275,Retail1 + Cafe2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+385,Apartments,-277.5,193,Modular,0,1,8,0.255 / 4.875,Retail0 + Office1 / Flat1 + Flat2,0
+386,Apartments,-226.5,227,Modular,0,2,12,0.255 / 4.875 / 8.075,Retail3 + Cafe0 / Flat0 + Flat1 / Flat1 + Flat2,0
+387,Apartments,-193.5,227,Modular,0,3,16,0.255 / 4.875 / 8.075 / 11.275,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+388,Apartments,-226.5,193,Modular,0,4,20,0.255 / 4.875 / 8.075 / 11.275 / 14.475,Retail1 + Cafe2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+389,Apartments,-193.5,193,Modular,0,2,12,0.255 / 4.875 / 8.075,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3,0
+390,Apartments,-142.5,227,Modular,0,3,16,0.255 / 4.875 / 8.075 / 11.275,Retail3 + Cafe0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+391,Apartments,-109.5,227,Modular,0,4,20,0.255 / 4.875 / 8.075 / 11.275 / 14.475,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+392,Apartments,-142.5,193,Modular,0,5,24,0.255 / 4.875 / 8.075 / 11.275 / 14.475 / 17.675,Retail1 + Cafe2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+393,Shop,-107.5,196,Modular,0,3,16,0.255 / 4.875 / 8.075 / 11.275,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+394,Apartments,-58.5,227,Modular,0,4,20,0.255 / 4.875 / 8.075 / 11.275 / 14.475,Retail3 + Cafe0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+395,Apartments,-25.5,227,Modular,0,5,24,0.255 / 4.875 / 8.075 / 11.275 / 14.475 / 17.675,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+396,Apartments,-58.5,193,Modular,0,6,28,0.255 / 4.875 / 8.075 / 11.275 / 14.475 / 17.675 / 20.875,Retail1 + Cafe2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+397,Apartments,-25.5,193,Modular,0,4,20,0.255 / 4.875 / 8.075 / 11.275 / 14.475,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+398,Apartments,25.5,227,Modular,0,5,24,0.255 / 4.875 / 8.075 / 11.275 / 14.475 / 17.675,Retail3 + Cafe0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+399,Apartments,58.5,227,Modular,0,6,28,0.255 / 4.875 / 8.075 / 11.275 / 14.475 / 17.675 / 20.875,Retail2 + Office3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+400,Apartments,25.5,193,Modular,0,7,32,0.255 / 4.875 / 8.075 / 11.275 / 14.475 / 17.675 / 20.875 / 24.075,Retail1 + Cafe2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+401,Apartments,58.5,193,Modular,0,5,24,0.255 / 4.875 / 8.075 / 11.275 / 14.475 / 17.675,Retail0 + Office1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+402,Apartments,109,227,Modular,0,36,148,0.255 / 5.315 / 8.915 / 12.515 / 16.115 / 19.715 / 23.315 / 26.915 / 30.515 / 34.115 / 37.715 / 41.315 / 44.915 / 48.515 / 52.115 / 55.715 / 59.315 / 62.915 / 66.515 / 70.115 / 73.715 / 77.315 / 80.915 / 84.515 / 88.115 / 91.715 / 95.315 / 98.915 / 102.515 / 106.115 / 109.715 / 113.315 / 116.915 / 120.515 / 124.115 / 127.715 / 131.315,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+403,Apartments,143,227,Modular,0,25,104,0.255 / 5.315 / 8.915 / 12.515 / 16.115 / 19.715 / 23.315 / 26.915 / 30.515 / 34.115 / 37.715 / 41.315 / 44.915 / 48.515 / 52.115 / 55.715 / 59.315 / 62.915 / 66.515 / 70.115 / 73.715 / 77.315 / 80.915 / 84.515 / 88.115 / 91.715,Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+404,Apartments,103,193,Modular,0,5,24,0.255 / 5.315 / 8.915 / 12.515 / 16.115 / 19.715,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+405,Apartments,115,193,Modular,0,5,24,0.255 / 5.315 / 8.915 / 12.515 / 16.115 / 19.715,Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+406,Apartments,137,193,Modular,0,7,32,0.255 / 5.315 / 8.915 / 12.515 / 16.115 / 19.715 / 23.315 / 26.915,Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3,0
+407,Apartments,149,193,Modular,0,7,32,0.255 / 5.315 / 8.915 / 12.515 / 16.115 / 19.715 / 23.315 / 26.915,Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2,0
+408,Apartments,102,110,Modular,0,3,15,0.255 / 5.315 / 8.915 / 12.515,Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+409,Apartments,150,110,Modular,0,4,19,0.255 / 5.315 / 8.915 / 12.515 / 16.115,Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0
+410,Sable,100,140,Modular,0,4,20,0.255 / 5.315 / 8.915 / 12.515 / 16.115,Retail3 + Office0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0,0
+411,Citron,152,140,Modular,0,6,28,0.255 / 5.315 / 8.915 / 12.515 / 16.115 / 19.715 / 23.315,Cafe2 + Retail3 / Flat3 + Flat0 / Flat0 + Flat1 / Flat1 + Flat2 / Flat2 + Flat3 / Flat3 + Flat0 / Flat0 + Flat1,0

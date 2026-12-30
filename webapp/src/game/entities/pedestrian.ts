@@ -26,6 +26,7 @@ export function stepPedestrian(
   if (ped.hitFlash > 0) ped.hitFlash = Math.max(0, ped.hitFlash - dt * 4);
   if (ped.shootCooldown > 0) ped.shootCooldown -= dt;
   if (ped.punchCooldown > 0) ped.punchCooldown -= dt;
+  if ((ped.talkTimer ?? 0) > 0) ped.talkTimer = Math.max(0, (ped.talkTimer ?? 0) - dt);
 
   // Mission givers stand calmly in place
   if (ped.role === 'giver') {
@@ -37,7 +38,19 @@ export function stepPedestrian(
     return;
   }
 
-  // Knocked down state — non-graphic: falls over, then gets up and runs!
+  // PERMANENT DEATH — defeated NPCs NEVER revive or stand back up!
+  if (!ped.alive) {
+    ped.pose = 'knocked';
+    ped.deadTimer = (ped.deadTimer ?? 0) + dt;
+    ped.vx *= Math.max(0, 1 - dt * 6);
+    ped.vz *= Math.max(0, 1 - dt * 6);
+    ped.x += ped.vx * dt;
+    ped.z += ped.vz * dt;
+    ped.y = getGroundHeight(ped.x, ped.z);
+    return;
+  }
+
+  // Temporary non-lethal knockdown (still alive: gets up after timer & flees!)
   if (ped.pose === 'knocked') {
     ped.knockedTimer -= dt;
     ped.vx *= Math.max(0, 1 - dt * 6);
@@ -45,7 +58,7 @@ export function stepPedestrian(
     ped.x += ped.vx * dt;
     ped.z += ped.vz * dt;
     ped.y = getGroundHeight(ped.x, ped.z);
-    if (ped.knockedTimer <= 0 && ped.alive) {
+    if (ped.knockedTimer <= 0) {
       if (ped.role === 'cop') {
         ped.pose = 'idle';
       } else {
@@ -58,12 +71,8 @@ export function stepPedestrian(
     return;
   }
 
-  // Marco (Debt Collector target): hangs around yard until he spots player, then sprints away!
+  // Marco (Debt Collector target): hangs around yard until he spots player, then sprints away
   if (ped.role === 'marco') {
-    if (!ped.alive) {
-      ped.pose = 'knocked';
-      return;
-    }
     const dToPlayer = dist(ped.x, ped.z, player.x, player.z);
     if (dToPlayer < 26) {
       ped.fleeTimer = Math.max(ped.fleeTimer, 10);
@@ -90,12 +99,11 @@ export function stepPedestrian(
     return;
   }
 
-  // Cops handled in combat system for chasing/shooting/cuffing
   if (ped.role === 'cop') {
     return;
   }
 
-  // Civilian fleeing from danger (gunfire, fights, fast cars)
+  // Civilian fleeing from danger
   if (ped.fleeTimer > 0) {
     ped.fleeTimer -= dt;
     const dx = ped.x - ped.fleeFromX;
@@ -128,7 +136,90 @@ export function stepPedestrian(
   movePedWithCollisions(ped, dt, colliders);
 }
 
+/** Distance along a ray where it first enters an AABB (slab test), or Infinity. */
+function segmentHitDist(
+  x0: number, z0: number, dx: number, dz: number, maxLen: number,
+  minX: number, maxX: number, minZ: number, maxZ: number,
+): number {
+  let tmin = 0;
+  let tmax = maxLen;
+  if (Math.abs(dx) < 1e-9) {
+    if (x0 < minX || x0 > maxX) return Infinity;
+  } else {
+    let t1 = (minX - x0) / dx;
+    let t2 = (maxX - x0) / dx;
+    if (t1 > t2) { const t = t1; t1 = t2; t2 = t; }
+    if (t1 > tmin) tmin = t1;
+    if (t2 < tmax) tmax = t2;
+    if (tmin > tmax) return Infinity;
+  }
+  if (Math.abs(dz) < 1e-9) {
+    if (z0 < minZ || z0 > maxZ) return Infinity;
+  } else {
+    let t1 = (minZ - z0) / dz;
+    let t2 = (maxZ - z0) / dz;
+    if (t1 > t2) { const t = t1; t1 = t2; t2 = t; }
+    if (t1 > tmin) tmin = t1;
+    if (t2 < tmax) tmax = t2;
+    if (tmin > tmax) return Infinity;
+  }
+  return tmin;
+}
+
 export function movePedWithCollisions(ped: PedState, dt: number, colliders: AABB[]): void {
+  // --- Obstacle avoidance: whisker probes steer around props/buildings.
+  // Push-out alone wedged peds against obstacles forever (velocity re-aimed through the
+  // prop every frame); now heading bends away and keeps the chosen side while skirting.
+  const spd = Math.hypot(ped.vx, ped.vz);
+  if (spd > 0.05 && dt > 0) {
+    const hx = ped.vx / spd;
+    const hz = ped.vz / spd;
+    const whiskerLen = 1.1 + spd * 0.28;
+    const pad = 0.55;
+    const probe = (ang: number): number => {
+      const ca = Math.cos(ang);
+      const sa = Math.sin(ang);
+      // Yaw-convention rotation of heading (forward = (sin yaw, cos yaw))
+      const dx = hx * ca + hz * sa;
+      const dz = -hx * sa + hz * ca;
+      const x0 = ped.x + dx * 0.35;
+      const z0 = ped.z + dz * 0.35;
+      let best = Infinity;
+      for (let i = 0; i < colliders.length; i++) {
+        const c = colliders[i];
+        const ccx = (c.minX + c.maxX) * 0.5;
+        const ccz = (c.minZ + c.maxZ) * 0.5;
+        if (Math.abs(ped.x - ccx) > (c.maxX - c.minX) * 0.5 + whiskerLen + 1) continue;
+        if (Math.abs(ped.z - ccz) > (c.maxZ - c.minZ) * 0.5 + whiskerLen + 1) continue;
+        const d = segmentHitDist(x0, z0, dx, dz, whiskerLen, c.minX - pad, c.maxX + pad, c.minZ - pad, c.maxZ + pad);
+        if (d < best) best = d;
+      }
+      return best;
+    };
+    // Patrol/flee code re-aims velocity at its target every step, so an incremental
+    // nudge here would be undone next frame. Instead hold a FIXED heading deflection
+    // (toward the clearer whisker side) for a short timer, re-triggering while blocked.
+    let deflect = 0;
+    if ((ped.avoidTimer ?? 0) > 0) {
+      ped.avoidTimer = (ped.avoidTimer ?? 0) - dt;
+      deflect = ped.avoidSide ?? 1;
+    } else {
+      const plusHit = probe(0.65);
+      const minusHit = probe(-0.65);
+      const frontHit = probe(0);
+      if (frontHit < whiskerLen * 0.75 || plusHit < whiskerLen * 0.55 || minusHit < whiskerLen * 0.55) {
+        deflect = minusHit >= plusHit ? -1 : 1;
+        ped.avoidSide = deflect;
+        ped.avoidTimer = 0.9;
+      }
+    }
+    if (deflect !== 0) {
+      const ang = Math.atan2(ped.vx, ped.vz) + deflect * 1.05;
+      ped.vx = Math.sin(ang) * spd;
+      ped.vz = Math.cos(ang) * spd;
+    }
+  }
+
   ped.x += ped.vx * dt;
   ped.z += ped.vz * dt;
 
@@ -159,7 +250,7 @@ export function alertNearbyPeds(
   const rSq = radius * radius;
   for (let i = 0; i < peds.length; i++) {
     const p = peds[i];
-    if (p.role !== 'civilian' || p.pose === 'knocked') continue;
+    if (p.role !== 'civilian' || !p.alive || p.pose === 'knocked') continue;
     const dx = p.x - x;
     const dz = p.z - z;
     if (dx * dx + dz * dz < rSq) {
@@ -177,7 +268,7 @@ export function knockDownPed(
   force: number,
   damage: number,
 ): boolean {
-  if (ped.role === 'giver') return false;
+  if (ped.role === 'giver' || !ped.alive) return false;
   const wasUp = ped.pose !== 'knocked';
   ped.hp -= damage;
   ped.hitFlash = 0.8;
@@ -187,11 +278,11 @@ export function knockDownPed(
   ped.vx = (dx / len) * force;
   ped.vz = (dz / len) * force;
   if (ped.hp <= 0) {
+    ped.hp = 0;
+    ped.alive = false;          // FIXED: ALL NPCs (including civilians!) permanently die at HP <= 0!
     ped.pose = 'knocked';
-    ped.knockedTimer = ped.role === 'marco' ? 999 : 4.2;
-    if (ped.role === 'marco' || ped.role === 'cop') {
-      ped.alive = false;
-    }
+    ped.knockedTimer = 9999;
+    ped.deadTimer = 0;
     return wasUp;
   } else {
     ped.pose = 'knocked';

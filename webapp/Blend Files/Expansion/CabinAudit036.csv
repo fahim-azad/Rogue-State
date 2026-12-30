@@ -1,0 +1,372 @@
+﻿Building,Label,Cabin,Cabin child meshes,Landing doors
+37,Hospital,Cab 037,,14
+38,Rico’s Garage,Cab 038,,4
+39,Shop,Cab 039,,4
+40,Shop,Cab 040,,4
+41,Bus station,Cab 041,,4
+42,Shop,Cab 042,,4
+43,Shop,Cab 043,,6
+44,Shop,Cab 044,,8
+45,Shop,Cab 045,,4
+46,Apartments,Cab 046,,10
+47,Palmera Fuel,Cab 047,,4
+48,Apartments,Cab 048,,10
+49,Shop,Cab 049,,6
+50,Apartments,Cab 050,,10
+51,Apartments,Cab 051,,8
+52,Shop,Cab 052,,6
+53,Apartments,Cab 053,,10
+54,Apartments,Cab 054,,8
+55,Shop,Cab 055,,6
+56,Shop,Cab 056,,6
+57,Shop,Cab 057,,8
+58,Shop,Cab 058,,4
+59,Shop,Cab 059,,4
+60,Shop,Cab 060,,8
+61,Shop,Cab 061,,4
+62,Apartments,Cab 062,,10
+63,Apartments,Cab 063,,10
+64,Apartments,Cab 064,,12
+65,Shop,Cab 065,,6
+66,Shop,Cab 066,,6
+67,Shop,Cab 067,,6
+68,Shop,Cab 068,,8
+69,Shop,Cab 069,,6
+70,Shop,Cab 070,,6
+71,Shop,Cab 071,,4
+72,Apartments,Cab 072,,8
+73,Apartments,Cab 073,,8
+74,Shop,Cab 074,,8
+75,Shop,Cab 075,,6
+76,Apartments,Cab 076,,10
+77,Shop,Cab 077,,8
+78,Apartments,Cab 078,,8
+79,Shop,Cab 079,,4
+80,Shop,Cab 080,,8
+81,Shop,Cab 081,,4
+82,Shop,Cab 082,,8
+83,Shop,Cab 083,,8
+84,Shop,Cab 084,,6
+85,Shop,Cab 085,,4
+86,Shop,Cab 086,,6
+87,Shop,Cab 087,,6
+88,Shop,Cab 088,,8
+89,Apartments,Cab 089,,10
+90,Shop,Cab 090,,6
+91,Shop,Cab 091,,4
+92,Apartments,Cab 092,,12
+93,Shop,Cab 093,,8
+94,Shop,Cab 094,,4
+95,Apartments,Cab 095,,10
+96,Apartments,Service lift,,0
+97,Shop,Cab 097,,4
+98,Shop,Cab 098,,6
+99,Shop,Cab 099,,4
+100,House,Cab 100,,6
+101,House,Cab 101,,4
+102,House,Cab 102,,8
+103,House,Cab 103,,4
+104,House,Cab 104,,6
+105,House,Cab 105,,6
+106,House,Cab 106,,4
+107,House,Cab 107,,8
+108,House,Cab 108,,6
+109,Shop,Cab 109,,8
+110,Shop,Cab 110,,4
+111,Shop,Cab 111,,6
+112,House,Cab 112,,4
+113,House,Cab 113,,8
+114,Shop,Cab 114,,6
+115,Shop,Cab 115,,6
+116,Shop,Cab 116,,8
+117,Shop,Cab 117,,4
+118,House,Cab 118,,6
+119,Shop,Cab 119,,6
+120,Shop,Cab 120,,4
+121,House,Cab 121,,4
+122,House,Cab 122,,4
+123,House,Cab 123,,4
+124,House,Cab 124,,4
+125,House,Cab 125,,4
+126,House,Cab 126,,4
+127,House,Cab 127,,4
+128,House,Cab 128,,4
+129,House,Cab 129,,4
+130,House,Cab 130,,4
+131,House,Cab 131,,4
+132,House,Cab 132,,4
+133,House,Cab 133,,4
+134,House,Cab 134,,4
+135,House,Cab 135,,4
+136,House,Cab 136,,4
+137,House,Cab 137,,4
+138,House,Cab 138,,4
+139,House,Cab 139,,4
+140,House,Cab 140,,4
+141,House,Cab 141,,4
+142,House,Cab 142,,4
+143,House,Cab 143,,4
+144,House,Cab 144,,4
+145,House,Cab 145,,4
+146,House,Cab 146,,4
+147,House,Cab 147,,4
+148,House,Cab 148,,4
+149,House,Cab 149,,4
+150,House,Cab 150,,4
+151,House,Cab 151,,4
+152,House,Cab 152,,4
+153,Airport facilities,Cab 153,,4
+154,Airport facilities,Cab 154,,6
+155,Airport facilities,Cab 155,,6
+156,Airport facilities,Cab 156,,8
+157,Warehouse,Cab 157,,4
+158,Warehouse,Cab 158,,4
+159,Shop,Cab 159,,4
+160,House,Cab 160,,4
+161,House,Cab 161,,4
+162,House,Cab 162,,4
+163,House,Cab 163,,4
+164,House,Cab 164,,4
+165,House,Cab 165,,4
+166,House,Cab 166,,4
+167,House,Cab 167,,4
+168,House,Cab 168,,4
+169,House,Cab 169,,4
+170,House,Cab 170,,4
+171,House,Cab 171,,4
+172,House,Cab 172,,4
+173,House,Cab 173,,4
+174,House,Cab 174,,4
+175,House,Cab 175,,4
+176,House,Cab 176,,4
+177,House,Cab 177,,4
+178,House,Cab 178,,4
+179,House,Cab 179,,4
+180,Shop,Cab 180,,6
+181,Shop,Cab 181,,6
+182,Shop,Cab 182,,6
+183,Shop,Cab 183,,4
+184,Shop,Cab 184,,6
+185,Shop,Cab 185,,4
+186,House,Cab 186,,6
+187,House,Cab 187,,4
+188,House,Cab 188,,4
+189,House,Cab 189,,4
+190,House,Cab 190,,6
+191,House,Cab 191,,4
+192,House,Cab 192,,4
+193,House,Cab 193,,4
+194,House,Cab 194,,6
+195,House,Cab 195,,4
+199,House,Cab 199,,4
+200,House,Cab 200,,4
+201,House,Cab 201,,4
+202,House,Cab 202,,4
+203,House,Cab 203,,4
+204,House,Cab 204,,4
+205,House,Cab 205,,4
+206,House,Cab 206,,4
+207,House,Cab 207,,4
+208,House,Cab 208,,4
+209,House,Cab 209,,4
+210,House,Cab 210,,4
+211,Shop,Cab 211,,4
+212,Shop,Cab 212,,4
+213,Shop,Cab 213,,4
+214,Shop,Cab 214,,4
+215,Shop,Cab 215,,4
+216,Shop,Cab 216,,4
+217,Shop,Cab 217,,4
+218,Shop,Cab 218,,4
+219,House,Cab 219,,4
+220,House,Cab 220,,4
+221,House,Cab 221,,4
+222,House,Cab 222,,4
+223,House,Cab 223,,4
+224,House,Cab 224,,4
+225,House,Cab 225,,4
+226,House,Cab 226,,4
+227,House,Cab 227,,4
+228,House,Cab 228,,4
+229,House,Cab 229,,4
+230,House,Cab 230,,4
+231,House,Cab 231,,4
+232,House,Cab 232,,4
+234,Marina shop,Cab 234,,6
+235,Marina shop,Cab 235,,4
+236,Marina shop,Cab 236,,6
+237,Marina shop,Cab 237,,6
+238,Marina shop,Cab 238,,4
+239,Fish Market,Cab 239,,6
+240,Marina shop,Cab 240,,6
+241,House,Cab 241,,4
+242,House,Cab 242,,4
+243,House,Cab 243,,4
+244,House,Cab 244,,4
+245,House,Cab 245,,4
+246,House,Cab 246,,4
+247,House,Cab 247,,4
+248,House,Cab 248,,4
+249,House,Cab 249,,4
+250,House,Cab 250,,4
+251,House,Cab 251,,4
+252,House,Cab 252,,4
+253,House,Cab 253,,4
+254,House,Cab 254,,4
+255,House,Cab 255,,4
+256,House,Cab 256,,4
+257,House,Cab 257,,4
+258,House,Cab 258,,4
+259,House,Cab 259,,4
+260,House,Cab 260,,4
+261,House,Cab 261,,4
+262,Palm Beach Medical,Cab 262,,6
+263,Shop,Cab 263,,4
+264,Beach shop,Cab 264,,4
+265,Beach shop,Cab 265,,4
+266,Beach shop,Cab 266,,4
+267,Beach shop,Cab 267,,4
+268,CHANDLERY,Cab 268,,6
+269,PIER NINE MARKET,Cab 269,,4
+270,MILL NO. 4,Cab 270,,4
+271,SALTWORKS,Cab 271,,4
+272,HARBOR INN,Cab 272,,8
+273,THE FOUNDRY,Cab 273,,6
+274,CERAMICS,Cab 274,,4
+275,RECORDS,Cab 275,,8
+276,ANCHOR LOFTS,Cab 276,,10
+277,CITRUS CAFE,Cab 277,,6
+278,COURTYARD,Cab 278,,8
+279,BINDERY,Cab 279,,6
+280,STUDIO WEST,Cab 280,,8
+281,THE ORPHELINE,Cab 281,,6
+282,GARDEN FLATS,Cab 282,,10
+283,GRAND HOTEL,Cab 283,,14
+284,MERCHANTS HALL,Cab 284,,10
+285,CIVIC PRESS,Cab 285,,18
+286,PALMERA EXCHANGE,Cab 286,,26
+287,GRAND TRUST,Cab 287,,10
+288,WESTGATE,Cab 288,,8
+289,ARCADE,Cab 289,,12
+290,MERIDIAN,Cab 290,,32
+291,GALLERY,Cab 291,,6
+292,AURELIA,Cab 292,,84
+293,PACIFIC UNION,Cab 293,,72
+294,PAPER & INK,Cab 294,,4
+295,CAFÉ LUNA,Cab 295,,4
+296,SOLSTICE HOTEL,Cab 296,,52
+297,CITRUS HALL,Cab 297,,6
+298,BOTANICA,Cab 298,,4
+299,VERANDA,Cab 299,,40
+300,WEST COURT,Cab 300,,18
+301,GROVE,Cab 301,,4
+302,THE FIG,Cab 302,,24
+303,BLOSSOM,Cab 303,,6
+304,ATELIER,Cab 304,,8
+305,CIVIC ARCADE,Cab 305,,44
+306,ORCHID,Cab 306,,20
+307,MOSAIC,Cab 307,,6
+308,House,Cab 308,,4
+309,House,Cab 309,,4
+310,House,Cab 310,,4
+311,House,Cab 311,,4
+312,House,Cab 312,,4
+313,House,Cab 313,,4
+314,House,Cab 314,,4
+315,House,Cab 315,,4
+316,House,Cab 316,,4
+317,House,Cab 317,,4
+318,House,Cab 318,,4
+319,House,Cab 319,,4
+320,Libros,Cab 320,,6
+321,Cantina,Cab 321,,4
+322,Botica · Pharmacy,Cab 322,,8
+323,Mercado Sur,Cab 323,,64
+324,Casa Verde,Cab 324,,6
+325,Tacos Río,Cab 325,,18
+326,House,Cab 326,,4
+327,House,Cab 327,,4
+328,House,Cab 328,,4
+329,Frutas Luz,Cab 329,,12
+330,Libros,Cab 330,,6
+331,Cantina,Cab 331,,4
+332,Café Nopal,Cab 332,,4
+333,Florería,Cab 333,,16
+334,Frutas Luz,Cab 334,,46
+335,Libros,Cab 335,,6
+336,Cantina,Cab 336,,4
+337,Botica · Pharmacy,Cab 337,,8
+338,Telas,Cab 338,,4
+339,Café Nopal,Cab 339,,12
+340,Florería,Cab 340,,4
+341,House,Cab 341,,4
+342,House,Cab 342,,4
+343,House,Cab 343,,4
+344,Panadería Sol,Cab 344,,4
+345,La Estrella,Cab 345,,4
+346,Telas,Cab 346,,4
+347,Café Nopal,Cab 347,,4
+348,Florería,Cab 348,,4
+349,Frutas Luz,Cab 349,,4
+350,House,Cab 350,,4
+351,House,Cab 351,,4
+352,House,Cab 352,,4
+353,House,Cab 353,,4
+354,House,Cab 354,,4
+355,House,Cab 355,,4
+356,La Estrella,Cab 356,,4
+357,Telas,Cab 357,,4
+358,Café Nopal,Cab 358,,4
+359,House,Cab 359,,4
+360,House,Cab 360,,4
+361,House,Cab 361,,4
+362,House,Cab 362,,4
+363,House,Cab 363,,4
+364,House,Cab 364,,4
+365,House,Cab 365,,4
+366,House,Cab 366,,4
+367,House,Cab 367,,4
+368,House,Cab 368,,4
+369,House,Cab 369,,4
+370,House,Cab 370,,4
+371,House,Cab 371,,4
+372,House,Cab 372,,4
+373,House,Cab 373,,4
+374,House,Cab 374,,4
+375,House,Cab 375,,4
+376,Apartments,Cab 376,,4
+377,Apartments,Cab 377,,4
+378,Apartments,Cab 378,,4
+379,Apartments,Cab 379,,4
+380,House,Cab 380,,4
+381,House,Cab 381,,4
+382,Apartments,Cab 382,,4
+383,Apartments,Cab 383,,6
+384,Apartments,Cab 384,,8
+385,Apartments,Cab 385,,4
+386,Apartments,Cab 386,,6
+387,Apartments,Cab 387,,8
+388,Apartments,Cab 388,,10
+389,Apartments,Cab 389,,6
+390,Apartments,Cab 390,,8
+391,Apartments,Cab 391,,10
+392,Apartments,Cab 392,,12
+393,Shop,Cab 393,,8
+394,Apartments,Cab 394,,10
+395,Apartments,Cab 395,,12
+396,Apartments,Cab 396,,14
+397,Apartments,Cab 397,,10
+398,Apartments,Cab 398,,12
+399,Apartments,Cab 399,,14
+400,Apartments,Cab 400,,16
+401,Apartments,Cab 401,,12
+402,Apartments,Cab 402,,74
+403,Apartments,Cab 403,,52
+404,Apartments,Cab 404,,12
+405,Apartments,Cab 405,,12
+406,Apartments,Cab 406,,16
+407,Apartments,Cab 407,,16
+408,Apartments,Cab 408,,8
+409,Apartments,Cab 409,,10
+410,Sable,Cab 410,,10
+411,Citron,Cab 411,,14

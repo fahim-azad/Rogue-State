@@ -1,6 +1,8 @@
 import { useRef } from 'react';
 
 export interface TouchInputState {
+  useDoor?:boolean;
+  buildingDoor?:boolean;
   moveX: number;
   moveY: number;
   jumpBrake: boolean;
@@ -140,6 +142,8 @@ export function TouchControls({ touchRef, inVehicle, onEnterExit, onSwitchWeapon
           pointerEvents: 'auto',
         }}
       >
+        <button style={btnStyle} onClick={()=>{touchRef.current.useDoor=true}}>E</button>
+        <button style={btnStyle} onClick={()=>{touchRef.current.buildingDoor=true}}>B</button>
         <button style={btnStyle} onClick={onEnterExit}>
           {inVehicle ? 'EXIT' : 'CAR'}
         </button>

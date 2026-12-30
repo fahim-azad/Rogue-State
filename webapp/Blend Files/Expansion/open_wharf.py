@@ -1,0 +1,3 @@
+from pathlib import Path
+marina_access=freight_access=True
+exec(Path(__file__).with_name('lantern.py').read_text(encoding='utf8'))
